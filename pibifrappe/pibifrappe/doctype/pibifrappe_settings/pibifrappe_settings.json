@@ -13,9 +13,9 @@
   "csv_report_view",
   "new_common_functionality_section",
   "ncf_multiconnection",
+  "ncf_import_eml",
   "ncf_attach_desc",
-  "ncf_sql_api",
-  "ncf_import_eml"
+  "ncf_sql_api"
  ],
  "fields": [
   {
@@ -85,7 +85,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-10-06 12:48:48.436333",
+ "modified": "2025-10-06 18:07:01.994854",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

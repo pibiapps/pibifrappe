@@ -1,0 +1,134 @@
+import frappe
+import math
+
+from frappe.utils.file_manager import get_file_path, save_file
+from frappe import get_doc, _, msgprint, throw, enqueue
+from email import policy
+from email.parser import BytesParser
+from email.utils import parsedate_to_datetime
+import html2markdown
+
+@frappe.whitelist()
+def haversine(lon1, lat1, lon2, lat2):
+    R = 6371000  
+    phi1 = math.radians(lat1)
+    phi2 = math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlambda = math.radians(lon2 - lon1)
+
+    a = math.sin(dphi/2)**2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda/2)**2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1-a))
+
+    # Distancia en metros entre dos coordenadas
+    return R * c
+
+def save_attachment(attachment, doctype, docname):
+    file_doc = frappe.get_doc({
+        'doctype': 'File',
+        'file_name': attachment['filename'],
+        'attached_to_doctype': doctype,
+        'attached_to_name': docname,
+        'is_private': 1,
+        'content': attachment['content'],
+        'content_type': attachment['content_type']
+    })
+    file_doc.insert(ignore_permissions=True)
+
+def convert_date(date_str):
+    # Convert the date string into a datetime object
+    dt = parsedate_to_datetime(date_str)
+
+    # Format the datetime object into the desired format
+    return dt.strftime('%Y-%m-%d')
+
+@frappe.whitelist()
+def import_eml(doctype, docname, eml_file):
+    # Extract filename from the eml_file url
+    filename = eml_file.split("/files/")[1]
+    # Get absolute file path
+    file_path = get_file_path(filename)
+
+    with open(file_path, 'rb') as f:
+        msg = BytesParser(policy=policy.default).parse(f)
+
+    # Extract headers
+    subject = msg.get('Subject', '')
+    from_ = msg.get('From', '')
+    to_ = msg.get('To', '')
+    cc = msg.get('CC', '')
+    bcc = msg.get('BCC', '')
+    date_ = msg.get('Date', '')
+
+    # Body and attachments
+    attachments = []
+    # Use get_body method to get the most appropriate part of the message
+    body_part = msg.get_body(preferencelist=('html', 'plain'))
+
+    if body_part.get_content_type() == 'text/plain':
+        # Convert plain text to HTML
+        body = '<p>{}</p>'.format(escape(body_part.get_content()))
+    else:
+        body = body_part.get_content()
+
+    for part in msg.iter_parts():
+        if part.get_filename():
+            # This part is an attachment
+            attachment = {
+                'filename': part.get_filename(),
+                'content': part.get_payload(decode=True),
+                'content_type': part.get_content_type()
+            }
+            attachments.append(attachment)
+            # Save the attachment as a File document
+            save_attachment(attachment, doctype, docname)
+
+    content = html2markdown.convert(body)
+    return {
+        'subject': subject,
+        'from': from_,
+        'to': to_,
+        'cc': cc,
+        'bcc': bcc,
+        'date': date_,
+        'attachments': attachments,
+        'body': body,  # Now always HTML
+        'content': content
+    }
+
+@frappe.whitelist()
+def create_communication(args):
+    args = frappe.parse_json(args)
+    # Create a new Communication document instance
+    # You may need to adjust the format depending on how the date is formatted in your data.
+    date = convert_date(args.get('date'))
+    
+    communication = get_doc({
+        'doctype': 'Communication',
+        'subject': args.get('subject'),
+        'sender': args.get('from'),
+        'recipients': args.get('to'),
+        'cc': args.get('cc'),
+        'bcc': args.get('bcc'),
+        'communication_date': date,
+        'content': args.get('body'),
+        'communication_medium': 'Email',
+        'reference_doctype': args.get('contact_doctype'),
+        'reference_name': args.get('contact'),
+        'reference_owner': args.get('contact_owner'),
+        'communication_type': 'Communication',
+        'status': 'Linked',
+        'sent_or_received': 'Received'
+    })
+
+    # Save the communication document
+    
+    communication.insert(ignore_permissions=True)
+
+    return communication.as_dict()
+
+@frappe.whitelist()
+def clear_document_cache(doctype):
+    frappe.clear_document_cache(doctype)
+    frappe.cache().delete_value(f"report:{doctype}")
+    frappe.cache().delete_value(f"doctype:{doctype}")
+    frappe.cache().delete_value(f"{doctype}")

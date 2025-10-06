@@ -146,8 +146,10 @@ frappe.router.on("change", () => {
         });
     }
 
-    //  New common functionality - Multiconnection for DocTypes with multiple links to another
-    if ( vrun && vrun.length > 2 && vrun[0] === "Form" && !vrun[2].startsWith("new") ) {
+    // List view not in new record
+    if ( vrun && vrun.length > 2 && vrun[0] === "Form" && !vrun[2].startsWith("new") ) {  
+
+        // New common functionality - Multiconnection for DocTypes with multiple links to another
         frappe.db.get_single_value('pibiFrappe Settings', 'ncf_multiconnection')
         .then(r => {
             if (r == 1) {
@@ -180,7 +182,6 @@ frappe.router.on("change", () => {
                                                 <\div>
                                                 `;
                                                 formDocuments = transactions.querySelector('div.form-documents');
-
                                             }
                                         }
                                         if (formDocuments) {
@@ -232,8 +233,7 @@ frappe.router.on("change", () => {
                                 </button>`;
                             }
                             pfpmhtml = pfpmhtml + `</div>`;
-                            records[i]["hrefadd"] = hrefadd;
-                        
+                            records[i]["hrefadd"] = hrefadd;         
                         }
                         newDiv.innerHTML = pfpmhtml;
                         for (let i = 0; i < records.length; i++) {
@@ -265,6 +265,98 @@ frappe.router.on("change", () => {
                         }, 1000);
                     }
                 });
+            }
+        });
+
+        // New common functionality - Import emails by uploading an eml file
+        frappe.call({
+            method: 'pibifrappe.pibifrappe.doctype.pibifrappe_setting.pibifrappe_setting.is_included',
+            args: {
+                'docfield': 'ncf_import_eml',
+                'document': vrun[1]
+            },
+            callback: function(r) {
+                if (!r.exc && r.message) {
+                    frappe.after_ajax(() => {
+                        const frm = cur_frm;
+                        if (frm && frm.page) {
+                            frm.page.add_action_item(__('Import .eml'), () => {
+                                let dialog = new frappe.ui.Dialog({
+                                title: __("Import .eml"),
+                                size: 'large',
+                                fields: [
+                                    {
+                                    fieldtype: 'Attach',
+                                    fieldname: 'eml_file',
+                                    label: __("Attach .eml"),
+                                    reqd: 1,
+                                    onchange: function() {
+                                        frappe.call({
+                                        method: 'pibifrappe.utils.import_eml',
+                                        args: {
+                                            'eml_file': dialog.get_value('eml_file'),
+                                            'doctype': frm.doc.doctype,
+                                            'docname': frm.doc.name
+                                        },
+                                        callback: function(r) {
+                                            if (!r.exc) {
+                                            dialog.set_value('subject', r.message.subject);
+                                            dialog.set_value('from', r.message.from);
+                                            dialog.set_value('to', r.message.to);
+                                            dialog.set_value('cc', r.message.cc);
+                                            dialog.set_value('bcc', r.message.bcc);
+                                            dialog.set_value('date', r.message.date); 
+                                            dialog.set_value('body', r.message.body);
+                                            dialog.set_value('content', r.message.content);
+
+                                            dialog.get_field('subject').toggle(true);
+                                            dialog.get_field('from').toggle(true);
+                                            dialog.get_field('to').toggle(true);
+                                            dialog.get_field('cc').toggle(true);
+                                            dialog.get_field('bcc').toggle(true);
+                                            dialog.get_field('date').toggle(true);
+                                            dialog.get_field('body').toggle(true);
+                                            dialog.get_field('content').toggle(true);
+                                                    
+                                            }
+                                        }
+                                        });
+                                    }
+                                    },
+                                    {fieldtype: 'Data', fieldname: 'subject', label: __("Subject"), hidden: true},
+                                    {fieldtype: 'Data', fieldname: 'from', label: __("From"), hidden: true},
+                                    {fieldtype: 'Data', fieldname: 'to', label: __("To"), hidden: true},
+                                    {fieldtype: 'Data', fieldname: 'cc', label: __("CC"), hidden: true},
+                                    {fieldtype: 'Data', fieldname: 'bcc', label: __("BCC"), hidden: true},
+                                    {fieldtype: 'Data', fieldname: 'date', label: __("Date"), hidden: true},
+                                    {fieldtype: 'HTML Editor', fieldname: 'body', label: __("Body")},
+                                    {fieldtype: 'Text Editor', fieldname: 'content', label: __("Content"), hidden: true}
+                                ],
+                                primary_action_label: __("Import"),
+                                primary_action(values) {
+                                    
+                                    values.contact_doctype = frm.doctype;  // Get the doctype of the parent form
+                                    values.contact = frm.docname;  // Get the docname of the parent form
+                                    values.contact_owner = frm.doc.owner;  // Get the owner of the parent form
+                                        
+                                    frappe.call({
+                                    method: 'pibifrappe.utils.create_communication',
+                                    args: {"args": values},  // Pass values directly as a dictionary
+                                    callback: function(r) {
+                                        if (!r.exc) {
+                                            dialog.hide();
+                                            frm.reload_doc();
+                                        }
+                                    }
+                                    });
+                                }
+                                });
+
+                                dialog.show();
+                            });
+                        }
+                    });
+                }
             }
         });
     }
@@ -386,13 +478,14 @@ frappe.db.get_single_value('pibiFrappe Settings', 'ncf_attach_desc')
 // You should look into Server Script "pFP SQL EXE"
 
 // New common functionality - Import emails by uploading an eml file
+/*
 frappe.ui.form.on(cur_frm.doctype, {
     refresh: function (frm) {
         if (!frm.doc.__islocal) {
             frappe.db.get_single_value('pibiFrappe Settings', 'ncf_import_eml')
             .then(r => {
                 console.log(r);
-                /* Import eml eMail
+                * Import eml eMail
                 frm.page.add_action_item(__('Import .eml'), () => {
                     let dialog = new frappe.ui.Dialog({
                     title: __("Import .eml"),
@@ -467,8 +560,9 @@ frappe.ui.form.on(cur_frm.doctype, {
 
                     dialog.show();
                 }); 
-                */
+                *
             });
         }
     }
 });
+*/
