@@ -1,0 +1,13 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "File",
+  "enabled": 1,
+  "modified": "2025-10-05 13:17:18.860575",
+  "module": "pibiFrappe",
+  "name": "pFP File Form",
+  "script": "// Hides or displays the description field in the File form view depending on the pibiFrappe configuration\nfrappe.ui.form.on('File', {\n\trefresh(frm) {\n\t\tfrappe.db.get_single_value('pibiFrappe Settings', 'ncf_attach_desc')\n            .then(r => {\n                if (r != 1) {\n                    frm.set_df_property('pfp_description', 'hidden', 1); \n                } else {\n                    frm.set_df_property('pfp_description', 'hidden', 0); \n                }\n            });\n\t}\n})",
+  "view": "Form"
+ }
+]
