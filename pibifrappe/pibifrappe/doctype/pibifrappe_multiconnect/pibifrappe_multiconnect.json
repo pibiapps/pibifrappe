@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-10-06 10:52:36.168257",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "source_doctype",
+  "target_doctype",
+  "title",
+  "column_break_ymei",
+  "target_field",
+  "equal",
+  "counter",
+  "new_record"
+ ],
+ "fields": [
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Source DocType",
+   "link_filters": "[[\"DocType\",\"istable\",\"=\",0],[\"DocType\",\"is_virtual\",\"=\",0],[\"DocType\",\"issingle\",\"=\",0]]",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ymei",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval: doc.target_doctype",
+   "fieldname": "target_field",
+   "fieldtype": "Data",
+   "label": "Target Field",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "depends_on": "eval: doc.target_field",
+   "description": "When it is not equal, it is searched for as a value contained in the destination string",
+   "fieldname": "equal",
+   "fieldtype": "Check",
+   "label": "Origin and destination value equal"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval: doc.target_field",
+   "fieldname": "counter",
+   "fieldtype": "Check",
+   "label": "Counter"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval: doc.target_field",
+   "fieldname": "new_record",
+   "fieldtype": "Check",
+   "label": "New record"
+  },
+  {
+   "fieldname": "target_doctype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Target  DocType",
+   "link_filters": "[[\"DocType\",\"istable\",\"=\",0],[\"DocType\",\"is_virtual\",\"=\",0],[\"DocType\",\"issingle\",\"=\",0]]",
+   "options": "DocType",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-06 10:52:36.168257",
+ "modified_by": "Administrator",
+ "module": "pibiFrappe",
+ "name": "pibiFrappe Multiconnect",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

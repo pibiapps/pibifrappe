@@ -2,6 +2,17 @@
  {
   "docstatus": 0,
   "doctype": "Client Script",
+  "dt": "pibiFrappe Settings",
+  "enabled": 1,
+  "modified": "2025-10-06 12:09:59.506995",
+  "module": "pibiFrappe",
+  "name": "pibiFrappe Settings Form",
+  "script": "frappe.ui.form.on('pibiFrappe Settings', {\n\trefresh(frm) {\n\t\tfrm.page.add_action_item(__('pibiFrappe Multiconnect'), function() {\n            frappe.set_route('List', 'pibiFrappe Multiconnect');\n        });\n        frm.page.add_action_item(__('pibiFrappe Query'), function() {\n            frappe.set_route('List', 'pibiFrappe Query');\n        });\n\t}\n})",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
   "dt": "File",
   "enabled": 1,
   "modified": "2025-10-05 13:17:18.860575",

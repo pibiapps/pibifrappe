@@ -232,4 +232,8 @@ fixtures = [
     "dt": "Client Script",
     "filters": [["module", "in", ["pibiFrappe"]]]
   },
+  {
+    "dt": "Server Script",
+    "filters": [["module", "in", ["pibiFrappe"]]]
+  },
 ]

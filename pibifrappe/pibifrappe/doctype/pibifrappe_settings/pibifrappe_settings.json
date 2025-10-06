@@ -8,8 +8,14 @@
   "small_screen_devices_section",
   "ssd_list_view",
   "ssd_list_view_button",
+  "ssd_sidebar_menu",
+  "changes_in_standard_views_section",
+  "csv_report_view",
   "new_common_functionality_section",
-  "ncf_attach_desc"
+  "ncf_multiconnection",
+  "ncf_attach_desc",
+  "ncf_sql_api",
+  "ncf_import_eml"
  ],
  "fields": [
   {
@@ -39,12 +45,47 @@
    "fieldname": "ncf_attach_desc",
    "fieldtype": "Check",
    "label": "Attachment description"
+  },
+  {
+   "fieldname": "changes_in_standard_views_section",
+   "fieldtype": "Section Break",
+   "label": "Changes in standard views"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_report_view",
+   "fieldtype": "Check",
+   "label": "Report view use the entire vertical space"
+  },
+  {
+   "default": "1",
+   "fieldname": "ncf_multiconnection",
+   "fieldtype": "Check",
+   "label": "Multiconnection for DocTypes with multiple links to another"
+  },
+  {
+   "default": "1",
+   "fieldname": "ssd_sidebar_menu",
+   "fieldtype": "Check",
+   "label": "Overlay sidebar menu does not hide when displaying submenu"
+  },
+  {
+   "default": "1",
+   "fieldname": "ncf_sql_api",
+   "fieldtype": "Check",
+   "label": "SQL API RESTful ( /api/method/pfp-sql-exe )"
+  },
+  {
+   "fieldname": "ncf_import_eml",
+   "fieldtype": "Table MultiSelect",
+   "label": "Import emails by uploading an eml file",
+   "options": "pibiFrappe Document"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-10-05 12:38:09.320950",
+ "modified": "2025-10-06 12:48:48.436333",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

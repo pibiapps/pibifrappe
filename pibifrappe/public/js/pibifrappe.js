@@ -59,6 +59,217 @@ frappe.db.get_single_value('pibiFrappe Settings', 'ssd_list_view_button')
     }
 });
 
+// Small screen devices - Overlay sidebar menu does not hide when displaying submenu
+if (window.innerWidth <= 991.98 ) {
+    frappe.db.get_single_value('pibiFrappe Settings', 'ssd_sidebar_menu')
+    .then(r => {
+        if (r == 1) {
+            setTimeout(() => {
+                const sidebar = document.querySelector('.desk-sidebar');
+                if (sidebar) {
+                    sidebar.addEventListener('click', (e) => {
+                    const chevron = e.target.closest('.drop-icon');
+                    if (!chevron) return;
+                    
+                    e.stopPropagation();
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    
+                    const parentItem = chevron.closest('.sidebar-item-container');
+                    if (parentItem) {
+                        const childContainer = parentItem.querySelector('.sidebar-child-item');
+                        if (childContainer) {
+                        childContainer.classList.toggle('hidden');
+                        const chevronIcon = chevron.querySelector('use');
+                        if (chevronIcon) {
+                            const isExpanded = !childContainer.classList.contains('hidden');
+                            chevronIcon.setAttribute('href', isExpanded ? '#es-line-up' : '#es-line-down');
+                        }
+                        }
+                    }
+                    }, true);
+                }
+            }, 1000);  
+        }
+    });
+}
+
+// Changes in standard views and new common functionality
+frappe.router.on("change", () => {
+    // stop previous observations so as not to consume unnecessary resources
+    if (window.__dt_observer) {
+        window.__dt_observer.disconnect();
+    }
+
+    vrun = frappe.get_route();
+
+    // Changes in standard views - Report view use the entire vertical space
+    if ( vrun && vrun.length > 2 && vrun[2] === "Report") {
+        frappe.db.get_single_value('pibiFrappe Settings', 'csv_report_view')
+        .then(r => {
+            if (r == 1) {
+                let target = document.querySelector(".page-body");
+                if (target) {
+                    let observer = new MutationObserver((mutationsList) => {
+                        for (let mutation of mutationsList) {
+                            if (mutation.type === "childList") {
+                                let dt = target.querySelector("div.dt-scrollable");
+                                if (dt) {
+                                    let rows = dt.querySelectorAll("div.dt-row");
+                                    let totalRows = rows.length;
+
+                                    // Add the heights in px of all current lines
+                                    let totalHeight = 0;
+                                    rows.forEach(row => {
+                                        totalHeight += row.offsetHeight; 
+                                    });
+
+                                    // Set min-height of the scrollable to full and a small margin to prevent scrolling
+                                    totalHeight = totalHeight + 10;
+                                    dt.style.minHeight = totalHeight + "px";
+
+                                    // Have to listen all the time in case the user changes the pagination size
+                                    // observer.disconnect();
+                                }
+                            }
+                        }
+                    });
+
+                    observer.observe(target, {
+                        childList: true,   
+                        subtree: true      
+                    });
+                    
+                    window.__dt_observer = observer;
+                }
+            }
+        });
+    }
+
+    //  New common functionality - Multiconnection for DocTypes with multiple links to another
+    if ( vrun && vrun.length > 2 && vrun[0] === "Form" && !vrun[2].startsWith("new") ) {
+        frappe.db.get_single_value('pibiFrappe Settings', 'ncf_multiconnection')
+        .then(r => {
+            if (r == 1) {
+                frappe.db.get_list('pibiFrappe Multiconnect', {
+                    filters: {
+                        source_doctype: vrun[1]
+                    },
+                    fields: ['*'] 
+                }).then(records => {
+                    if (records && records.length > 0) {
+                        setTimeout(() => {
+                        let newDiv = document.querySelector('#pfp_multi');
+                        if (!newDiv) {
+                            newDiv = document.createElement('div');
+                            newDiv.id = "pfp_multi";
+                            let formLinks = document.querySelector('div.row.form-dashboard-section.form-links');
+                            if (formLinks) {
+                                let sectionBody = formLinks.querySelector('div.section-body');
+                                if (sectionBody) {
+                                    let transactions = sectionBody.querySelector('div.transactions');
+                                    if (transactions) {
+                                        let formDocuments = transactions.querySelector('div.form-documents');
+                                        if (formLinks.classList.contains("hide-control")) {
+                                            formLinks.classList.remove("hide-control");
+                                            if (!formDocuments) {
+                                                transactions.innerHTML =`
+                                                <div class="form-documents">
+                                                    <div class="row">
+                                                    <\div>
+                                                <\div>
+                                                `;
+                                                formDocuments = transactions.querySelector('div.form-documents');
+
+                                            }
+                                        }
+                                        if (formDocuments) {
+                                            let rows = formDocuments.querySelectorAll('div.row');
+                                            let lastRow = rows[rows.length - 1]; 
+                                            if (lastRow) {
+                                                lastRow.appendChild(newDiv);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            let formLinks = document.querySelector('div.row.form-dashboard-section.form-links');
+                            if (formLinks && formLinks.classList.contains("hide-control")) {
+                                formLinks.classList.remove("hide-control");
+                            }
+                        }
+                        let pfpmhtml = `<div class="form-link-title"> <span>Multiconexión</span> </div>`;
+                        newDiv.classList.add("col-md-4");
+                        for (let i = 0; i < records.length; i++) {
+                            let name = records[i]["name"]
+                            let title = records[i]["title"]
+                            let href = "/app/" + records[i]["target_doctype"].toLowerCase().replace(/\s+/g, '-');
+                            let hrefadd = href + "/new"
+                            href = href + "/view/list?" + records[i]["target_field"] + "=";
+                            if (records[i]["equal"] == 1) {
+                                href = href + vrun[2] ;
+                                hrefadd = hrefadd + "?"  + records[i]["target_field"] + "=" + vrun[2] ;
+                                records[i]["filter"] = [records[i]["target_field"], "=", vrun[2]];
+                            } else {
+                                href = href + '%5B%22like%22%2C%22%25' + vrun[2] + '%25%22%5D' ;
+                                records[i]["filter"] = [records[i]["target_field"], "like", "%" + vrun[2] + "%"]
+                            }
+                            records[i]["cid"] = "cont" + records[i]["title"]
+                            pfpmhtml = pfpmhtml + `
+                            <div class="document-link" data-doctype="${name}">
+                                <div class="document-link-badge" data-doctype="${name}"> 
+                                    <span class="count hidden" id="${records[i]["cid"]}"></span> 
+                                    <a class="badge-link" href="${href}">${title}</a> 
+                                </div> 
+                                <span class="open-notification hidden" title="Open ${name}"> </span>`;
+                            if (records[i]["new_record"] == 1) {
+                                pfpmhtml = pfpmhtml + `
+                                <button class="btn btn-new btn-secondary btn-xs icon-btn" id="${title}" data-doctype="${name}"> 
+                                    <svg class="icon icon-sm">
+                                        <use href="#icon-add"></use>
+                                    </svg> 
+                                </button>`;
+                            }
+                            pfpmhtml = pfpmhtml + `</div>`;
+                            records[i]["hrefadd"] = hrefadd;
+                        
+                        }
+                        newDiv.innerHTML = pfpmhtml;
+                        for (let i = 0; i < records.length; i++) {
+                            if (records[i]["new_record"] == 1) {
+                                document.getElementById(records[i]["title"]).addEventListener("click", () => {
+                                    window.location.href = records[i]["hrefadd"] ;
+                                });
+                            }
+                        }
+                        for (let i = 0; i < records.length; i++) {
+                            if (records[i]["counter"] == 1) {
+                                let filters = []
+                                filters[0] = records[i]["filter"];
+                                frappe.db.count(records[i]["target_doctype"], { filters: filters } ).then(contador => {
+                                    if (contador) {
+                                        let scont = contador > 99 ? "99+" : contador.toString();
+                                        let econt = document.getElementById(records[i]["cid"]);
+                                        if (econt) {
+                                            econt.textContent = scont;
+                                            if (econt.classList.contains("hidden")) {
+                                                econt.classList.remove("hidden");
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                        
+                        }, 1000);
+                    }
+                });
+            }
+        });
+    }
+});
+
 // New common functionality - Attachment description
 function get_file_desc(record_file) {
     let d = new frappe.ui.Dialog({
@@ -167,6 +378,97 @@ frappe.db.get_single_value('pibiFrappe Settings', 'ncf_attach_desc')
                     }
                 });
             }
+        }
+    }
+});
+
+// New common functionality - SQL API RESTful ( /api/method/pfp-sql-exe )
+// You should look into Server Script "pFP SQL EXE"
+
+// New common functionality - Import emails by uploading an eml file
+frappe.ui.form.on(cur_frm.doctype, {
+    refresh: function (frm) {
+        if (!frm.doc.__islocal) {
+            frappe.db.get_single_value('pibiFrappe Settings', 'ncf_import_eml')
+            .then(r => {
+                console.log(r);
+                /* Import eml eMail
+                frm.page.add_action_item(__('Import .eml'), () => {
+                    let dialog = new frappe.ui.Dialog({
+                    title: __("Import .eml"),
+                    size: 'large',
+                    fields: [
+                        {
+                        fieldtype: 'Attach',
+                        fieldname: 'eml_file',
+                        label: __("Attach .eml"),
+                        reqd: 1,
+                        onchange: function() {
+                            frappe.call({
+                            method: 'pibigr.utils.import_eml',
+                            args: {
+                                'eml_file': dialog.get_value('eml_file'),
+                                'doctype': frm.doc.doctype,
+                                'docname': frm.doc.name
+                            },
+                            callback: function(r) {
+                                if (!r.exc) {
+                                dialog.set_value('subject', r.message.subject);
+                                dialog.set_value('from', r.message.from);
+                                dialog.set_value('to', r.message.to);
+                                dialog.set_value('cc', r.message.cc);
+                                dialog.set_value('bcc', r.message.bcc);
+                                dialog.set_value('date', r.message.date); 
+                                dialog.set_value('body', r.message.body);
+                                dialog.set_value('content', r.message.content);
+
+                                dialog.get_field('subject').toggle(true);
+                                dialog.get_field('from').toggle(true);
+                                dialog.get_field('to').toggle(true);
+                                dialog.get_field('cc').toggle(true);
+                                dialog.get_field('bcc').toggle(true);
+                                dialog.get_field('date').toggle(true);
+                                dialog.get_field('body').toggle(true);
+                                dialog.get_field('content').toggle(true);
+                                        
+                                }
+                            }
+                            });
+                        }
+                        },
+                        {fieldtype: 'Data', fieldname: 'subject', label: __("Subject"), hidden: true},
+                        {fieldtype: 'Data', fieldname: 'from', label: __("From"), hidden: true},
+                        {fieldtype: 'Data', fieldname: 'to', label: __("To"), hidden: true},
+                        {fieldtype: 'Data', fieldname: 'cc', label: __("CC"), hidden: true},
+                        {fieldtype: 'Data', fieldname: 'bcc', label: __("BCC"), hidden: true},
+                        {fieldtype: 'Data', fieldname: 'date', label: __("Date"), hidden: true},
+                        {fieldtype: 'HTML Editor', fieldname: 'body', label: __("Body")},
+                        {fieldtype: 'Text Editor', fieldname: 'content', label: __("Content"), hidden: true}
+                    ],
+                    primary_action_label: __("Import"),
+                    primary_action(values) {
+                        
+                        values.contact_doctype = frm.doctype;  // Get the doctype of the parent form
+                        values.contact = frm.docname;  // Get the docname of the parent form
+                        values.contact_owner = frm.doc.owner;  // Get the owner of the parent form
+                            
+                        frappe.call({
+                        method: 'pibigr.utils.create_communication',
+                        args: {"args": values},  // Pass values directly as a dictionary
+                        callback: function(r) {
+                            if (!r.exc) {
+                            dialog.hide();
+                            frm.reload_doc();
+                            }
+                        }
+                        });
+                    }
+                    });
+
+                    dialog.show();
+                }); 
+                */
+            });
         }
     }
 });
