@@ -270,13 +270,13 @@ frappe.router.on("change", () => {
 
         // New common functionality - Import emails by uploading an eml file
         frappe.call({
-            method: 'pibifrappe.pibifrappe.doctype.pibifrappe_setting.pibifrappe_setting.is_included',
+            method: 'pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.is_included',
             args: {
                 'docfield': 'ncf_import_eml',
-                'document': vrun[1]
+                'doctype': vrun[1]
             },
             callback: function(r) {
-                if (!r.exc && r.message) {
+                if (!r.exc && r.message && r.message == 1 ) {
                     frappe.after_ajax(() => {
                         const frm = cur_frm;
                         if (frm && frm.page) {

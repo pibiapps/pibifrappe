@@ -3,6 +3,7 @@ app_title = "pibiFrappe"
 app_publisher = "pibiCo"
 app_description = "PibiCo extensions to Frappe can be activated through settings"
 app_email = "pibico.sl@gmail.com"
+app_logo_url = "/assets/pibifrappe/images/frappe-framework-logo.svg"
 app_license = "mit"
 # required_apps = []
 
@@ -235,5 +236,12 @@ fixtures = [
   {
     "dt": "Server Script",
     "filters": [["module", "in", ["pibiFrappe"]]]
-  },
+  }
+]
+
+fixtures2 = [  { "dt": "System Settings" },
+  { "dt": "Website Settings" },
+  { "dt": "Navbar Settings" },
+  { "dt": "Email Domain" },
+  { "dt": "Email Template" }
 ]

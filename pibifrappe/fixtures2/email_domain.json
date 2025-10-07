@@ -1,0 +1,38 @@
+[
+ {
+  "append_emails_to_sent_folder": 0,
+  "attachment_limit": 0,
+  "docstatus": 0,
+  "doctype": "Email Domain",
+  "domain_name": "example.com",
+  "email_server": "imap.example.com",
+  "incoming_port": null,
+  "modified": "2025-10-04 16:30:56.749027",
+  "name": "example.com",
+  "smtp_port": null,
+  "smtp_server": "smtp.example.com",
+  "use_imap": 1,
+  "use_ssl": 0,
+  "use_ssl_for_outgoing": 0,
+  "use_starttls": 0,
+  "use_tls": 0
+ },
+ {
+  "append_emails_to_sent_folder": 1,
+  "attachment_limit": 25,
+  "docstatus": 0,
+  "doctype": "Email Domain",
+  "domain_name": "pibico.es",
+  "email_server": "imap.ionos.es",
+  "incoming_port": "993",
+  "modified": "2025-10-06 20:51:24.391867",
+  "name": "pibico.es",
+  "smtp_port": "587",
+  "smtp_server": "smtp.ionos.es",
+  "use_imap": 1,
+  "use_ssl": 1,
+  "use_ssl_for_outgoing": 0,
+  "use_starttls": 0,
+  "use_tls": 1
+ }
+]
