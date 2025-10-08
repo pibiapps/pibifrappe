@@ -6,9 +6,10 @@ import frappe
 from frappe.www.login import get_context as frappe_login_context
 
 def get_context(context):
-    # Obtener el contexto estándar de Frappe
+    # Get the standard Frappe context
     frappe_login_context(context)
 
-    # Modificar o ampliar contexto
-    context.imagelogin = "/assets/pibifrappe/images/login.png"
+    # Modify or expand context
+    context.imagelogin = frappe.db.get_single_value('pibiFrappe Settings', 'image_login')
+            
     return context

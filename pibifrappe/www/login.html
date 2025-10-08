@@ -63,13 +63,27 @@
 	.form-control {
 		color: rgb(10, 48, 78) !important
 	}
+	.container.my-4 {
+		min-width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+		min-height: 100%;
+		margin-bottom: 0 !important;
+		margin-top: 0 !important;
+		padding-left: 0;
+		padding-right: 0;
+		padding-bottom: 0;
+		padding-top: 0;
+	}
 	.pibifrappe-content {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 90vh;
+		min-height: 100vh;
 		font-family: Figtree, 'sans serif';
 		width: 100%;
+		padding-bottom: 0;
+		margin-bottom: 0;
 	}
 	.pibifrappe-image {
 		flex: 1;
@@ -80,13 +94,13 @@
 		flex-direction: column;
 		padding: 0;
 		text-align: center;
-		min-height: 90vh;
-		margin-right: 60px;
+		min-height: 100vh;
+		margin-right: 0px;
 	}
 	.pibifrappe-login {
 		flex: 1; 
 		display: flex; 
-		min-height: 90vh; 
+		min-height: 100vh; 
 		flex-direction: column; 
 		justify-content: center; 
 		align-items: center;
@@ -134,6 +148,7 @@
 <!-- {{ for_test }} --> 
 <div class="pibifrappe-content">
   <div class="pibifrappe-login">
+
 	<noscript>
 		<div class="text-center my-5">
 			<h4>{{ _("Javascript is disabled on your browser") }}</h4>
