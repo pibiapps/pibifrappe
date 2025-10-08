@@ -2,8 +2,8 @@
 
 {% macro email_login_body() -%}
 {% if not disable_user_pass_login or (ldap_settings and ldap_settings.enabled) %}
-<div class="page-card-body">
-	<div class="form-group">
+<div class="page-card-body" >
+	<div class="form-group" >
 		<label class="form-label sr-only" for="login_email">{{ login_label or _("Email")}}</label>
 		<div class="email-field">
 			<input type="text" id="login_email" class="form-control"
@@ -38,7 +38,7 @@
 {% endif %}
 <div class="page-card-actions">
 	{% if not disable_user_pass_login %}
-	<button class="btn btn-sm btn-primary btn-block btn-login" type="submit">
+	<button class="btn btn-sm btn-primary btn-block btn-login" type="submit" style="background-color: rgb(10, 48, 78);">
 		{{ _("Login") }}</button>
 	{% endif %}
 	{% if ldap_settings and ldap_settings.enabled %}
@@ -50,25 +50,90 @@
 
 {% block head_include %}
 {{ include_style('login.bundle.css') }}
+<style>
+	.navbar {
+		display: none;
+	}
+	.for-login {
+		min-width: 80%;
+	}
+	.forgot-password-message a {
+		color: rgb(10, 48, 78) !important
+	}
+	.form-control {
+		color: rgb(10, 48, 78) !important
+	}
+	.pibifrappe-content {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 90vh;
+		font-family: Figtree, 'sans serif';
+		width: 100%;
+	}
+	.pibifrappe-image {
+		flex: 1;
+		background: url({{ imagelogin }}) no-repeat center center;
+		background-size: cover;
+		display: flex;
+		justify-content: center;
+		flex-direction: column;
+		padding: 0;
+		text-align: center;
+		min-height: 90vh;
+		margin-right: 60px;
+	}
+	.pibifrappe-login {
+		flex: 1; 
+		display: flex; 
+		min-height: 90vh; 
+		flex-direction: column; 
+		justify-content: center; 
+		align-items: center;
+	}
+	@media (max-width: 768px) {
+		.pibifrappe-content {
+			flex-direction: column;
+			align-items: stretch;
+			justify-content: flex-start;
+		}
+		.pibifrappe-image {
+			display: none;
+		}
+		.pibifrappe-login {
+			background: url({{ imagelogin }}) no-repeat center center;
+			background-size: cover;
+			max-width: 100%;
+			flex: none;
+			margin-top: 0px;
+			z-index: 0;
+		}
+		.pibifrappe-login::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background-color: rgba(0, 0, 0, 0.85); 
+			z-index: -1; 
+		}
+	}
+</style>
 {% endblock %}
 
 {% macro logo_section(title=null) %}
 <div class="page-card-head">
 	<img class="app-logo" src="{{ logo }}">
 	{% if title %}
-	<h4>{{ _(title)}}</h4>
+	<h4 style="color: rgb(54, 125, 184)">{{ _(title)}}</h4>
 	{% else %}
-	<h4>{{ _('Login to {0}').format(app_name or _("Frappe")) }}</h4>
+	<h4 style="color: rgb(54, 125, 184) ">{{ _('Login to') }} {{  _(' {0}').format(app_name or _("Frappe")) }}</h4>
 	{% endif %}
 </div>
 {% endmacro %}
 
 {% block page_content %}
 <!-- {{ for_test }} --> 
-<div style="display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: Figtree, 'sans serif'; width: 100%;">
-	<div style="flex: 1;background: url(/assets/pibifrappe/images/about.png) no-repeat center center; background-size: cover; display: flex; justify-content: center; flex-direction: column; padding: 0; text-align: center; max-height: 100vh;margin-right: 60px;">
-	</div>
-<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+<div class="pibifrappe-content">
+  <div class="pibifrappe-login">
 	<noscript>
 		<div class="text-center my-5">
 			<h4>{{ _("Javascript is disabled on your browser") }}</h4>
@@ -220,6 +285,7 @@
 	</section>
 </div>
 
+<div class="pibifrappe-image"></div>
 </div>
 {% endblock %}
 

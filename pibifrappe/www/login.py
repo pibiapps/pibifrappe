@@ -10,5 +10,5 @@ def get_context(context):
     frappe_login_context(context)
 
     # Modificar o ampliar contexto
-    # context.midato = "yyyyyy"
+    context.imagelogin = "/assets/pibifrappe/images/login.png"
     return context
