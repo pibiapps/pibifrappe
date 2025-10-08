@@ -31,4 +31,4 @@ def load_fixtures2(doctype: str):
 		frappe.throw(f"No file exists: {file_path}")
 		
 	import_file_by_path(file_path, force=True)
-	frappe.show_alert(f"Fixture load: {file_path}")
+	return f"Fixture load: {file_path}"
