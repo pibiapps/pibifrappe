@@ -17,7 +17,25 @@
   "ncf_attach_desc",
   "ncf_sql_api",
   "additional_settings_tab",
+  "look_and_feel_login_section",
   "image_login",
+  "column_break_zypn",
+  "blur_image",
+  "image_darkening",
+  "section_break_cuym",
+  "column_break_tvnm",
+  "bc_red",
+  "bc_green",
+  "bc_blue",
+  "column_break_uqrk",
+  "tc_red",
+  "tc_green",
+  "tc_blue",
+  "column_break_jfie",
+  "adc_color",
+  "adc_green",
+  "adc_blue",
+  "section_break_pnic",
   "html_settings"
  ],
  "fields": [
@@ -85,6 +103,7 @@
    "options": "pibiFrappe Document"
   },
   {
+   "default": "0.90",
    "fieldname": "additional_settings_tab",
    "fieldtype": "Tab Break",
    "label": "Additional settings",
@@ -103,12 +122,108 @@
    "fieldtype": "Data",
    "label": "Loading standard settings",
    "read_only": 1
+  },
+  {
+   "fieldname": "look_and_feel_login_section",
+   "fieldtype": "Section Break",
+   "label": "Look and feel login"
+  },
+  {
+   "fieldname": "column_break_tvnm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "243",
+   "fieldname": "bc_red",
+   "fieldtype": "Int",
+   "label": "Background Color - Red"
+  },
+  {
+   "default": "243",
+   "fieldname": "bc_green",
+   "fieldtype": "Int",
+   "label": "Green"
+  },
+  {
+   "default": "243",
+   "fieldname": "bc_blue",
+   "fieldtype": "Int",
+   "label": "Blue"
+  },
+  {
+   "fieldname": "section_break_pnic",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "blur_image",
+   "fieldtype": "Check",
+   "label": "Blur the transition to the image"
+  },
+  {
+   "description": " (between 0 and 1)",
+   "fieldname": "image_darkening",
+   "fieldtype": "Float",
+   "label": "Degree of image darkening on the mobile phone",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_zypn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_cuym",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_uqrk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "54",
+   "fieldname": "tc_red",
+   "fieldtype": "Int",
+   "label": "Title Color - Red"
+  },
+  {
+   "default": "125",
+   "fieldname": "tc_green",
+   "fieldtype": "Int",
+   "label": "Green"
+  },
+  {
+   "default": "184",
+   "fieldname": "tc_blue",
+   "fieldtype": "Int",
+   "label": "Blue"
+  },
+  {
+   "fieldname": "column_break_jfie",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "fieldname": "adc_color",
+   "fieldtype": "Int",
+   "label": "Access Data Color - Red"
+  },
+  {
+   "default": "48",
+   "fieldname": "adc_green",
+   "fieldtype": "Int",
+   "label": "Green"
+  },
+  {
+   "default": "78",
+   "fieldname": "adc_blue",
+   "fieldtype": "Int",
+   "label": "Blue"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-10-08 10:43:35.692334",
+ "modified": "2025-10-13 12:28:39.299235",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

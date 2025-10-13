@@ -429,46 +429,49 @@ frappe.db.get_single_value('pibiFrappe Settings', 'ncf_attach_desc')
                 var me = this;
 
                 //
-                frappe.db.get_list('File', { filters: { name: fileid },
-                    fields: ['name', 'pfp_description', 'file_name', 'file_url'] 
-                }).then(records => {
-                    if (records && records.length > 0) {
-                        var file_desc = records[0].pfp_description ? records[0].pfp_description : file_name;
-                        let file_label = `
-                            <a target="_blank" title="${frappe.utils.escape_html(file_desc)}"
-                                class="ellipsis" style="max-width: calc(100% - 43px);"
-                            >
-                                <span onclick="get_file_descc('${fileid}')" id="${fileid}" >${file_desc}</span>
-                            </a>`;
-                //
+                var existeid = document.getElementById(fileid);
+                if (!existeid) {
+                    frappe.db.get_list('File', { filters: { name: fileid },
+                        fields: ['name', 'pfp_description', 'file_name', 'file_url'] 
+                    }).then(records => {
+                        if (records && records.length > 0) {
+                            var file_desc = records[0].pfp_description ? records[0].pfp_description : file_name;
+                            let file_label = `
+                                <a target="_blank" title="${frappe.utils.escape_html(file_desc)}"
+                                    class="ellipsis" style="max-width: calc(100% - 43px);"
+                                >
+                                    <span onclick="get_file_descc('${fileid}')" id="${fileid}" >${file_desc}</span>
+                                </a>`;
+                    //
 
-                        let remove_action = null;
-                        if (frappe.model.can_write(this.frm.doctype, this.frm.name)) {
-                            remove_action = function (target_id) {
-                                frappe.confirm(__("Are you sure you want to delete the attachment?"), function () {
-                                    let target_attachment = me
-                                        .get_attachments()
-                                        .find((attachment) => attachment.name === target_id);
-                                    let to_be_removed = me
-                                        .get_attachments()
-                                        .filter(
-                                            (attachment) => attachment.file_name === target_attachment.file_name
-                                        );
-                                    to_be_removed.forEach((attachment) => me.remove_attachment(attachment.name));
-                                });
-                                return false;
-                            };
+                            let remove_action = null;
+                            if (frappe.model.can_write(this.frm.doctype, this.frm.name)) {
+                                remove_action = function (target_id) {
+                                    frappe.confirm(__("Are you sure you want to delete the attachment?"), function () {
+                                        let target_attachment = me
+                                            .get_attachments()
+                                            .find((attachment) => attachment.name === target_id);
+                                        let to_be_removed = me
+                                            .get_attachments()
+                                            .filter(
+                                                (attachment) => attachment.file_name === target_attachment.file_name
+                                            );
+                                        to_be_removed.forEach((attachment) => me.remove_attachment(attachment.name));
+                                    });
+                                    return false;
+                                };
+                            }
+
+                            const icon = `<a href="/app/file/${fileid}">
+                                    ${frappe.utils.icon(attachment.is_private ? "es-line-lock" : "es-line-unlock", "sm ml-0")}
+                                </a>`;
+
+                            $(`<li class="attachment-row">`)
+                                .append(frappe.get_data_pill(file_label, fileid, remove_action, icon))
+                                .insertAfter(this.add_attachment_wrapper);
                         }
-
-                        const icon = `<a href="/app/file/${fileid}">
-                                ${frappe.utils.icon(attachment.is_private ? "es-line-lock" : "es-line-unlock", "sm ml-0")}
-                            </a>`;
-
-                        $(`<li class="attachment-row">`)
-                            .append(frappe.get_data_pill(file_label, fileid, remove_action, icon))
-                            .insertAfter(this.add_attachment_wrapper);
-                    }
-                });
+                    });
+                }
             }
         }
     }

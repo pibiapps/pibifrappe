@@ -11,5 +11,16 @@ def get_context(context):
 
     # Modify or expand context
     context.imagelogin = frappe.db.get_single_value('pibiFrappe Settings', 'image_login')
+    context.blurimage = frappe.db.get_single_value('pibiFrappe Settings', 'blur_image')
+    context.imagedarkening = frappe.db.get_single_value('pibiFrappe Settings', 'image_darkening')
+    context.bcred = frappe.db.get_single_value('pibiFrappe Settings', 'bc_red')
+    context.bcgreen = frappe.db.get_single_value('pibiFrappe Settings', 'bc_green')
+    context.bcblue = frappe.db.get_single_value('pibiFrappe Settings', 'bc_blue')
+    context.tcred = frappe.db.get_single_value('pibiFrappe Settings', 'tc_red')
+    context.tcgreen = frappe.db.get_single_value('pibiFrappe Settings', 'tc_green')
+    context.tcblue = frappe.db.get_single_value('pibiFrappe Settings', 'tc_blue')
+    context.adcred = frappe.db.get_single_value('pibiFrappe Settings', 'adc_red')
+    context.adcgreen = frappe.db.get_single_value('pibiFrappe Settings', 'adc_green')
+    context.adcblue = frappe.db.get_single_value('pibiFrappe Settings', 'adc_blue')
             
     return context
