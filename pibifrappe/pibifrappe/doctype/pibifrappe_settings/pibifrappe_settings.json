@@ -358,6 +358,7 @@
    "label": "Footer view"
   },
   {
+   "default": "<div class=\"row flex align-center justify-between\" style=\"font-size: 9pt; padding-top: 10px;\">\n    <div class=\"col-sm-4\">\n    </div>\n    <div class=\"col-sm-4\">\n        <p class=\"centered\">&copy; <span style=\"color: #4682b4;\"><b>pibiCo</b>&nbsp;</span>, 2025 </p>\n    </div>\n    <div class=\"col-sm-4\">\n        <div style=\"text-align: right;\">\n            <span>Powered by</span>\n            <img src=\"/assets/pibifrappe/images/pibico_icon.svg\" style=\"max-width: 10% !important;\">\n        </div>\n    </div>\n</div>",
    "fieldname": "html_footer_view",
    "fieldtype": "HTML Editor",
    "label": "HTML Footer view"
@@ -366,7 +367,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-10-14 17:44:23.641323",
+ "modified": "2025-10-14 19:41:32.773649",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

@@ -483,12 +483,10 @@ frappe.db.get_single_value('pibiFrappe Settings', 'look_and_feel')
     if (r == 1) {
         frappe.db.get_doc('pibiFrappe Settings')
         .then(doc => {
-            console.log(doc);
             if (doc && doc.color_base) {
                 let styleId = 'LookAndFeel'; 
                 const root = document.documentElement;
                 let theme_mode = root.getAttribute("data-theme-mode");
-                console.log(theme_mode);
                 if (theme_mode == "dark") {
                     let style = document.getElementById(styleId);
                     if (style) {
@@ -553,12 +551,14 @@ frappe.db.get_single_value('pibiFrappe Settings', 'look_and_feel')
                     `;
                     document.head.appendChild(style);
                     let icono = document.getElementById('icon-meeting');
-                    let paths = icono.querySelectorAll('path');
-                    paths.forEach(path => {
-                        if (path.style.stroke == 'none') {
-                            path.style.stroke = `${doc.color_icon}`;
-                        }
-                    });
+                    if (icono) {
+                        let paths = icono.querySelectorAll('path');
+                        paths.forEach(path => {
+                            if (path.style.stroke == 'none') {
+                                path.style.stroke = `${doc.color_icon}`;
+                            }
+                        });
+                    }
                     
                     const symbols = document.querySelectorAll('symbol');
                     symbols.forEach(symbol => {
@@ -576,18 +576,27 @@ frappe.db.get_single_value('pibiFrappe Settings', 'look_and_feel')
     }
 });
 
+
 // Footer view
-frappe.db.get_single_value('pibiFrappe Settings', 'html_footer_view')
-.then(r => {
-    if (r && r != '') {
-        // Warning: Do not use the CSS of this custom because the footer is in another scope and only assumes classes already defined
-        const footer = document.querySelector('div.layout-footer.hide');    
-        if (footer) {
-            footer.innerHTML = r ;
-            footer.classList.remove('hide');
-        }
+frappe.router.on("change", () => {
+    vrun = frappe.get_route();
+    if ( vrun && (vrun[0] === "Form" || vrun[0] === "List") ) {
+        frappe.after_ajax(() => { 
+            // Warning: Do not use the CSS of this custom because the footer is in another scope and only assumes classes already defined
+            frappe.db.get_single_value('pibiFrappe Settings', 'html_footer_view')
+            .then(r => {
+                if (r && r != '') {
+                    const footer = document.querySelector('div.layout-footer.hide');
+                    if (footer) {
+                        footer.innerHTML = r ;
+                        footer.classList.remove('hide');
+                    }
+                }
+            });
+        });
     }
 });
+
 
 // New common functionality - SQL API RESTful ( /api/method/pfp-sql-exe )
 // You should look into Server Script "pFP SQL EXE"
