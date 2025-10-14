@@ -16,12 +16,15 @@
   "ncf_import_eml",
   "ncf_attach_desc",
   "ncf_sql_api",
-  "additional_settings_tab",
+  "section_break_pnic",
+  "html_settings",
+  "login_page_tab",
   "look_and_feel_login_section",
   "image_login",
   "column_break_zypn",
   "blur_image",
   "image_darkening",
+  "font_family",
   "section_break_cuym",
   "column_break_tvnm",
   "bc_red",
@@ -32,11 +35,28 @@
   "tc_green",
   "tc_blue",
   "column_break_jfie",
-  "adc_color",
+  "adc_red",
   "adc_green",
   "adc_blue",
-  "section_break_pnic",
-  "html_settings"
+  "section_break_yzzp",
+  "html_disclaimer",
+  "look_and_feel_tab",
+  "look_and_feel",
+  "colors_for_theme_frappe_light_section",
+  "color_base",
+  "color_base_light",
+  "color_text",
+  "column_break_roma",
+  "color_menu",
+  "color_text_menu",
+  "color_icon",
+  "column_break_iunf",
+  "color_corporate",
+  "color_corporate_light",
+  "color_scroll",
+  "color_bg_scroll",
+  "footer_view_section",
+  "html_footer_view"
  ],
  "fields": [
   {
@@ -103,13 +123,6 @@
    "options": "pibiFrappe Document"
   },
   {
-   "default": "0.90",
-   "fieldname": "additional_settings_tab",
-   "fieldtype": "Tab Break",
-   "label": "Additional settings",
-   "read_only": 1
-  },
-  {
    "default": "\"/assets/pibifrappe/images/login.png\"",
    "fieldname": "image_login",
    "fieldtype": "Data",
@@ -133,26 +146,27 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "243",
+   "default": "204",
    "fieldname": "bc_red",
    "fieldtype": "Int",
    "label": "Background Color - Red"
   },
   {
-   "default": "243",
+   "default": "222",
    "fieldname": "bc_green",
    "fieldtype": "Int",
    "label": "Green"
   },
   {
-   "default": "243",
+   "default": "236",
    "fieldname": "bc_blue",
    "fieldtype": "Int",
    "label": "Blue"
   },
   {
    "fieldname": "section_break_pnic",
-   "fieldtype": "Section Break"
+   "fieldtype": "Section Break",
+   "label": "Additional settings"
   },
   {
    "default": "1",
@@ -161,6 +175,7 @@
    "label": "Blur the transition to the image"
   },
   {
+   "default": "0.80",
    "description": " (between 0 and 1)",
    "fieldname": "image_darkening",
    "fieldtype": "Float",
@@ -180,19 +195,19 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "54",
+   "default": "70",
    "fieldname": "tc_red",
    "fieldtype": "Int",
    "label": "Title Color - Red"
   },
   {
-   "default": "125",
+   "default": "130",
    "fieldname": "tc_green",
    "fieldtype": "Int",
    "label": "Green"
   },
   {
-   "default": "184",
+   "default": "180",
    "fieldname": "tc_blue",
    "fieldtype": "Int",
    "label": "Blue"
@@ -202,28 +217,156 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "10",
-   "fieldname": "adc_color",
-   "fieldtype": "Int",
-   "label": "Access Data Color - Red"
-  },
-  {
-   "default": "48",
+   "default": "47",
    "fieldname": "adc_green",
    "fieldtype": "Int",
    "label": "Green"
   },
   {
-   "default": "78",
+   "default": "45",
    "fieldname": "adc_blue",
    "fieldtype": "Int",
    "label": "Blue"
+  },
+  {
+   "default": "24",
+   "fieldname": "adc_red",
+   "fieldtype": "Int",
+   "label": "Access Data Color - Red"
+  },
+  {
+   "default": "\"Verdana\", \"Tahoma\", \"Segoe UI\", \"Helvetica\", \"Arial\", \"Figtree\"",
+   "description": "Ex.: \"Verdana\", \"Tahoma\", \"Segoe UI\", \"Helvetica\", \"Arial\", \"Figtree\"",
+   "fieldname": "font_family",
+   "fieldtype": "Data",
+   "label": "Font Family"
+  },
+  {
+   "fieldname": "section_break_yzzp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "<h4 style=\"color: rgb(70,130,180);\">{{ _(\"Smart management\") }} </h4>\n  <div class=\"disclaimer\">\n    <a rel=\"noreferrer\" class=\"cursor-pointer font-normal underline\" target=\"_blank\" href=\"#\"> {{ _(\"Terms of use\") }} </a>\n    <span>|</span>\n    <a rel=\"noreferrer\" class=\"cursor-pointer font-normal underline\" target=\"_blank\" href=\"#\"> {{ _(\"Privacy Policy\") }}</a>\n  </div>\n  <br>\n  <p>\u00a9 pibiCo, 2025</p>",
+   "fieldname": "html_disclaimer",
+   "fieldtype": "HTML Editor",
+   "label": "HTML Disclaimer"
+  },
+  {
+   "default": "0.90",
+   "fieldname": "login_page_tab",
+   "fieldtype": "Tab Break",
+   "label": "Login page",
+   "read_only": 1
+  },
+  {
+   "fieldname": "look_and_feel_tab",
+   "fieldtype": "Tab Break",
+   "label": "Look and Feel"
+  },
+  {
+   "depends_on": "eval: doc.look_and_feel",
+   "fieldname": "colors_for_theme_frappe_light_section",
+   "fieldtype": "Section Break",
+   "label": "Colors for theme Frappe Light"
+  },
+  {
+   "default": "#626a70",
+   "fieldname": "color_base",
+   "fieldtype": "Color",
+   "label": "Color Base",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "default": "#f0f8fc",
+   "fieldname": "color_base_light",
+   "fieldtype": "Color",
+   "label": "Color Base Light",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "default": "#e1eef7",
+   "fieldname": "color_text",
+   "fieldtype": "Color",
+   "label": "Color Text",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "fieldname": "column_break_roma",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#4682b4",
+   "fieldname": "color_menu",
+   "fieldtype": "Color",
+   "label": "Color Menu",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "default": "#96c9f2",
+   "fieldname": "color_text_menu",
+   "fieldtype": "Color",
+   "label": "Color Text Menu",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "default": "#60a7e0",
+   "fieldname": "color_icon",
+   "fieldtype": "Color",
+   "label": "Color Icon",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "fieldname": "column_break_iunf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#4682b4",
+   "fieldname": "color_corporate",
+   "fieldtype": "Color",
+   "label": "Color Corporate",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "default": "#6abbfc",
+   "fieldname": "color_corporate_light",
+   "fieldtype": "Color",
+   "label": "Color Corporate Light",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "default": "0",
+   "fieldname": "look_and_feel",
+   "fieldtype": "Check",
+   "label": "Custom Frappe Light theme"
+  },
+  {
+   "default": "#4682b4",
+   "fieldname": "color_scroll",
+   "fieldtype": "Color",
+   "label": "Color Scroll",
+   "mandatory_depends_on": "eval: doc.look_and_feel"
+  },
+  {
+   "default": "#ccdeec",
+   "fieldname": "color_bg_scroll",
+   "fieldtype": "Color",
+   "label": "Color BG Scroll"
+  },
+  {
+   "fieldname": "footer_view_section",
+   "fieldtype": "Section Break",
+   "label": "Footer view"
+  },
+  {
+   "fieldname": "html_footer_view",
+   "fieldtype": "HTML Editor",
+   "label": "HTML Footer view"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-10-13 12:28:39.299235",
+ "modified": "2025-10-14 17:44:23.641323",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

@@ -477,6 +477,118 @@ frappe.db.get_single_value('pibiFrappe Settings', 'ncf_attach_desc')
     }
 });
 
+// Look and Feel
+frappe.db.get_single_value('pibiFrappe Settings', 'look_and_feel')
+.then(r => {
+    if (r == 1) {
+        frappe.db.get_doc('pibiFrappe Settings')
+        .then(doc => {
+            console.log(doc);
+            if (doc && doc.color_base) {
+                let styleId = 'LookAndFeel'; 
+                const root = document.documentElement;
+                let theme_mode = root.getAttribute("data-theme-mode");
+                console.log(theme_mode);
+                if (theme_mode == "dark") {
+                    let style = document.getElementById(styleId);
+                    if (style) {
+                        document.head.removeChild(style);
+                    }
+                    
+                } else if (!document.getElementById(styleId)) {
+                    let style = document.createElement('style');
+                    style.id = styleId;
+                    
+                    style.innerHTML = `
+                    :root, [data-theme=light] {
+                    --brand-color: var(--primary);
+                    --bg-color: white;
+                    --fg-color: ${doc.color_base_light};
+                    --navbar-bg: white;
+                    --scrollbar-thumb-color: ${doc.color_scroll};
+                    --scrollbar-track-color: ${doc.color_bg_scroll};
+                    --sidebar-select-color: ${doc.color_corporate};
+                    --icon-stroke: ${doc.color_corporate_light};
+                    --control-bg: ${doc.color_text};
+                    }
+                    .form-sidebar,    .layout-side-section {
+                            background-color:   ${doc.color_menu} !important;
+                            border-radius: var(--border-radius-md);
+                    }
+                    @media (max-width: 991px) {
+                        .layout-side-section .overlay-sidebar {
+                            background-color:   ${doc.color_menu} !important;
+                        }
+                    }
+                    .form-sidebar {
+                        padding-top: 10px;
+                    }
+                    .sidebar-item-label, .sidebar-action,  .sidebar-action a, .sidebar-action li, 
+                    .sidebar-label, .form-sidebar, .form-sidebar li , .form-sidebar a, 
+                    .layout-side-section div.stat-value, .layout-side-section div.stat-label, .layout-side-section a, .layout-side-section h5,
+                    .sidebar-container div.control-data .control-label, .sidebar-container .checkbox .label-area {
+                            color:  ${doc.color_text_menu} !important;
+                    }
+                    .awesomplete li  {
+                            color:  var(--primary-color)!important;
+                    }
+                    use.like-icon {
+                            stroke: var(--gray-200)!important;
+                    }
+                    [data-page-route=Workspaces] .layout-main .layout-side-section,
+                    [data-page-route=Workspaces] .layout-main .layout-main-section-wrapper {
+                        scrollbar-color: var(--scrollbar-thumb-color) transparent;
+                    }
+                    .frappe-control .control-label.reqd:after {
+                        content: " *";
+                        color: ${doc.color_corporate};
+                    }
+                    .collapse-indicator .es-icon {
+                        stroke: ${doc.color_corporate} !important;
+                    }
+                    
+                    input.bold, select.bold {
+                        background-color:   var(--control-bg) !important;
+                    }
+                    `;
+                    document.head.appendChild(style);
+                    let icono = document.getElementById('icon-meeting');
+                    let paths = icono.querySelectorAll('path');
+                    paths.forEach(path => {
+                        if (path.style.stroke == 'none') {
+                            path.style.stroke = `${doc.color_icon}`;
+                        }
+                    });
+                    
+                    const symbols = document.querySelectorAll('symbol');
+                    symbols.forEach(symbol => {
+                        let paths = symbol.querySelectorAll('path');
+                        paths.forEach(path => {
+                            if (path.style.stroke == 'rgb(0, 0, 0)') {
+                                path.style.stroke = `${doc.color_icon}`;
+                            }
+                        });
+                    });
+                }
+
+            }
+        });
+    }
+});
+
+// Footer view
+frappe.db.get_single_value('pibiFrappe Settings', 'html_footer_view')
+.then(r => {
+    if (r && r != '') {
+        // Warning: Do not use the CSS of this custom because the footer is in another scope and only assumes classes already defined
+        const footer = document.querySelector('div.layout-footer.hide');    
+        if (footer) {
+            footer.innerHTML = r ;
+            footer.classList.remove('hide');
+        }
+    }
+});
+
 // New common functionality - SQL API RESTful ( /api/method/pfp-sql-exe )
 // You should look into Server Script "pFP SQL EXE"
 

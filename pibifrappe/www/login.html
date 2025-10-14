@@ -38,7 +38,7 @@
 {% endif %}
 <div class="page-card-actions">
 	{% if not disable_user_pass_login %}
-	<button class="btn btn-sm btn-primary btn-block btn-login" type="submit" style="background-color: rgb(10, 48, 78);">
+	<button class="btn btn-sm btn-primary btn-block btn-login" type="submit" style="background-color: rgb({{ adcred }}, {{ adcgreen }}, {{ adcblue }});">
 		{{ _("Login") }}</button>
 	{% endif %}
 	{% if ldap_settings and ldap_settings.enabled %}
@@ -83,7 +83,7 @@
 		align-items: center;
 		justify-content: center;
 		min-height: 100vh;
-		font-family: Figtree, 'sans serif';
+		font-family: {{ fontfamily }}, 'sans serif';
 		width: 100%;
 		padding-bottom: 0;
 		margin-bottom: 0;
@@ -301,6 +301,8 @@
 			</form>
 		</div>
 	</section>
+
+    <div class="pibifrappe-disclaimer">{{ htmldisclaimer }}</div>
 </div>
 
 <div class="pibifrappe-image"></div>
@@ -309,6 +311,15 @@
 
 {% block script %}
 <script>{% include "templates/includes/login/login.js" %}</script>
+<script>
+	frappe.ready(() => {
+	// Traducir todos los elementos con data-translate
+	document.querySelectorAll('[data-translate]').forEach(el => {
+		const original = el.getAttribute('data-translate');
+		el.textContent = __(original);
+	});
+	});
+</script>
 {% endblock %}
 
 {% block sidebar %}{% endblock %}
