@@ -292,7 +292,7 @@ frappe.router.on("change", () => {
                                     reqd: 1,
                                     onchange: function() {
                                         frappe.call({
-                                        method: 'pibifrappe.utils.import_eml',
+                                        method: 'pibifrappe.pibifrappe.utils.import_eml',
                                         args: {
                                             'eml_file': dialog.get_value('eml_file'),
                                             'doctype': frm.doc.doctype,
@@ -340,7 +340,7 @@ frappe.router.on("change", () => {
                                     values.contact_owner = frm.doc.owner;  // Get the owner of the parent form
                                         
                                     frappe.call({
-                                    method: 'pibifrappe.utils.create_communication',
+                                    method: 'pibifrappe.pibifrappe.utils.create_communication',
                                     args: {"args": values},  // Pass values directly as a dictionary
                                     callback: function(r) {
                                         if (!r.exc) {
