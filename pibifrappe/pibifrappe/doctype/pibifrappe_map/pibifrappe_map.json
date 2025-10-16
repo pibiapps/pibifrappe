@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "autoname": "field:document",
+ "creation": "2025-10-15 10:16:14.388610",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "doctype_map_view_section",
+  "document",
+  "marker_change_section",
+  "marker_changed",
+  "marker_field",
+  "markers",
+  "information_to_display_section",
+  "title_field",
+  "info",
+  "section_break_vyto",
+  "style_sheet"
+ ],
+ "fields": [
+  {
+   "fieldname": "document",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Document",
+   "options": "DocType",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "doctype_map_view_section",
+   "fieldtype": "Section Break",
+   "label": "DocType map view"
+  },
+  {
+   "depends_on": "eval: doc.document",
+   "fieldname": "marker_change_section",
+   "fieldtype": "Section Break",
+   "label": "Marker change"
+  },
+  {
+   "default": "0",
+   "fieldname": "marker_changed",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Change standard marker"
+  },
+  {
+   "depends_on": "eval: doc.marker_changed",
+   "fieldname": "marker_field",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Marker field",
+   "mandatory_depends_on": "eval: doc.marker_changed"
+  },
+  {
+   "depends_on": "eval: doc.marker_changed",
+   "fieldname": "markers",
+   "fieldtype": "Table",
+   "label": "Markers",
+   "mandatory_depends_on": "eval: doc.marker_changed",
+   "options": "pibiFrappe Map Marker"
+  },
+  {
+   "depends_on": "eval: doc.document",
+   "fieldname": "information_to_display_section",
+   "fieldtype": "Section Break",
+   "label": "Information to display"
+  },
+  {
+   "fieldname": "info",
+   "fieldtype": "Table",
+   "label": "Info",
+   "options": "pibiFrappe Map Info"
+  },
+  {
+   "depends_on": "eval: doc.document",
+   "fieldname": "section_break_vyto",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": ".docm-popup .leaflet-popup-content {\n    margin: 0;\n    padding: 0;\n}\n.docm-popup-container {\n    padding: 15px;\n    min-width: 300px;\n    font-family: var(--font-family-sans-serif);\n}\n.popup-header {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    margin-bottom: 10px;\n}\n.popup-title {\n    font-size: 16px;\n    font-weight: 600;\n    color: var(--heading-color);\n    margin: 0;\n}\n.log-type-badge {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    padding: 4px 10px;\n    border-radius: 4px;\n    color: white;\n    font-size: 12px;\n    font-weight: 500;\n}\n.popup-separator {\n    height: 1px;\n    background: var(--border-color);\n    margin: 10px 0;\n}\n.popup-field {\n    margin-bottom: 8px;\n}\n.popup-label {\n    color: var(--text-muted);\n    font-weight: 600;\n    font-size: 12px;\n    margin-bottom: 2px;\n}\n.popup-value {\n    color: var(--text-color);\n    font-size: 13px;\n}\n.popup-links {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}   \n.primary-link, .secondary-link {\n    color: var(--primary-color);\n    text-decoration: none;\n    font-size: 13px;\n    font-weight: 500;\n    display: inline-flex;\n    align-items: center;\n    gap: 5px;\n}\n.primary-link:hover, .secondary-link:hover {\n    text-decoration: underline;\n}\n.secondary-link {\n    color: var(--text-muted);\n}\n.text-warning {\n    color: #ffa00a;\n}\n.custom-div-icon {\n    background: transparent;\n    border: none;\n}",
+   "fieldname": "style_sheet",
+   "fieldtype": "Text",
+   "label": "Style Sheet"
+  },
+  {
+   "fieldname": "title_field",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Title field",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-15 20:55:04.914657",
+ "modified_by": "Administrator",
+ "module": "pibiFrappe",
+ "name": "pibiFrappe Map",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

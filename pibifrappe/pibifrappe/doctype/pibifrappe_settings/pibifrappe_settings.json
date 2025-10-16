@@ -49,12 +49,12 @@
   "column_break_roma",
   "color_menu",
   "color_text_menu",
-  "color_icon",
+  "color_scroll",
+  "color_bg_scroll",
   "column_break_iunf",
   "color_corporate",
   "color_corporate_light",
-  "color_scroll",
-  "color_bg_scroll",
+  "color_icon",
   "footer_view_section",
   "html_footer_view"
  ],
@@ -284,7 +284,7 @@
    "mandatory_depends_on": "eval: doc.look_and_feel"
   },
   {
-   "default": "#e1eef7",
+   "default": "#f7fcff",
    "fieldname": "color_text",
    "fieldtype": "Color",
    "label": "Color Text",
@@ -295,24 +295,24 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "#4682b4",
+   "default": "#f7fbfc",
    "fieldname": "color_menu",
    "fieldtype": "Color",
    "label": "Color Menu",
    "mandatory_depends_on": "eval: doc.look_and_feel"
   },
   {
-   "default": "#96c9f2",
+   "default": "#123552",
    "fieldname": "color_text_menu",
    "fieldtype": "Color",
    "label": "Color Text Menu",
    "mandatory_depends_on": "eval: doc.look_and_feel"
   },
   {
-   "default": "#60a7e0",
+   "default": "#c288f7",
    "fieldname": "color_icon",
    "fieldtype": "Color",
-   "label": "Color Icon",
+   "label": "Color Icon fill",
    "mandatory_depends_on": "eval: doc.look_and_feel"
   },
   {
@@ -320,17 +320,17 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "#4682b4",
+   "default": "#b8defc",
    "fieldname": "color_corporate",
    "fieldtype": "Color",
    "label": "Color Corporate",
    "mandatory_depends_on": "eval: doc.look_and_feel"
   },
   {
-   "default": "#6abbfc",
+   "default": "#4682b4",
    "fieldname": "color_corporate_light",
    "fieldtype": "Color",
-   "label": "Color Corporate Light",
+   "label": "Color Corporate Light (icon)",
    "mandatory_depends_on": "eval: doc.look_and_feel"
   },
   {
@@ -367,7 +367,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-10-14 19:41:32.773649",
+ "modified": "2025-10-15 09:46:37.007068",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

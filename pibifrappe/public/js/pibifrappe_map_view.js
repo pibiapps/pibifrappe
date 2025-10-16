@@ -1,0 +1,223 @@
+// pibiFrappe Map View Override
+// This extends the base MapView class to customize the popup for DocTypes 
+
+frappe.provide("frappe.views");
+
+// Store the original MapView class
+const OriginalMapView = frappe.views.MapView;
+
+// Override the MapView class
+frappe.views.MapView = class CustomMapView extends OriginalMapView {
+    async render_map_view() {
+        // Call the parent render_map_view to set up the map
+        this.map_id = frappe.dom.get_unique_id();
+        this.$result.html(`<div id="${this.map_id}" class="map-view-container"></div>`);
+        L.Icon.Default.imagePath = frappe.utils.map_defaults.image_path;
+        this.map = L.map(this.map_id).setView(
+            [43.5453, -5.6615],
+            frappe.utils.map_defaults.zoom
+        );
+        L.tileLayer(frappe.utils.map_defaults.tiles, frappe.utils.map_defaults.options).addTo(
+            this.map
+        );
+        L.control.scale().addTo(this.map);
+        
+        if (this.coords.features && this.coords.features.length) {
+            frappe.db.get_doc('pibiFrappe Map', this.doctype)
+            .then(docm => {
+                if (docm && docm.document === this.doctype) {
+                    await this.renderDocmPoints(docm);
+                    // Fit bounds to show all markers for Employee Checkin
+                    this.fitBoundsToMarkers();
+                } else {
+                    // Use default rendering for other doctypes
+                    this.renderDefaultPoints();
+                    // Pan to the last coordinate for other doctypes
+                    let lastCoords = this.coords.features[0].geometry.coordinates.reverse();
+                    this.map.panTo(lastCoords, 8);
+                }
+            });
+        }
+    }
+
+    async renderDocmPoints(docm) {
+        // Add custom styles for the popup
+        this.addCustomStyles(docm);
+
+        // Store all markers to calculate bounds later
+        this.docmMarkers = [];
+
+        for (let feature of this.coords.features) {
+            const docName = feature.properties.name;
+            
+            try {
+                // Fetch complete Employee Checkin data
+                const result = await frappe.db.get_list(docm.document, {
+                    fields: ['*'],
+                    filters: { name: docName },
+                    limit: 1
+                });
+                
+                if (result && result.length > 0) {
+                    feature.properties = {
+                        ...feature.properties,
+                        ...result[0]
+                    };
+                }
+            } catch (err) {
+                console.error(`Error fetching ${docm.document} data for ${docName}:`, err);
+            }
+
+            const popupContent = this.getDocmPopupContent(feature.properties);
+            
+            // Create custom marker with color based on log type
+            const markerColor = feature.properties.log_type === 'IN' ? '#28a745' : '#dc3545';
+            const markerIcon = L.divIcon({
+                html: `<div style="background-color: ${markerColor}; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+                className: 'custom-div-icon',
+                iconSize: [16, 16],
+                iconAnchor: [8, 8]
+            });
+
+            const coords = feature.geometry.coordinates.slice().reverse();
+            const marker = L.marker(coords, { icon: markerIcon })
+                .bindPopup(popupContent, {
+                    maxWidth: 350,
+                    className: 'docm-popup'
+                })
+                .addTo(this.map);
+
+            // Store marker for bounds calculation
+            this.docmMarkers.push(marker);
+        }
+    }
+
+    renderDefaultPoints() {
+        // Default rendering for other doctypes
+        this.coords.features.forEach((feature) => {
+            const popupContent = `
+                <div class="p-3">
+                    <div class="font-bold mb-2">${feature.properties.name}</div>
+                    <a href="/app/${frappe.router.slug(this.doctype)}/${feature.properties.name}">View Details</a>
+                </div>
+            `;
+            
+            L.geoJSON(feature)
+                .bindPopup(popupContent)
+                .addTo(this.map);
+        });
+    }
+
+    getDocmPopupContent(props) {
+        // Format date and time
+        const checkinDate = props.time ? frappe.datetime.str_to_user(props.time).split(' ')[0] : '';
+        const checkinTime = props.time ? moment(props.time).format('HH:mm:ss') : '';
+        
+        // Determine log type styles
+        const logTypeColor = props.log_type === 'IN' ? '#28a745' : '#dc3545';
+        const logTypeIcon = props.log_type === 'IN' ? 'log-in' : 'log-out';
+        
+        let content = `
+            <div class="docm-popup-container">
+                <div class="popup-header">
+                    <div class="popup-title">${props.employee_name || props.employee}</div>
+                    <span class="log-type-badge" style="background-color: ${logTypeColor};">
+                        <i class="fa fa-sign-${logTypeIcon}"></i> ${__(props.log_type)}
+                    </span>
+                </div>
+                
+                <div class="popup-separator"></div>
+                
+                <div class="popup-field">
+                    <div class="popup-label">${__('Date')}</div>
+                    <div class="popup-value">${checkinDate}</div>
+                </div>
+                
+                <div class="popup-field">
+                    <div class="popup-label">${__('Time')}</div>
+                    <div class="popup-value">${checkinTime}</div>
+                </div>
+        `;
+
+        // Add optional fields if they exist
+        if (props.shift) {
+            content += `
+                <div class="popup-field">
+                    <div class="popup-label">${__('Shift')}</div>
+                    <div class="popup-value">${props.shift}</div>
+                </div>
+            `;
+        }
+
+        if (props.device_id) {
+            content += `
+                <div class="popup-field">
+                    <div class="popup-label">${__('Device ID')}</div>
+                    <div class="popup-value">${props.device_id}</div>
+                </div>
+            `;
+        }
+
+        if (props.skip_auto_attendance) {
+            content += `
+                <div class="popup-field">
+                    <div class="popup-label">${__('Skip Auto Attendance')}</div>
+                    <div class="popup-value"><i class="fa fa-check text-warning"></i></div>
+                </div>
+            `;
+        }
+
+        // Add links
+        content += `
+                <div class="popup-separator"></div>
+                
+                <div class="popup-links">
+                    <a href="/app/employee-checkin/${props.name}" target="_blank" class="primary-link">
+                        <i class="fa fa-external-link"></i> ${__('View Check-in Record')}
+                    </a>
+        `;
+
+        if (props.employee) {
+            content += `
+                    <a href="/app/employee/${props.employee}" target="_blank" class="secondary-link">
+                        <i class="fa fa-user"></i> ${__('View Employee Profile')}
+                    </a>
+            `;
+        }
+
+        content += `
+                </div>
+            </div>
+        `;
+
+        return content;
+    }
+
+    addCustomStyles(docm) {
+        if (!document.getElementById('docm-map-styles')) {
+            const styleSheet = document.createElement('style');
+            styleSheet.id = 'docm-map-styles';
+            styleSheet.textContent = ` ${docm.style_sheet} `;
+            document.head.appendChild(styleSheet);
+        } else {
+            const styleSheet = document.getElementById('docm-map-styles');
+            styleSheet.textContent = ` ${docm.style_sheet} `;
+        }
+    }
+
+    fitBoundsToMarkers() {
+        if (this.docmMarkers && this.docmMarkers.length > 0) {
+            // Create a feature group from markers
+            const group = new L.featureGroup(this.docmMarkers);
+            
+            // Get bounds of all markers
+            const bounds = group.getBounds();
+            
+            // Fit map to bounds with some padding
+            this.map.fitBounds(bounds, {
+                padding: [50, 50],
+                maxZoom: 16 // Prevent zooming in too close if only one marker
+            });
+        }
+    }
+};

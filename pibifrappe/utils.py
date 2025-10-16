@@ -1,5 +1,6 @@
 import frappe
 import math
+import requests
 
 from frappe.utils.file_manager import get_file_path, save_file
 from frappe import get_doc, _, msgprint, throw, enqueue
@@ -132,3 +133,36 @@ def clear_document_cache(doctype):
     frappe.cache().delete_value(f"report:{doctype}")
     frappe.cache().delete_value(f"doctype:{doctype}")
     frappe.cache().delete_value(f"{doctype}")
+
+@frappe.whitelist()
+def get_coordinates_from_address(address=None, city=None, province=None, country=None, postal_code=None):
+  base_url = "https://nominatim.openstreetmap.org/search"
+  headers = {
+    "User-Agent": "pibiaid/0.0.1"
+  }
+  params = {
+    "format": "json",
+    "limit": 1
+  }
+
+  if address:
+    params["street"] = address
+  if city:
+    params["city"] = city
+  if province:
+    params["state"] = province
+  if country:
+    params["country"] = country
+  if postal_code:
+    params["postalcode"] = postal_code
+
+  response = requests.get(base_url, headers=headers, params=params)
+
+  if response.status_code == 200:
+    data = response.json()
+
+    if data:
+      return data
+  else:
+    frappe.log_error(f"Failed to fetch geolocation for address: {address}", "Nominatim API Error")
+    return None

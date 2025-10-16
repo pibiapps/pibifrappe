@@ -12,7 +12,10 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/pibifrappe/css/pibifrappe.css"
-app_include_js = ["/assets/pibifrappe/js/pibifrappe.js"]
+app_include_js = [
+    "/assets/pibifrappe/js/pibifrappe.js",
+    "/assets/pibifrappe/js/pibifrappe_map_view.js"
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/pibifrappe/css/pibifrappe.css"

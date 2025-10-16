@@ -1,0 +1,26 @@
+import frappe
+
+@frappe.whitelist()
+def get_doctypes_with_coordinates(doctype, txt, searchfield, start, page_len, filters):
+    doctypes = frappe.db.sql("""
+        SELECT name
+        FROM `tabDocType`
+        WHERE issingle = 0
+          AND istable = 0
+          AND is_virtual = 0
+          AND name IN (
+              SELECT parent
+              FROM `tabDocField`
+              WHERE fieldname IN ('longitude', 'latitude')
+              GROUP BY parent
+              HAVING COUNT(DISTINCT fieldname) = 2
+          )
+          AND name LIKE %(txt)s
+        ORDER BY name
+        LIMIT %(start)s, %(page_len)s
+    """, {
+        "txt": f"%{txt}%",
+        "start": start,
+        "page_len": page_len,
+    })
+    return doctypes
