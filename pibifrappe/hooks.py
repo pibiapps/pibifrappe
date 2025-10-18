@@ -239,7 +239,12 @@ fixtures = [
   {
     "dt": "Server Script",
     "filters": [["module", "in", ["pibiFrappe"]]]
-  }
+  },
+  { "dt": "pibiFrappe Route Type" },
+  { "dt": "pibiFrappe CCAA" },
+  { "dt": "pibiFrappe Province" },
+  { "dt": "pibiFrappe Municipality" },
+  { "dt": "pibiFrappe Town" }
 ]
 
 fixtures2 = [  { "dt": "System Settings" },

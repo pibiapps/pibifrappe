@@ -1,0 +1,470 @@
+[
+ {
+  "ccaa": "CASTILLA-LA M.",
+  "code": "2",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.622073",
+  "name": "ALBACETE",
+  "province": "ALBACETE"
+ },
+ {
+  "ccaa": "VALENCIA",
+  "code": "3",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.629355",
+  "name": "ALICANTE",
+  "province": "ALICANTE"
+ },
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "4",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.636262",
+  "name": "ALMERIA",
+  "province": "ALMERIA"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "5",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.643076",
+  "name": "AVILA",
+  "province": "AVILA"
+ },
+ {
+  "ccaa": "EXTREMADURA",
+  "code": "6",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.649933",
+  "name": "BADAJOZ",
+  "province": "BADAJOZ"
+ },
+ {
+  "ccaa": "ILLES BALEARS",
+  "code": "7",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.657044",
+  "name": "I. BALEARS",
+  "province": "I. BALEARS"
+ },
+ {
+  "ccaa": "CATALUÑA",
+  "code": "8",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.664126",
+  "name": "BARCELONA",
+  "province": "BARCELONA"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "9",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.671311",
+  "name": "BURGOS",
+  "province": "BURGOS"
+ },
+ {
+  "ccaa": "EXTREMADURA",
+  "code": "10",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.678149",
+  "name": "CACERES",
+  "province": "CACERES"
+ },
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "11",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.684552",
+  "name": "CADIZ",
+  "province": "CADIZ"
+ },
+ {
+  "ccaa": "VALENCIA",
+  "code": "12",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.691236",
+  "name": "CASTELLON",
+  "province": "CASTELLON"
+ },
+ {
+  "ccaa": "CASTILLA-LA M.",
+  "code": "13",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.697556",
+  "name": "CIUDAD REAL",
+  "province": "CIUDAD REAL"
+ },
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "14",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.703902",
+  "name": "CORDOBA",
+  "province": "CORDOBA"
+ },
+ {
+  "ccaa": "GALICIA",
+  "code": "15",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.710268",
+  "name": "A CORUÑA",
+  "province": "A CORUÑA"
+ },
+ {
+  "ccaa": "CASTILLA-LA M.",
+  "code": "16",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.716514",
+  "name": "CUENCA",
+  "province": "CUENCA"
+ },
+ {
+  "ccaa": "CATALUÑA",
+  "code": "17",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.722886",
+  "name": "GIRONA",
+  "province": "GIRONA"
+ },
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "18",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.729042",
+  "name": "GRANADA",
+  "province": "GRANADA"
+ },
+ {
+  "ccaa": "CASTILLA-LA M.",
+  "code": "19",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.734926",
+  "name": "GUADALAJARA",
+  "province": "GUADALAJARA"
+ },
+ {
+  "ccaa": "PAIS VASCO",
+  "code": "20",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.740854",
+  "name": "GIPUZKOA",
+  "province": "GIPUZKOA"
+ },
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "21",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.746781",
+  "name": "HUELVA",
+  "province": "HUELVA"
+ },
+ {
+  "ccaa": "ARAGON",
+  "code": "22",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.752741",
+  "name": "HUESCA",
+  "province": "HUESCA"
+ },
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "23",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.758708",
+  "name": "JAEN",
+  "province": "JAEN"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "24",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.764656",
+  "name": "LEON",
+  "province": "LEON"
+ },
+ {
+  "ccaa": "CATALUÑA",
+  "code": "25",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.770841",
+  "name": "LLEIDA",
+  "province": "LLEIDA"
+ },
+ {
+  "ccaa": "LA RIOJA",
+  "code": "26",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.777352",
+  "name": "LA RIOJA",
+  "province": "LA RIOJA"
+ },
+ {
+  "ccaa": "GALICIA",
+  "code": "27",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.783958",
+  "name": "LUGO",
+  "province": "LUGO"
+ },
+ {
+  "ccaa": "MADRID",
+  "code": "28",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.790001",
+  "name": "MADRID",
+  "province": "MADRID"
+ },
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "29",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.796340",
+  "name": "MALAGA",
+  "province": "MALAGA"
+ },
+ {
+  "ccaa": "MURCIA",
+  "code": "30",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.802485",
+  "name": "MURCIA",
+  "province": "MURCIA"
+ },
+ {
+  "ccaa": "NAVARRA",
+  "code": "31",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.808638",
+  "name": "NAVARRA",
+  "province": "NAVARRA"
+ },
+ {
+  "ccaa": "GALICIA",
+  "code": "32",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.814723",
+  "name": "OURENSE",
+  "province": "OURENSE"
+ },
+ {
+  "ccaa": "PDO. ASTURIAS",
+  "code": "33",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.820802",
+  "name": "ASTURIAS",
+  "province": "ASTURIAS"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "34",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.826926",
+  "name": "PALENCIA",
+  "province": "PALENCIA"
+ },
+ {
+  "ccaa": "CANARIAS",
+  "code": "35",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.830697",
+  "name": "LAS PALMAS",
+  "province": "LAS PALMAS"
+ },
+ {
+  "ccaa": "GALICIA",
+  "code": "36",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.836768",
+  "name": "PONTEVEDRA",
+  "province": "PONTEVEDRA"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "37",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.842860",
+  "name": "SALAMANCA",
+  "province": "SALAMANCA"
+ },
+ {
+  "ccaa": "CANARIAS",
+  "code": "38",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.848846",
+  "name": "S.C.TENERIFE",
+  "province": "S.C.TENERIFE"
+ },
+ {
+  "ccaa": "CANTABRIA",
+  "code": "39",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.854958",
+  "name": "CANTABRIA",
+  "province": "CANTABRIA"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "40",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.860872",
+  "name": "SEGOVIA",
+  "province": "SEGOVIA"
+ },
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "41",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.869594",
+  "name": "SEVILLA",
+  "province": "SEVILLA"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "42",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.881393",
+  "name": "SORIA",
+  "province": "SORIA"
+ },
+ {
+  "ccaa": "CATALUÑA",
+  "code": "43",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.889016",
+  "name": "TARRAGONA",
+  "province": "TARRAGONA"
+ },
+ {
+  "ccaa": "ARAGON",
+  "code": "44",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.897635",
+  "name": "TERUEL",
+  "province": "TERUEL"
+ },
+ {
+  "ccaa": "CASTILLA-LA M.",
+  "code": "45",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.906190",
+  "name": "TOLEDO",
+  "province": "TOLEDO"
+ },
+ {
+  "ccaa": "VALENCIA",
+  "code": "46",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.914609",
+  "name": "VALENCIA",
+  "province": "VALENCIA"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "47",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.920413",
+  "name": "VALLADOLID",
+  "province": "VALLADOLID"
+ },
+ {
+  "ccaa": "PAIS VASCO",
+  "code": "48",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.926223",
+  "name": "BIZKAIA",
+  "province": "BIZKAIA"
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "49",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.932034",
+  "name": "ZAMORA",
+  "province": "ZAMORA"
+ },
+ {
+  "ccaa": "ARAGON",
+  "code": "50",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.937799",
+  "name": "ZARAGOZA",
+  "province": "ZARAGOZA"
+ },
+ {
+  "ccaa": "CEUTA",
+  "code": "51",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.943533",
+  "name": "CEUTA",
+  "province": "CEUTA"
+ },
+ {
+  "ccaa": "MELILLA",
+  "code": "52",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.949255",
+  "name": "MELILLA",
+  "province": "MELILLA"
+ },
+ {
+  "ccaa": "PAIS VASCO",
+  "code": "1",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Province",
+  "modified": "2025-10-17 12:02:16.597039",
+  "name": "ARABA/ALAVA",
+  "province": "ARABA/ALAVA"
+ }
+]

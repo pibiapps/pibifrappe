@@ -1,0 +1,2918 @@
+[
+ {
+  "abbreviation": "ACCE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.506902",
+  "name": "ACCES",
+  "route_type": "ACCES",
+  "two_char_abbrev": "AC"
+ },
+ {
+  "abbreviation": "ACCES",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.529904",
+  "name": "ACCESO",
+  "route_type": "ACCESO",
+  "two_char_abbrev": "AC"
+ },
+ {
+  "abbreviation": "ACEQ",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.534827",
+  "name": "ACEQUIA",
+  "route_type": "ACEQUIA",
+  "two_char_abbrev": "AE"
+ },
+ {
+  "abbreviation": "ACERA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.540651",
+  "name": "ACERA",
+  "route_type": "ACERA",
+  "two_char_abbrev": "AA"
+ },
+ {
+  "abbreviation": "ALAM",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.546578",
+  "name": "ALAMEDA",
+  "route_type": "ALAMEDA",
+  "two_char_abbrev": "AL"
+ },
+ {
+  "abbreviation": "ALDAP",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.552883",
+  "name": "ALDAPA",
+  "route_type": "ALDAPA",
+  "two_char_abbrev": "CT"
+ },
+ {
+  "abbreviation": "ALDEA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.559154",
+  "name": "ALDEA",
+  "route_type": "ALDEA",
+  "two_char_abbrev": "AD"
+ },
+ {
+  "abbreviation": "ALQUE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.565148",
+  "name": "ALQUERIA",
+  "route_type": "ALQUERIA",
+  "two_char_abbrev": "AQ"
+ },
+ {
+  "abbreviation": "ALTO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.571107",
+  "name": "ALTO",
+  "route_type": "ALTO",
+  "two_char_abbrev": "AT"
+ },
+ {
+  "abbreviation": "ANDAD",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.577190",
+  "name": "ANDADOR",
+  "route_type": "ANDADOR",
+  "two_char_abbrev": "AN"
+ },
+ {
+  "abbreviation": "ANGTA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.583253",
+  "name": "ANGOSTA",
+  "route_type": "ANGOSTA",
+  "two_char_abbrev": "AG"
+ },
+ {
+  "abbreviation": "APDRO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.589244",
+  "name": "APEADEIRO",
+  "route_type": "APEADEIRO",
+  "two_char_abbrev": "AO"
+ },
+ {
+  "abbreviation": "APDRO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.597646",
+  "name": "APEADERO",
+  "route_type": "APEADERO",
+  "two_char_abbrev": "AO"
+ },
+ {
+  "abbreviation": "APTES",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.604335",
+  "name": "APARTAMENTS",
+  "route_type": "APARTAMENTS",
+  "two_char_abbrev": "AP"
+ },
+ {
+  "abbreviation": "APTOS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.612126",
+  "name": "APARTAMENTOS",
+  "route_type": "APARTAMENTOS",
+  "two_char_abbrev": "AP"
+ },
+ {
+  "abbreviation": "ARB",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.618943",
+  "name": "ARBOLEDA",
+  "route_type": "ARBOLEDA",
+  "two_char_abbrev": "AB"
+ },
+ {
+  "abbreviation": "ARRAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.625390",
+  "name": "ARRABAL",
+  "route_type": "ARRABAL",
+  "two_char_abbrev": "AR"
+ },
+ {
+  "abbreviation": "ARREK",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.631453",
+  "name": "ERREKA",
+  "route_type": "ERREKA",
+  "two_char_abbrev": "AY"
+ },
+ {
+  "abbreviation": "ARRY",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.637393",
+  "name": "ARROYO",
+  "route_type": "ARROYO",
+  "two_char_abbrev": "AY"
+ },
+ {
+  "abbreviation": "ASSEG",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.643159",
+  "name": "ASSEGADOR",
+  "route_type": "ASSEGADOR",
+  "two_char_abbrev": "AS"
+ },
+ {
+  "abbreviation": "ATAJO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.646546",
+  "name": "ATAJO",
+  "route_type": "ATAJO",
+  "two_char_abbrev": "AJ"
+ },
+ {
+  "abbreviation": "ATAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.652322",
+  "name": "ATALL",
+  "route_type": "ATALL",
+  "two_char_abbrev": "AJ"
+ },
+ {
+  "abbreviation": "ATALL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.658056",
+  "name": "ATALLO",
+  "route_type": "ATALLO",
+  "two_char_abbrev": "AJ"
+ },
+ {
+  "abbreviation": "ATZUC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.663990",
+  "name": "ATZUCAT",
+  "route_type": "ATZUCAT",
+  "two_char_abbrev": "AZ"
+ },
+ {
+  "abbreviation": "AUTO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.670050",
+  "name": "AUTOPISTA",
+  "route_type": "AUTOPISTA",
+  "two_char_abbrev": "AU"
+ },
+ {
+  "abbreviation": "AUTOV",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.675864",
+  "name": "AUTOVIA",
+  "route_type": "AUTOVIA",
+  "two_char_abbrev": "AI"
+ },
+ {
+  "abbreviation": "AUZO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.681689",
+  "name": "AUZO",
+  "route_type": "AUZO",
+  "two_char_abbrev": "BO"
+ },
+ {
+  "abbreviation": "AUZOT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.687557",
+  "name": "AUZOTEGI",
+  "route_type": "AUZOTEGI",
+  "two_char_abbrev": "BA"
+ },
+ {
+  "abbreviation": "AUZUN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.693647",
+  "name": "AUZUNEA",
+  "route_type": "AUZUNEA",
+  "two_char_abbrev": "BO"
+ },
+ {
+  "abbreviation": "AV",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.700246",
+  "name": "AV",
+  "route_type": "AV",
+  "two_char_abbrev": "AV"
+ },
+ {
+  "abbreviation": "AVDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.706736",
+  "name": "AVENIDA",
+  "route_type": "AVENIDA",
+  "two_char_abbrev": "AV"
+ },
+ {
+  "abbreviation": "AVGDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.712755",
+  "name": "AVINGUDA",
+  "route_type": "AVINGUDA",
+  "two_char_abbrev": "AV"
+ },
+ {
+  "abbreviation": "BALNR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.723101",
+  "name": "BALNEARIO",
+  "route_type": "BALNEARIO",
+  "two_char_abbrev": "BN"
+ },
+ {
+  "abbreviation": "BARDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.729040",
+  "name": "BARRIADA",
+  "route_type": "BARRIADA",
+  "two_char_abbrev": "BA"
+ },
+ {
+  "abbreviation": "BARRI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.735024",
+  "name": "BARRI",
+  "route_type": "BARRI",
+  "two_char_abbrev": "BO"
+ },
+ {
+  "abbreviation": "BARRO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.740836",
+  "name": "BARRIO",
+  "route_type": "BARRIO",
+  "two_char_abbrev": "BO"
+ },
+ {
+  "abbreviation": "BDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.747143",
+  "name": "BAIXADA",
+  "route_type": "BAIXADA",
+  "two_char_abbrev": "BJ"
+ },
+ {
+  "abbreviation": "BELNA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.752990",
+  "name": "BELENA",
+  "route_type": "BELENA",
+  "two_char_abbrev": "BE"
+ },
+ {
+  "abbreviation": "BIDE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.758848",
+  "name": "BIDE",
+  "route_type": "BIDE",
+  "two_char_abbrev": "VI"
+ },
+ {
+  "abbreviation": "BIDEB",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.764744",
+  "name": "BIDEBIETA",
+  "route_type": "BIDEBIETA",
+  "two_char_abbrev": "GL"
+ },
+ {
+  "abbreviation": "BJADA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.770656",
+  "name": "BAJADA",
+  "route_type": "BAJADA",
+  "two_char_abbrev": "BJ"
+ },
+ {
+  "abbreviation": "BLOC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.776767",
+  "name": "BLOC",
+  "route_type": "BLOC",
+  "two_char_abbrev": "BL"
+ },
+ {
+  "abbreviation": "BLQUE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.782704",
+  "name": "BLOQUE",
+  "route_type": "BLOQUE",
+  "two_char_abbrev": "BL"
+ },
+ {
+  "abbreviation": "BQLLO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.788658",
+  "name": "BARRANQUIL",
+  "route_type": "BARRANQUIL",
+  "two_char_abbrev": "BQ"
+ },
+ {
+  "abbreviation": "BRANC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.794617",
+  "name": "BARRANCO",
+  "route_type": "BARRANCO",
+  "two_char_abbrev": "BR"
+ },
+ {
+  "abbreviation": "BRDLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.800561",
+  "name": "BARREDUELA",
+  "route_type": "BARREDUELA",
+  "two_char_abbrev": "BD"
+ },
+ {
+  "abbreviation": "BRZAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.806508",
+  "name": "BRAZAL",
+  "route_type": "BRAZAL",
+  "two_char_abbrev": "BZ"
+ },
+ {
+  "abbreviation": "BSRIA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.812478",
+  "name": "BASERRIA",
+  "route_type": "BASERRIA",
+  "two_char_abbrev": "BS"
+ },
+ {
+  "abbreviation": "BULEV",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.818386",
+  "name": "BULEVAR",
+  "route_type": "BULEVAR",
+  "two_char_abbrev": "BV"
+ },
+ {
+  "abbreviation": "C",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.827243",
+  "name": "C",
+  "route_type": "C",
+  "two_char_abbrev": "C"
+ },
+ {
+  "abbreviation": "C.H.",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.832995",
+  "name": "CMNO HONDO",
+  "route_type": "CMNO HONDO",
+  "two_char_abbrev": "KH"
+ },
+ {
+  "abbreviation": "C.N.",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.838840",
+  "name": "CMNO NUEVO",
+  "route_type": "CMNO NUEVO",
+  "two_char_abbrev": "KN"
+ },
+ {
+  "abbreviation": "C.V.",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.844629",
+  "name": "CMNO VIEJO",
+  "route_type": "CMNO VIEJO",
+  "two_char_abbrev": "KV"
+ },
+ {
+  "abbreviation": "C/",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.850422",
+  "name": "C/",
+  "route_type": "C/",
+  "two_char_abbrev": "C/"
+ },
+ {
+  "abbreviation": "CALLE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.856097",
+  "name": "CALLE",
+  "route_type": "CALLE",
+  "two_char_abbrev": "CL"
+ },
+ {
+  "abbreviation": "CAMI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.861839",
+  "name": "CAMI",
+  "route_type": "CAMI",
+  "two_char_abbrev": "CM"
+ },
+ {
+  "abbreviation": "CAMIN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.867709",
+  "name": "CAMIN",
+  "route_type": "CAMIN",
+  "two_char_abbrev": "CM"
+ },
+ {
+  "abbreviation": "CAMPA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.873552",
+  "name": "CAMPA",
+  "route_type": "CAMPA",
+  "two_char_abbrev": "CP"
+ },
+ {
+  "abbreviation": "CAMPG",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.879382",
+  "name": "CAMPING",
+  "route_type": "CAMPING",
+  "two_char_abbrev": "CG"
+ },
+ {
+  "abbreviation": "CAMPO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.885030",
+  "name": "CAMPO",
+  "route_type": "CAMPO",
+  "two_char_abbrev": "CP"
+ },
+ {
+  "abbreviation": "CANAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.890977",
+  "name": "CANAL",
+  "route_type": "CANAL",
+  "two_char_abbrev": "CA"
+ },
+ {
+  "abbreviation": "CANT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.896776",
+  "name": "CANTON",
+  "route_type": "CANTON",
+  "two_char_abbrev": "CQ"
+ },
+ {
+  "abbreviation": "CANTI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.902527",
+  "name": "CANTINA",
+  "route_type": "CANTINA",
+  "two_char_abbrev": "QT"
+ },
+ {
+  "abbreviation": "CANTO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.908408",
+  "name": "CANTO",
+  "route_type": "CANTO",
+  "two_char_abbrev": "CQ"
+ },
+ {
+  "abbreviation": "CANTR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.914324",
+  "name": "CANTERA",
+  "route_type": "CANTERA",
+  "two_char_abbrev": "QA"
+ },
+ {
+  "abbreviation": "CANÑO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.920179",
+  "name": "CANTIÑO",
+  "route_type": "CANTIÑO",
+  "two_char_abbrev": "KÑ"
+ },
+ {
+  "abbreviation": "CARRA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.925947",
+  "name": "CARRERADA",
+  "route_type": "CARRERADA",
+  "two_char_abbrev": "QD"
+ },
+ {
+  "abbreviation": "CARRE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.931738",
+  "name": "CARRER",
+  "route_type": "CARRER",
+  "two_char_abbrev": "CL"
+ },
+ {
+  "abbreviation": "CARRY",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.937680",
+  "name": "CARRERANY",
+  "route_type": "CARRERANY",
+  "two_char_abbrev": "VR"
+ },
+ {
+  "abbreviation": "CASA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.944178",
+  "name": "CASA",
+  "route_type": "CASA",
+  "two_char_abbrev": "CS"
+ },
+ {
+  "abbreviation": "CBTIZ",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.950191",
+  "name": "COBERTIZO",
+  "route_type": "COBERTIZO",
+  "two_char_abbrev": "CB"
+ },
+ {
+  "abbreviation": "CCVCN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.955697",
+  "name": "CIRCUNVALACION",
+  "route_type": "CIRCUNVALACION",
+  "two_char_abbrev": "CV"
+ },
+ {
+  "abbreviation": "CELLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.961634",
+  "name": "CANELLA",
+  "route_type": "CANELLA",
+  "two_char_abbrev": "QN"
+ },
+ {
+  "abbreviation": "CERRO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.967484",
+  "name": "CERRO",
+  "route_type": "CERRO",
+  "two_char_abbrev": "CE"
+ },
+ {
+  "abbreviation": "CHLET",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.973405",
+  "name": "CHALET",
+  "route_type": "CHALET",
+  "two_char_abbrev": "CH"
+ },
+ {
+  "abbreviation": "CINT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.979702",
+  "name": "CINTURON",
+  "route_type": "CINTURON",
+  "two_char_abbrev": "CI"
+ },
+ {
+  "abbreviation": "CINT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.985803",
+  "name": "CINTURO",
+  "route_type": "CINTURO",
+  "two_char_abbrev": "CI"
+ },
+ {
+  "abbreviation": "CINY",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:36.991838",
+  "name": "CINYELL",
+  "route_type": "CINYELL",
+  "two_char_abbrev": "CI"
+ },
+ {
+  "abbreviation": "CJLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.000818",
+  "name": "CALLEJUELA",
+  "route_type": "CALLEJUELA",
+  "two_char_abbrev": "CU"
+ },
+ {
+  "abbreviation": "CJTO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.006657",
+  "name": "CONJUNTO",
+  "route_type": "CONJUNTO",
+  "two_char_abbrev": "CN"
+ },
+ {
+  "abbreviation": "CLEYA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.012247",
+  "name": "CALEYA",
+  "route_type": "CALEYA",
+  "two_char_abbrev": "CY"
+ },
+ {
+  "abbreviation": "CLLJA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.018145",
+  "name": "CALLEJA",
+  "route_type": "CALLEJA",
+  "two_char_abbrev": "CJ"
+ },
+ {
+  "abbreviation": "CLLON",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.024010",
+  "name": "CALLEJON",
+  "route_type": "CALLEJON",
+  "two_char_abbrev": "CK"
+ },
+ {
+  "abbreviation": "CLLZO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.030504",
+  "name": "CALLIZO",
+  "route_type": "CALLIZO",
+  "two_char_abbrev": "KZ"
+ },
+ {
+  "abbreviation": "CLYON",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.036798",
+  "name": "CALEYON",
+  "route_type": "CALEYON",
+  "two_char_abbrev": "KY"
+ },
+ {
+  "abbreviation": "CMNET",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.042932",
+  "name": "CAMINET",
+  "route_type": "CAMINET",
+  "two_char_abbrev": "CM"
+ },
+ {
+  "abbreviation": "CNVT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.060423",
+  "name": "CONVENT",
+  "route_type": "CONVENT",
+  "two_char_abbrev": "CW"
+ },
+ {
+  "abbreviation": "CNVTO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.067695",
+  "name": "CONVENTO",
+  "route_type": "CONVENTO",
+  "two_char_abbrev": "CW"
+ },
+ {
+  "abbreviation": "COL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.074174",
+  "name": "COLONIA",
+  "route_type": "COLONIA",
+  "two_char_abbrev": "CO"
+ },
+ {
+  "abbreviation": "COMPJ",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.085922",
+  "name": "COMPLEJO",
+  "route_type": "COMPLEJO",
+  "two_char_abbrev": "QJ"
+ },
+ {
+  "abbreviation": "COOP",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.094975",
+  "name": "COOPERATIVA",
+  "route_type": "COOPERATIVA",
+  "two_char_abbrev": "KP"
+ },
+ {
+  "abbreviation": "COSTA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.104069",
+  "name": "COSTA",
+  "route_type": "COSTA",
+  "two_char_abbrev": "KO"
+ },
+ {
+  "abbreviation": "COSTE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.113098",
+  "name": "COSTERA",
+  "route_type": "COSTERA",
+  "two_char_abbrev": "KR"
+ },
+ {
+  "abbreviation": "CRA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.122135",
+  "name": "CARRERA",
+  "route_type": "CARRERA",
+  "two_char_abbrev": "KA"
+ },
+ {
+  "abbreviation": "CRCRO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.128220",
+  "name": "CRUCEIRO",
+  "route_type": "CRUCEIRO",
+  "two_char_abbrev": "CC"
+ },
+ {
+  "abbreviation": "CRLLO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.134208",
+  "name": "CORRILLO",
+  "route_type": "CORRILLO",
+  "two_char_abbrev": "RL"
+ },
+ {
+  "abbreviation": "CRO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.140769",
+  "name": "CARRERO",
+  "route_type": "CARRERO",
+  "two_char_abbrev": "QR"
+ },
+ {
+  "abbreviation": "CRRAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.155417",
+  "name": "CORRALO",
+  "route_type": "CORRALO",
+  "two_char_abbrev": "QL"
+ },
+ {
+  "abbreviation": "CRRAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.161402",
+  "name": "CORRAL",
+  "route_type": "CORRAL",
+  "two_char_abbrev": "QL"
+ },
+ {
+  "abbreviation": "CRRCI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.167255",
+  "name": "CORREDORCILLO",
+  "route_type": "CORREDORCILLO",
+  "two_char_abbrev": "KD"
+ },
+ {
+  "abbreviation": "CRRDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.173108",
+  "name": "CORREDOIRA",
+  "route_type": "CORREDOIRA",
+  "two_char_abbrev": "KD"
+ },
+ {
+  "abbreviation": "CRRDE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.177414",
+  "name": "CORREDERA",
+  "route_type": "CORREDERA",
+  "two_char_abbrev": "KD"
+ },
+ {
+  "abbreviation": "CRRDO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.183304",
+  "name": "CORREDOR",
+  "route_type": "CORREDOR",
+  "two_char_abbrev": "KD"
+ },
+ {
+  "abbreviation": "CRRIL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.189416",
+  "name": "CARRIL",
+  "route_type": "CARRIL",
+  "two_char_abbrev": "KL"
+ },
+ {
+  "abbreviation": "CRRLO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.196111",
+  "name": "CORRALILLO",
+  "route_type": "CORRALILLO",
+  "two_char_abbrev": "QO"
+ },
+ {
+  "abbreviation": "CRROL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.202877",
+  "name": "CORRIOL",
+  "route_type": "CORRIOL",
+  "two_char_abbrev": "RR"
+ },
+ {
+  "abbreviation": "CRTIL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.213427",
+  "name": "CARRETIL",
+  "route_type": "CARRETIL",
+  "two_char_abbrev": "QI"
+ },
+ {
+  "abbreviation": "CRTJO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.220108",
+  "name": "CORTIJO",
+  "route_type": "CORTIJO",
+  "two_char_abbrev": "KT"
+ },
+ {
+  "abbreviation": "CSRIO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.226686",
+  "name": "CASERIO",
+  "route_type": "CASERIO",
+  "two_char_abbrev": "CS"
+ },
+ {
+  "abbreviation": "CSTAN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.230965",
+  "name": "COSTANILLA",
+  "route_type": "COSTANILLA",
+  "two_char_abbrev": "KS"
+ },
+ {
+  "abbreviation": "CTRA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.237559",
+  "name": "CARRETERA",
+  "route_type": "CARRETERA",
+  "two_char_abbrev": "CR"
+ },
+ {
+  "abbreviation": "CTRIN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.244151",
+  "name": "CARRETERIN",
+  "route_type": "CARRETERIN",
+  "two_char_abbrev": "QE"
+ },
+ {
+  "abbreviation": "CUADR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.250861",
+  "name": "CUADRA",
+  "route_type": "CUADRA",
+  "two_char_abbrev": "CD"
+ },
+ {
+  "abbreviation": "CUEVA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.257598",
+  "name": "CUEVA/S",
+  "route_type": "CUEVA/S",
+  "two_char_abbrev": "QV"
+ },
+ {
+  "abbreviation": "CUSTA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.264268",
+  "name": "CUESTA",
+  "route_type": "CUESTA",
+  "two_char_abbrev": "CT"
+ },
+ {
+  "abbreviation": "CXON",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.270844",
+  "name": "CALEXON",
+  "route_type": "CALEXON",
+  "two_char_abbrev": "CX"
+ },
+ {
+  "abbreviation": "CZADA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.277455",
+  "name": "CALZADA",
+  "route_type": "CALZADA",
+  "two_char_abbrev": "CZ"
+ },
+ {
+  "abbreviation": "CZADS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.283772",
+  "name": "CALZADAS",
+  "route_type": "CALZADAS",
+  "two_char_abbrev": "CÇ"
+ },
+ {
+  "abbreviation": "CÑADA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.290268",
+  "name": "CAÑADA",
+  "route_type": "CAÑADA",
+  "two_char_abbrev": "CÑ"
+ },
+ {
+  "abbreviation": "DEMAR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.296633",
+  "name": "DEMARCACION",
+  "route_type": "DEMARCACION",
+  "two_char_abbrev": "DM"
+ },
+ {
+  "abbreviation": "DEMAR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.303124",
+  "name": "DEMARCAÇIO",
+  "route_type": "DEMARCAÇIO",
+  "two_char_abbrev": "DM"
+ },
+ {
+  "abbreviation": "DHSA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.309622",
+  "name": "DEHESA",
+  "route_type": "DEHESA",
+  "two_char_abbrev": "DH"
+ },
+ {
+  "abbreviation": "DISEM",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.315881",
+  "name": "DISEMINADO",
+  "route_type": "DISEMINADO",
+  "two_char_abbrev": "DS"
+ },
+ {
+  "abbreviation": "DISSE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.322158",
+  "name": "DISSEMINAT",
+  "route_type": "DISSEMINAT",
+  "two_char_abbrev": "DS"
+ },
+ {
+  "abbreviation": "DRERA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.328471",
+  "name": "DREÇERA",
+  "route_type": "DREÇERA",
+  "two_char_abbrev": "DR"
+ },
+ {
+  "abbreviation": "EDIFC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.334654",
+  "name": "EDIFICIO/S",
+  "route_type": "EDIFICIO/S",
+  "two_char_abbrev": "ED"
+ },
+ {
+  "abbreviation": "EIRAD",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.340853",
+  "name": "EIRADO",
+  "route_type": "EIRADO",
+  "two_char_abbrev": "EI"
+ },
+ {
+  "abbreviation": "EMPR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.347071",
+  "name": "EMPRESA",
+  "route_type": "EMPRESA",
+  "two_char_abbrev": "ER"
+ },
+ {
+  "abbreviation": "ENTD",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.353573",
+  "name": "ENTRADA",
+  "route_type": "ENTRADA",
+  "two_char_abbrev": "EP"
+ },
+ {
+  "abbreviation": "EPTZA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.359945",
+  "name": "ENPARANTZA",
+  "route_type": "ENPARANTZA",
+  "two_char_abbrev": "PZ"
+ },
+ {
+  "abbreviation": "ERREB",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.366218",
+  "name": "ERREBAL",
+  "route_type": "ERREBAL",
+  "two_char_abbrev": "AR"
+ },
+ {
+  "abbreviation": "ERREP",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.372559",
+  "name": "ERREPIDE",
+  "route_type": "ERREPIDE",
+  "two_char_abbrev": "CR"
+ },
+ {
+  "abbreviation": "ERRIB",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.378958",
+  "name": "ERRIBERA",
+  "route_type": "ERRIBERA",
+  "two_char_abbrev": "VG"
+ },
+ {
+  "abbreviation": "ESC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.385289",
+  "name": "ESCALA/S",
+  "route_type": "ESCALA/S",
+  "two_char_abbrev": "EC"
+ },
+ {
+  "abbreviation": "ESCA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.391521",
+  "name": "ESCALERA/S",
+  "route_type": "ESCALERA/S",
+  "two_char_abbrev": "EC"
+ },
+ {
+  "abbreviation": "ESCAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.397801",
+  "name": "ESCALINATA",
+  "route_type": "ESCALINATA",
+  "two_char_abbrev": "EW"
+ },
+ {
+  "abbreviation": "ESLDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.405029",
+  "name": "ESPALDA",
+  "route_type": "ESPALDA",
+  "two_char_abbrev": "ES"
+ },
+ {
+  "abbreviation": "ESPIG",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.411809",
+  "name": "ESPIGO",
+  "route_type": "ESPIGO",
+  "two_char_abbrev": "EG"
+ },
+ {
+  "abbreviation": "ESTAC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.418428",
+  "name": "ESTACIO",
+  "route_type": "ESTACIO",
+  "two_char_abbrev": "EN"
+ },
+ {
+  "abbreviation": "ESTCN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.424967",
+  "name": "ESTACION",
+  "route_type": "ESTACION",
+  "two_char_abbrev": "EN"
+ },
+ {
+  "abbreviation": "ESTDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.431565",
+  "name": "ESTRADA",
+  "route_type": "ESTRADA",
+  "two_char_abbrev": "EX"
+ },
+ {
+  "abbreviation": "ETDEA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.438176",
+  "name": "ETORBIDEA",
+  "route_type": "ETORBIDEA",
+  "two_char_abbrev": "AV"
+ },
+ {
+  "abbreviation": "ETXAD",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.444619",
+  "name": "ETXADI",
+  "route_type": "ETXADI",
+  "two_char_abbrev": "GR"
+ },
+ {
+  "abbreviation": "ETXAR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.451166",
+  "name": "ETXARTE",
+  "route_type": "ETXARTE",
+  "two_char_abbrev": "CK"
+ },
+ {
+  "abbreviation": "EXPLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.457285",
+  "name": "EXPLANADA",
+  "route_type": "EXPLANADA",
+  "two_char_abbrev": "EZ"
+ },
+ {
+  "abbreviation": "EXTRM",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.463505",
+  "name": "EXTRAMUROS",
+  "route_type": "EXTRAMUROS",
+  "two_char_abbrev": "EM"
+ },
+ {
+  "abbreviation": "EXTRR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.469702",
+  "name": "EXTRARRADIO",
+  "route_type": "EXTRARRADIO",
+  "two_char_abbrev": "ET"
+ },
+ {
+  "abbreviation": "FALDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.475868",
+  "name": "FALDA",
+  "route_type": "FALDA",
+  "two_char_abbrev": "FD"
+ },
+ {
+  "abbreviation": "FBRCA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.482233",
+  "name": "FABRICA",
+  "route_type": "FABRICA",
+  "two_char_abbrev": "FC"
+ },
+ {
+  "abbreviation": "FINCA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.488567",
+  "name": "FINCA",
+  "route_type": "FINCA",
+  "two_char_abbrev": "FN"
+ },
+ {
+  "abbreviation": "G.V.",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.494814",
+  "name": "GRAN VIA",
+  "route_type": "GRAN VIA",
+  "two_char_abbrev": "GV"
+ },
+ {
+  "abbreviation": "GAIN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.501834",
+  "name": "GAIN",
+  "route_type": "GAIN",
+  "two_char_abbrev": "AT"
+ },
+ {
+  "abbreviation": "GALE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.508321",
+  "name": "GALERIA",
+  "route_type": "GALERIA",
+  "two_char_abbrev": "GA"
+ },
+ {
+  "abbreviation": "GLLZO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.514647",
+  "name": "GALLIZO",
+  "route_type": "GALLIZO",
+  "two_char_abbrev": "GZ"
+ },
+ {
+  "abbreviation": "GORAB",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.520871",
+  "name": "GORABIDE",
+  "route_type": "GORABIDE",
+  "two_char_abbrev": "SB"
+ },
+ {
+  "abbreviation": "GRANJ",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.535520",
+  "name": "GRANJA",
+  "route_type": "GRANJA",
+  "two_char_abbrev": "GJ"
+ },
+ {
+  "abbreviation": "GRUP",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.541907",
+  "name": "GRUP",
+  "route_type": "GRUP",
+  "two_char_abbrev": "GR"
+ },
+ {
+  "abbreviation": "GRUPO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.548043",
+  "name": "GRUPO/S",
+  "route_type": "GRUPO/S",
+  "two_char_abbrev": "GR"
+ },
+ {
+  "abbreviation": "GTA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.554284",
+  "name": "GLORIETA",
+  "route_type": "GLORIETA",
+  "two_char_abbrev": "GL"
+ },
+ {
+  "abbreviation": "HEGI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.560505",
+  "name": "HEGI",
+  "route_type": "HEGI",
+  "two_char_abbrev": "HG"
+ },
+ {
+  "abbreviation": "HIPOD",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.566721",
+  "name": "HIPODROMO",
+  "route_type": "HIPODROMO",
+  "two_char_abbrev": "HP"
+ },
+ {
+  "abbreviation": "HIRIB",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.572823",
+  "name": "HIRIBIDEA",
+  "route_type": "HIRIBIDEA",
+  "two_char_abbrev": "AV"
+ },
+ {
+  "abbreviation": "HONDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.578920",
+  "name": "HONDARTZA",
+  "route_type": "HONDARTZA",
+  "two_char_abbrev": "PY"
+ },
+ {
+  "abbreviation": "HOYA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.584811",
+  "name": "HOYA",
+  "route_type": "HOYA",
+  "two_char_abbrev": "HY"
+ },
+ {
+  "abbreviation": "ILLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.591007",
+  "name": "ILLA",
+  "route_type": "ILLA",
+  "two_char_abbrev": "IL"
+ },
+ {
+  "abbreviation": "INDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.597314",
+  "name": "INDA",
+  "route_type": "INDA",
+  "two_char_abbrev": "IN"
+ },
+ {
+  "abbreviation": "JARD",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.603647",
+  "name": "JARDI",
+  "route_type": "JARDI",
+  "two_char_abbrev": "JR"
+ },
+ {
+  "abbreviation": "JDIN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.610179",
+  "name": "JARDINS",
+  "route_type": "JARDINS",
+  "two_char_abbrev": "JR"
+ },
+ {
+  "abbreviation": "JDIN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.618360",
+  "name": "JARDIN",
+  "route_type": "JARDIN",
+  "two_char_abbrev": "JR"
+ },
+ {
+  "abbreviation": "JDINS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.624635",
+  "name": "JARDINES",
+  "route_type": "JARDINES",
+  "two_char_abbrev": "JR"
+ },
+ {
+  "abbreviation": "KAI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.631082",
+  "name": "KAI",
+  "route_type": "KAI",
+  "two_char_abbrev": "ML"
+ },
+ {
+  "abbreviation": "KALE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.637268",
+  "name": "KALEA",
+  "route_type": "KALEA",
+  "two_char_abbrev": "CL"
+ },
+ {
+  "abbreviation": "KARIK",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.643463",
+  "name": "KARRIK",
+  "route_type": "KARRIK",
+  "two_char_abbrev": "CJ"
+ },
+ {
+  "abbreviation": "KARRE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.649682",
+  "name": "KARRERA",
+  "route_type": "KARRERA",
+  "two_char_abbrev": "KA"
+ },
+ {
+  "abbreviation": "KARRI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.656030",
+  "name": "KARRIKA",
+  "route_type": "KARRIKA",
+  "two_char_abbrev": "CL"
+ },
+ {
+  "abbreviation": "KOSTA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.662352",
+  "name": "KOSTA",
+  "route_type": "KOSTA",
+  "two_char_abbrev": "KO"
+ },
+ {
+  "abbreviation": "KRRIL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.668509",
+  "name": "KARRIL",
+  "route_type": "KARRIL",
+  "two_char_abbrev": "KL"
+ },
+ {
+  "abbreviation": "LAGO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.674672",
+  "name": "LAGO",
+  "route_type": "LAGO",
+  "two_char_abbrev": "LA"
+ },
+ {
+  "abbreviation": "LASTE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.680862",
+  "name": "LASTERBIDE",
+  "route_type": "LASTERBIDE",
+  "two_char_abbrev": "AJ"
+ },
+ {
+  "abbreviation": "LDERA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.687196",
+  "name": "LADERA",
+  "route_type": "LADERA",
+  "two_char_abbrev": "LD"
+ },
+ {
+  "abbreviation": "LEKU",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.693773",
+  "name": "LEKU",
+  "route_type": "LEKU",
+  "two_char_abbrev": "LG"
+ },
+ {
+  "abbreviation": "LLNRA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.700174",
+  "name": "LLANURA",
+  "route_type": "LLANURA",
+  "two_char_abbrev": "LL"
+ },
+ {
+  "abbreviation": "LLOC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.706528",
+  "name": "LLOC",
+  "route_type": "LLOC",
+  "two_char_abbrev": "LG"
+ },
+ {
+  "abbreviation": "LOMA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.712813",
+  "name": "LOMA",
+  "route_type": "LOMA",
+  "two_char_abbrev": "LM"
+ },
+ {
+  "abbreviation": "LOMO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.719040",
+  "name": "LOMO",
+  "route_type": "LOMO",
+  "two_char_abbrev": "LO"
+ },
+ {
+  "abbreviation": "LORAK",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.725291",
+  "name": "LORATEGIAK",
+  "route_type": "LORATEGIAK",
+  "two_char_abbrev": "JR"
+ },
+ {
+  "abbreviation": "LORAT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.731563",
+  "name": "LORATEGI",
+  "route_type": "LORATEGI",
+  "two_char_abbrev": "JR"
+ },
+ {
+  "abbreviation": "LUGAR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.737826",
+  "name": "LUGAR",
+  "route_type": "LUGAR",
+  "two_char_abbrev": "LG"
+ },
+ {
+  "abbreviation": "MALEC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.744114",
+  "name": "MALECON",
+  "route_type": "MALECON",
+  "two_char_abbrev": "MA"
+ },
+ {
+  "abbreviation": "MASIA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.750270",
+  "name": "MASIA/S",
+  "route_type": "MASIA/S",
+  "two_char_abbrev": "MS"
+ },
+ {
+  "abbreviation": "MAZO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.756477",
+  "name": "MAZO",
+  "route_type": "MAZO",
+  "two_char_abbrev": "MZ"
+ },
+ {
+  "abbreviation": "MENDI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.762587",
+  "name": "MENDI",
+  "route_type": "MENDI",
+  "two_char_abbrev": "MT"
+ },
+ {
+  "abbreviation": "MERC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.768788",
+  "name": "MERCADO",
+  "route_type": "MERCADO",
+  "two_char_abbrev": "MC"
+ },
+ {
+  "abbreviation": "MERCT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.775057",
+  "name": "MERCAT",
+  "route_type": "MERCAT",
+  "two_char_abbrev": "MC"
+ },
+ {
+  "abbreviation": "MIRAD",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.781344",
+  "name": "MIRADOR",
+  "route_type": "MIRADOR",
+  "two_char_abbrev": "MD"
+ },
+ {
+  "abbreviation": "MOLL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.787568",
+  "name": "MOLL",
+  "route_type": "MOLL",
+  "two_char_abbrev": "ML"
+ },
+ {
+  "abbreviation": "MONTE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.793967",
+  "name": "MONTE",
+  "route_type": "MONTE",
+  "two_char_abbrev": "MT"
+ },
+ {
+  "abbreviation": "MTRIO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.804041",
+  "name": "MONASTERIO",
+  "route_type": "MONASTERIO",
+  "two_char_abbrev": "MO"
+ },
+ {
+  "abbreviation": "MUELL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.810483",
+  "name": "MUELLE",
+  "route_type": "MUELLE",
+  "two_char_abbrev": "ML"
+ },
+ {
+  "abbreviation": "NAVE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.816783",
+  "name": "NAVE/S",
+  "route_type": "NAVE/S",
+  "two_char_abbrev": "NV"
+ },
+ {
+  "abbreviation": "NCLEO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.823079",
+  "name": "NUCLEO",
+  "route_type": "NUCLEO",
+  "two_char_abbrev": "UN"
+ },
+ {
+  "abbreviation": "NUDO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.829505",
+  "name": "NUDO",
+  "route_type": "NUDO",
+  "two_char_abbrev": "ND"
+ },
+ {
+  "abbreviation": "ONDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.835885",
+  "name": "ONDARTZA",
+  "route_type": "ONDARTZA",
+  "two_char_abbrev": "PY"
+ },
+ {
+  "abbreviation": "PAGO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.842262",
+  "name": "PAGO",
+  "route_type": "PAGO",
+  "two_char_abbrev": "PP"
+ },
+ {
+  "abbreviation": "PALAC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.848971",
+  "name": "PALACIO",
+  "route_type": "PALACIO",
+  "two_char_abbrev": "PC"
+ },
+ {
+  "abbreviation": "PANT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.855390",
+  "name": "PANTANO",
+  "route_type": "PANTANO",
+  "two_char_abbrev": "P"
+ },
+ {
+  "abbreviation": "PARC",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.861864",
+  "name": "PARC",
+  "route_type": "PARC",
+  "two_char_abbrev": "PQ"
+ },
+ {
+  "abbreviation": "PARKE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.868260",
+  "name": "PARKE",
+  "route_type": "PARKE",
+  "two_char_abbrev": "PQ"
+ },
+ {
+  "abbreviation": "PARTI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.874670",
+  "name": "PARTICULAR",
+  "route_type": "PARTICULAR",
+  "two_char_abbrev": "PF"
+ },
+ {
+  "abbreviation": "PAS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.880923",
+  "name": "PAS",
+  "route_type": "PAS",
+  "two_char_abbrev": "PA"
+ },
+ {
+  "abbreviation": "PASAI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.887562",
+  "name": "PASAIA",
+  "route_type": "PASAIA",
+  "two_char_abbrev": "PJ"
+ },
+ {
+  "abbreviation": "PASEA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.894300",
+  "name": "PASEALEKUA",
+  "route_type": "PASEALEKUA",
+  "two_char_abbrev": "PS"
+ },
+ {
+  "abbreviation": "PASEA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.898390",
+  "name": "PASEABIDE",
+  "route_type": "PASEABIDE",
+  "two_char_abbrev": "PS"
+ },
+ {
+  "abbreviation": "PASEO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.904687",
+  "name": "PASEO",
+  "route_type": "PASEO",
+  "two_char_abbrev": "PS"
+ },
+ {
+  "abbreviation": "PASSE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.914537",
+  "name": "PASSEIG",
+  "route_type": "PASSEIG",
+  "two_char_abbrev": "PS"
+ },
+ {
+  "abbreviation": "PATIO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.920614",
+  "name": "PATIO",
+  "route_type": "PATIO",
+  "two_char_abbrev": "PK"
+ },
+ {
+  "abbreviation": "PBDO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.926896",
+  "name": "POBLADO",
+  "route_type": "POBLADO",
+  "two_char_abbrev": "PB"
+ },
+ {
+  "abbreviation": "PBLO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.933043",
+  "name": "PUEBLO",
+  "route_type": "PUEBLO",
+  "two_char_abbrev": "PB"
+ },
+ {
+  "abbreviation": "PDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.939639",
+  "name": "PUJADA",
+  "route_type": "PUJADA",
+  "two_char_abbrev": "PV"
+ },
+ {
+  "abbreviation": "PDIS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.946090",
+  "name": "PASSADIS",
+  "route_type": "PASSADIS",
+  "two_char_abbrev": "PÇ"
+ },
+ {
+  "abbreviation": "PG",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.952230",
+  "name": "PG",
+  "route_type": "PG",
+  "two_char_abbrev": "PG"
+ },
+ {
+  "abbreviation": "PGIND",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.958491",
+  "name": "POLIGONO INDUST",
+  "route_type": "POLIGONO INDUST",
+  "two_char_abbrev": "PG"
+ },
+ {
+  "abbreviation": "PINAR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.964841",
+  "name": "PINAR",
+  "route_type": "PINAR",
+  "two_char_abbrev": "PN"
+ },
+ {
+  "abbreviation": "PISTA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.971203",
+  "name": "PISTA",
+  "route_type": "PISTA",
+  "two_char_abbrev": "PI"
+ },
+ {
+  "abbreviation": "PJDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.977202",
+  "name": "PUJADA, SUBIDA",
+  "route_type": "PUJADA, SUBIDA",
+  "two_char_abbrev": "SU"
+ },
+ {
+  "abbreviation": "PL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.983439",
+  "name": "PL",
+  "route_type": "PL",
+  "two_char_abbrev": "PL"
+ },
+ {
+  "abbreviation": "PLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.989644",
+  "name": "PLA",
+  "route_type": "PLA",
+  "two_char_abbrev": "PW"
+ },
+ {
+  "abbreviation": "PLAYA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.996085",
+  "name": "PLAYA",
+  "route_type": "PLAYA",
+  "two_char_abbrev": "PY"
+ },
+ {
+  "abbreviation": "PLAZA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.002401",
+  "name": "PLAZA",
+  "route_type": "PLAZA",
+  "two_char_abbrev": "PZ"
+ },
+ {
+  "abbreviation": "PLAÇA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.008762",
+  "name": "PLAÇA",
+  "route_type": "PLAÇA",
+  "two_char_abbrev": "PZ"
+ },
+ {
+  "abbreviation": "PLCET",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.015095",
+  "name": "PLACETA",
+  "route_type": "PLACETA",
+  "two_char_abbrev": "PL"
+ },
+ {
+  "abbreviation": "PLLOP",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.021221",
+  "name": "PASILLO",
+  "route_type": "PASILLO",
+  "two_char_abbrev": "PX"
+ },
+ {
+  "abbreviation": "PLZLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.027462",
+  "name": "PLAZUELA",
+  "route_type": "PLAZUELA",
+  "two_char_abbrev": "PL"
+ },
+ {
+  "abbreviation": "PNTE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.033781",
+  "name": "PUENTE",
+  "route_type": "PUENTE",
+  "two_char_abbrev": "PT"
+ },
+ {
+  "abbreviation": "POLIG",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.039729",
+  "name": "POLIGONO",
+  "route_type": "POLIGONO",
+  "two_char_abbrev": "PG"
+ },
+ {
+  "abbreviation": "PONT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.046453",
+  "name": "PONT",
+  "route_type": "PONT",
+  "two_char_abbrev": "PT"
+ },
+ {
+  "abbreviation": "PONTE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.053723",
+  "name": "PONTE",
+  "route_type": "PONTE",
+  "two_char_abbrev": "PT"
+ },
+ {
+  "abbreviation": "PORT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.069080",
+  "name": "PORT",
+  "route_type": "PORT",
+  "two_char_abbrev": "PO"
+ },
+ {
+  "abbreviation": "PQUE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.084185",
+  "name": "PARQUE",
+  "route_type": "PARQUE",
+  "two_char_abbrev": "PQ"
+ },
+ {
+  "abbreviation": "PRAGE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.090923",
+  "name": "PARATGE",
+  "route_type": "PARATGE",
+  "two_char_abbrev": "PE"
+ },
+ {
+  "abbreviation": "PRAIA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.097644",
+  "name": "PRAIA",
+  "route_type": "PRAIA",
+  "two_char_abbrev": "PY"
+ },
+ {
+  "abbreviation": "PRAJE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.104391",
+  "name": "PARAJE",
+  "route_type": "PARAJE",
+  "two_char_abbrev": "PE"
+ },
+ {
+  "abbreviation": "PRAXE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.119727",
+  "name": "PARAXE",
+  "route_type": "PARAXE",
+  "two_char_abbrev": "PE"
+ },
+ {
+  "abbreviation": "PRAZA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.126615",
+  "name": "PRAZA",
+  "route_type": "PRAZA",
+  "two_char_abbrev": "PZ"
+ },
+ {
+  "abbreviation": "PRAÑA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.133359",
+  "name": "PRACIÑA",
+  "route_type": "PRACIÑA",
+  "two_char_abbrev": "PÑ"
+ },
+ {
+  "abbreviation": "PROL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.140066",
+  "name": "PROLONGACIO",
+  "route_type": "PROLONGACIO",
+  "two_char_abbrev": "PR"
+ },
+ {
+  "abbreviation": "PROL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.146733",
+  "name": "PROLONGACION",
+  "route_type": "PROLONGACION",
+  "two_char_abbrev": "PR"
+ },
+ {
+  "abbreviation": "PRTAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.153375",
+  "name": "PORTAL",
+  "route_type": "PORTAL",
+  "two_char_abbrev": "PH"
+ },
+ {
+  "abbreviation": "PRTCO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.160074",
+  "name": "PORTICO",
+  "route_type": "PORTICO",
+  "two_char_abbrev": "PH"
+ },
+ {
+  "abbreviation": "PRZLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.168321",
+  "name": "PRAZUELA",
+  "route_type": "PRAZUELA",
+  "two_char_abbrev": "PL"
+ },
+ {
+  "abbreviation": "PSAJE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.175074",
+  "name": "PASAJE",
+  "route_type": "PASAJE",
+  "two_char_abbrev": "PJ"
+ },
+ {
+  "abbreviation": "PSAXE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.181853",
+  "name": "PASAXE",
+  "route_type": "PASAXE",
+  "two_char_abbrev": "PJ"
+ },
+ {
+  "abbreviation": "PSMAR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.192565",
+  "name": "PASEO MARITIMO",
+  "route_type": "PASEO MARITIMO",
+  "two_char_abbrev": "PM"
+ },
+ {
+  "abbreviation": "PTA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.199316",
+  "name": "PUERTA",
+  "route_type": "PUERTA",
+  "two_char_abbrev": "PU"
+ },
+ {
+  "abbreviation": "PTDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.206122",
+  "name": "PARTIDA",
+  "route_type": "PARTIDA",
+  "two_char_abbrev": "PD"
+ },
+ {
+  "abbreviation": "PTGE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.212677",
+  "name": "PASSATGE",
+  "route_type": "PASSATGE",
+  "two_char_abbrev": "PJ"
+ },
+ {
+  "abbreviation": "PTILO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.219044",
+  "name": "PORTILLO",
+  "route_type": "PORTILLO",
+  "two_char_abbrev": "PO"
+ },
+ {
+  "abbreviation": "PTLLO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.225348",
+  "name": "PUERTILO",
+  "route_type": "PUERTILO",
+  "two_char_abbrev": "PO"
+ },
+ {
+  "abbreviation": "PTO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.231721",
+  "name": "PUERTO",
+  "route_type": "PUERTO",
+  "two_char_abbrev": "PO"
+ },
+ {
+  "abbreviation": "PZO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.238223",
+  "name": "PASADIZO",
+  "route_type": "PASADIZO",
+  "two_char_abbrev": "PÇ"
+ },
+ {
+  "abbreviation": "PZTA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.244705",
+  "name": "PLAZOLETA",
+  "route_type": "PLAZOLETA",
+  "two_char_abbrev": "PL"
+ },
+ {
+  "abbreviation": "RABAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.250993",
+  "name": "RABAL",
+  "route_type": "RABAL",
+  "two_char_abbrev": "AR"
+ },
+ {
+  "abbreviation": "RACDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.257275",
+  "name": "RACONADA",
+  "route_type": "RACONADA",
+  "two_char_abbrev": "RA"
+ },
+ {
+  "abbreviation": "RACO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.263712",
+  "name": "RACO",
+  "route_type": "RACO",
+  "two_char_abbrev": "RC"
+ },
+ {
+  "abbreviation": "RAMAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.270087",
+  "name": "RAMAL",
+  "route_type": "RAMAL",
+  "two_char_abbrev": "RM"
+ },
+ {
+  "abbreviation": "RAMPA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.276331",
+  "name": "RAMPLA",
+  "route_type": "RAMPLA",
+  "two_char_abbrev": "RP"
+ },
+ {
+  "abbreviation": "RAMPA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.282645",
+  "name": "RAMPA",
+  "route_type": "RAMPA",
+  "two_char_abbrev": "RP"
+ },
+ {
+  "abbreviation": "RAVAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.286628",
+  "name": "RAVAL",
+  "route_type": "RAVAL",
+  "two_char_abbrev": "AR"
+ },
+ {
+  "abbreviation": "RBLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.292846",
+  "name": "RAMBLA",
+  "route_type": "RAMBLA",
+  "two_char_abbrev": "RB"
+ },
+ {
+  "abbreviation": "RBRA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.299574",
+  "name": "RIBERA",
+  "route_type": "RIBERA",
+  "two_char_abbrev": "RI"
+ },
+ {
+  "abbreviation": "RCDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.306015",
+  "name": "RINCONADA",
+  "route_type": "RINCONADA",
+  "two_char_abbrev": "RN"
+ },
+ {
+  "abbreviation": "RCON",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.312415",
+  "name": "RINCON",
+  "route_type": "RINCON",
+  "two_char_abbrev": "RC"
+ },
+ {
+  "abbreviation": "RENTO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.318822",
+  "name": "RENTO",
+  "route_type": "RENTO",
+  "two_char_abbrev": "RT"
+ },
+ {
+  "abbreviation": "RESID",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.325065",
+  "name": "RESIDENCIAL",
+  "route_type": "RESIDENCIAL",
+  "two_char_abbrev": "RS"
+ },
+ {
+  "abbreviation": "RIERA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.331450",
+  "name": "RIERA",
+  "route_type": "RIERA",
+  "two_char_abbrev": "AY"
+ },
+ {
+  "abbreviation": "RONDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.339520",
+  "name": "RONDA",
+  "route_type": "RONDA",
+  "two_char_abbrev": "RD"
+ },
+ {
+  "abbreviation": "RTDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.345966",
+  "name": "ROTONDA",
+  "route_type": "ROTONDA",
+  "two_char_abbrev": "RO"
+ },
+ {
+  "abbreviation": "RUA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.352327",
+  "name": "RUA",
+  "route_type": "RUA",
+  "two_char_abbrev": "RU"
+ },
+ {
+  "abbreviation": "RUELA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.358806",
+  "name": "RUELA",
+  "route_type": "RUELA",
+  "two_char_abbrev": "CU"
+ },
+ {
+  "abbreviation": "RUERO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.365273",
+  "name": "RUEIRO",
+  "route_type": "RUEIRO",
+  "two_char_abbrev": "RE"
+ },
+ {
+  "abbreviation": "SANAT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.371713",
+  "name": "SANATORIO",
+  "route_type": "SANATORIO",
+  "two_char_abbrev": "SA"
+ },
+ {
+  "abbreviation": "SANTU",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.377933",
+  "name": "SANTUARIO",
+  "route_type": "SANTUARIO",
+  "two_char_abbrev": "ST"
+ },
+ {
+  "abbreviation": "SARBI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.384328",
+  "name": "SARBIDE",
+  "route_type": "SARBIDE",
+  "two_char_abbrev": "AC"
+ },
+ {
+  "abbreviation": "SBIDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.390797",
+  "name": "SUBIDA",
+  "route_type": "SUBIDA",
+  "two_char_abbrev": "SB"
+ },
+ {
+  "abbreviation": "SECT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.397289",
+  "name": "SECTOR",
+  "route_type": "SECTOR",
+  "two_char_abbrev": "SC"
+ },
+ {
+  "abbreviation": "SEDER",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.403828",
+  "name": "SENDER",
+  "route_type": "SENDER",
+  "two_char_abbrev": "SD"
+ },
+ {
+  "abbreviation": "SEDRA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.410333",
+  "name": "SENDERA",
+  "route_type": "SENDERA",
+  "two_char_abbrev": "SR"
+ },
+ {
+  "abbreviation": "SEKT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.416733",
+  "name": "SEKTORE",
+  "route_type": "SEKTORE",
+  "two_char_abbrev": "SC"
+ },
+ {
+  "abbreviation": "SEND",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.423077",
+  "name": "SENDERO",
+  "route_type": "SENDERO",
+  "two_char_abbrev": "SN"
+ },
+ {
+  "abbreviation": "SENDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.429444",
+  "name": "SENDA",
+  "route_type": "SENDA",
+  "two_char_abbrev": "SD"
+ },
+ {
+  "abbreviation": "SVTIA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.435921",
+  "name": "SERVENTIA",
+  "route_type": "SERVENTIA",
+  "two_char_abbrev": "CM"
+ },
+ {
+  "abbreviation": "TALDE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.442333",
+  "name": "TALDE",
+  "route_type": "TALDE",
+  "two_char_abbrev": "GR"
+ },
+ {
+  "abbreviation": "TOKI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.448717",
+  "name": "TOKI",
+  "route_type": "TOKI",
+  "two_char_abbrev": "PE"
+ },
+ {
+  "abbreviation": "TRANS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.455061",
+  "name": "TRANSITO",
+  "route_type": "TRANSITO",
+  "two_char_abbrev": "TS"
+ },
+ {
+  "abbreviation": "TRAS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.461636",
+  "name": "TRASERA",
+  "route_type": "TRASERA",
+  "two_char_abbrev": "TA"
+ },
+ {
+  "abbreviation": "TRAS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.467971",
+  "name": "TRASEIRA",
+  "route_type": "TRASEIRA",
+  "two_char_abbrev": "TA"
+ },
+ {
+  "abbreviation": "TRAV",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.474342",
+  "name": "TRAVESSERA",
+  "route_type": "TRAVESSERA",
+  "two_char_abbrev": "TR"
+ },
+ {
+  "abbreviation": "TRRNT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.480762",
+  "name": "TORRENTE",
+  "route_type": "TORRENTE",
+  "two_char_abbrev": "TO"
+ },
+ {
+  "abbreviation": "TRSSI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.487150",
+  "name": "TRAVESSIA",
+  "route_type": "TRAVESSIA",
+  "two_char_abbrev": "TR"
+ },
+ {
+  "abbreviation": "TRVA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.493346",
+  "name": "TRAVESIA",
+  "route_type": "TRAVESIA",
+  "two_char_abbrev": "TR"
+ },
+ {
+  "abbreviation": "TRVAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.499815",
+  "name": "TRANSVERSAL",
+  "route_type": "TRANSVERSAL",
+  "two_char_abbrev": "TV"
+ },
+ {
+  "abbreviation": "URB",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.506269",
+  "name": "URBANIZACION",
+  "route_type": "URBANIZACION",
+  "two_char_abbrev": "UR"
+ },
+ {
+  "abbreviation": "URBAT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.512690",
+  "name": "URBANITZACIO",
+  "route_type": "URBANITZACIO",
+  "two_char_abbrev": "UR"
+ },
+ {
+  "abbreviation": "URBAZ",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.519092",
+  "name": "URBANIZAZIO",
+  "route_type": "URBANIZAZIO",
+  "two_char_abbrev": "UR"
+ },
+ {
+  "abbreviation": "VALLE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.525505",
+  "name": "VALLE",
+  "route_type": "VALLE",
+  "two_char_abbrev": "VA"
+ },
+ {
+  "abbreviation": "VCTE",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.531783",
+  "name": "VIADUCTE",
+  "route_type": "VIADUCTE",
+  "two_char_abbrev": "VD"
+ },
+ {
+  "abbreviation": "VCTO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.538214",
+  "name": "VIADUCTO",
+  "route_type": "VIADUCTO",
+  "two_char_abbrev": "VD"
+ },
+ {
+  "abbreviation": "VECIN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.544459",
+  "name": "VECINDARIO",
+  "route_type": "VECINDARIO",
+  "two_char_abbrev": "VC"
+ },
+ {
+  "abbreviation": "VEGA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.550844",
+  "name": "VEGA",
+  "route_type": "VEGA",
+  "two_char_abbrev": "VG"
+ },
+ {
+  "abbreviation": "VENAT",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.557324",
+  "name": "VEINAT",
+  "route_type": "VEINAT",
+  "two_char_abbrev": "VE"
+ },
+ {
+  "abbreviation": "VENLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.562134",
+  "name": "VENELA",
+  "route_type": "VENELA",
+  "two_char_abbrev": "VN"
+ },
+ {
+  "abbreviation": "VIA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.568504",
+  "name": "VIA",
+  "route_type": "VIA",
+  "two_char_abbrev": "VI"
+ },
+ {
+  "abbreviation": "VIAL",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.574916",
+  "name": "VIAL",
+  "route_type": "VIAL",
+  "two_char_abbrev": "VL"
+ },
+ {
+  "abbreviation": "VIANY",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.581441",
+  "name": "VIARANY",
+  "route_type": "VIARANY",
+  "two_char_abbrev": "SN"
+ },
+ {
+  "abbreviation": "VILLA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.587820",
+  "name": "VILLA",
+  "route_type": "VILLA",
+  "two_char_abbrev": "V"
+ },
+ {
+  "abbreviation": "VREDA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.594154",
+  "name": "VEREDA",
+  "route_type": "VEREDA",
+  "two_char_abbrev": "VR"
+ },
+ {
+  "abbreviation": "VVDAS",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.600549",
+  "name": "VIVIENDAS",
+  "route_type": "VIVIENDAS",
+  "two_char_abbrev": "VV"
+ },
+ {
+  "abbreviation": "XDIN",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.607015",
+  "name": "XARDIN",
+  "route_type": "XARDIN",
+  "two_char_abbrev": "JR"
+ },
+ {
+  "abbreviation": "ZEHAR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.613531",
+  "name": "ZEARKALETA",
+  "route_type": "ZEARKALETA",
+  "two_char_abbrev": "ZE"
+ },
+ {
+  "abbreviation": "ZONA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.619843",
+  "name": "ZONA",
+  "route_type": "ZONA",
+  "two_char_abbrev": "ZO"
+ },
+ {
+  "abbreviation": "ZUBI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.625899",
+  "name": "ZUBI",
+  "route_type": "ZUBI",
+  "two_char_abbrev": "PT"
+ },
+ {
+  "abbreviation": "ZUHAI",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.632433",
+  "name": "ZUHAIZTI",
+  "route_type": "ZUHAIZTI",
+  "two_char_abbrev": "AB"
+ },
+ {
+  "abbreviation": "ZUMAR",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:38.638825",
+  "name": "ZUMARDI",
+  "route_type": "ZUMARDI",
+  "two_char_abbrev": "AL"
+ },
+ {
+  "abbreviation": "CMNO",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.048984",
+  "name": "CAMINO",
+  "route_type": "CAMINO",
+  "two_char_abbrev": "CM"
+ }
+]

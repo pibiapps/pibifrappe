@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:route_type",
+ "creation": "2025-10-17 09:57:57.463929",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "route_type",
+  "column_break_xwwr",
+  "abbreviation",
+  "column_break_miao",
+  "two_char_abbrev"
+ ],
+ "fields": [
+  {
+   "fieldname": "route_type",
+   "fieldtype": "Data",
+   "label": "Route Type",
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_xwwr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "abbreviation",
+   "fieldtype": "Data",
+   "label": "Abbreviation",
+   "length": 5
+  },
+  {
+   "fieldname": "column_break_miao",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "two_char_abbrev",
+   "fieldtype": "Data",
+   "label": "Two character abbreviation",
+   "length": 2
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-18 09:48:10.187825",
+ "modified_by": "Administrator",
+ "module": "pibiFrappe",
+ "name": "pibiFrappe Route Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

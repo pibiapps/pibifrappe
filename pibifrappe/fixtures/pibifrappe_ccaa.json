@@ -1,0 +1,154 @@
+[
+ {
+  "ccaa": "ANDALUCIA",
+  "code": "1.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.805004",
+  "name": "ANDALUCIA"
+ },
+ {
+  "ccaa": "ARAGON",
+  "code": "2.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.820196",
+  "name": "ARAGON"
+ },
+ {
+  "ccaa": "PDO. ASTURIAS",
+  "code": "3.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.826302",
+  "name": "PDO. ASTURIAS"
+ },
+ {
+  "ccaa": "ILLES BALEARS",
+  "code": "4.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.832285",
+  "name": "ILLES BALEARS"
+ },
+ {
+  "ccaa": "CANARIAS",
+  "code": "5.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.838065",
+  "name": "CANARIAS"
+ },
+ {
+  "ccaa": "CANTABRIA",
+  "code": "6.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.843973",
+  "name": "CANTABRIA"
+ },
+ {
+  "ccaa": "CASTILLA-LA M.",
+  "code": "7.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.849842",
+  "name": "CASTILLA-LA M."
+ },
+ {
+  "ccaa": "CASTILLA Y LEON",
+  "code": "8.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.855655",
+  "name": "CASTILLA Y LEON"
+ },
+ {
+  "ccaa": "CATALUÑA",
+  "code": "9.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.861477",
+  "name": "CATALUÑA"
+ },
+ {
+  "ccaa": "EXTREMADURA",
+  "code": "10.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.867414",
+  "name": "EXTREMADURA"
+ },
+ {
+  "ccaa": "GALICIA",
+  "code": "11.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.873291",
+  "name": "GALICIA"
+ },
+ {
+  "ccaa": "MADRID",
+  "code": "12.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.879091",
+  "name": "MADRID"
+ },
+ {
+  "ccaa": "MURCIA",
+  "code": "13.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.884876",
+  "name": "MURCIA"
+ },
+ {
+  "ccaa": "NAVARRA",
+  "code": "14.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.890644",
+  "name": "NAVARRA"
+ },
+ {
+  "ccaa": "LA RIOJA",
+  "code": "16.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.902394",
+  "name": "LA RIOJA"
+ },
+ {
+  "ccaa": "VALENCIA",
+  "code": "17.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.908264",
+  "name": "VALENCIA"
+ },
+ {
+  "ccaa": "CEUTA",
+  "code": "18.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.914441",
+  "name": "CEUTA"
+ },
+ {
+  "ccaa": "MELILLA",
+  "code": "19.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.920680",
+  "name": "MELILLA"
+ },
+ {
+  "ccaa": "PAIS VASCO",
+  "code": "15.0",
+  "docstatus": 0,
+  "doctype": "pibiFrappe CCAA",
+  "modified": "2025-10-17 11:38:12.896475",
+  "name": "PAIS VASCO"
+ }
+]
