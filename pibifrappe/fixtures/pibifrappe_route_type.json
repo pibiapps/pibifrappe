@@ -990,15 +990,6 @@
   "two_char_abbrev": "KS"
  },
  {
-  "abbreviation": "CTRA",
-  "docstatus": 0,
-  "doctype": "pibiFrappe Route Type",
-  "modified": "2025-10-17 10:33:37.237559",
-  "name": "CARRETERA",
-  "route_type": "CARRETERA",
-  "two_char_abbrev": "CR"
- },
- {
   "abbreviation": "CTRIN",
   "docstatus": 0,
   "doctype": "pibiFrappe Route Type",
@@ -2914,5 +2905,14 @@
   "name": "CAMINO",
   "route_type": "CAMINO",
   "two_char_abbrev": "CM"
+ },
+ {
+  "abbreviation": "CTRA",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Route Type",
+  "modified": "2025-10-17 10:33:37.237559",
+  "name": "CARRETERA",
+  "route_type": "CARRETERA",
+  "two_char_abbrev": "CR"
  }
 ]

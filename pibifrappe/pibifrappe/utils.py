@@ -138,7 +138,7 @@ def clear_document_cache(doctype):
 def get_coordinates_from_address(address=None, city=None, province=None, country=None, postal_code=None):
   base_url = "https://nominatim.openstreetmap.org/search"
   headers = {
-    "User-Agent": "pibiaid/0.0.1"
+    "User-Agent": "pibifrappe/0.0.1"
   }
   params = {
     "format": "json",

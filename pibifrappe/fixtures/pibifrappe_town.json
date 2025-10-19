@@ -490813,17 +490813,6 @@
   "code": "33 33065 33065",
   "docstatus": 0,
   "doctype": "pibiFrappe Town",
-  "modified": "2025-10-17 14:17:58.195493",
-  "municipality": "SARIEGO",
-  "name": "CARCAVÁ (LA)-SARIEGO",
-  "province": "ASTURIAS",
-  "town": "CARCAVÁ (LA)"
- },
- {
-  "ccaa": "PDO. ASTURIAS",
-  "code": "33 33065 33065",
-  "docstatus": 0,
-  "doctype": "pibiFrappe Town",
   "modified": "2025-10-17 14:17:58.204468",
   "municipality": "SARIEGO",
   "name": "CASTAÑERA-SARIEGO",
@@ -655527,17 +655516,6 @@
   "code": "51 51001 55101",
   "docstatus": 0,
   "doctype": "pibiFrappe Town",
-  "modified": "2025-10-17 14:23:17.557413",
-  "municipality": "CEUTA",
-  "name": "BENZU-CEUTA",
-  "province": "CEUTA",
-  "town": "BENZU"
- },
- {
-  "ccaa": "CEUTA",
-  "code": "51 51001 55101",
-  "docstatus": 0,
-  "doctype": "pibiFrappe Town",
   "modified": "2025-10-17 14:23:17.567300",
   "municipality": "CEUTA",
   "name": "CEUTA-CEUTA",
@@ -655576,5 +655554,27 @@
   "name": "RAMALLOSA-TEO",
   "province": "A CORUÑA",
   "town": "RAMALLOSA"
+ },
+ {
+  "ccaa": "PDO. ASTURIAS",
+  "code": "33 33065 33065",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Town",
+  "modified": "2025-10-17 14:17:58.195493",
+  "municipality": "SARIEGO",
+  "name": "CARCAVÁ (LA)-SARIEGO",
+  "province": "ASTURIAS",
+  "town": "CARCAVÁ (LA)"
+ },
+ {
+  "ccaa": "CEUTA",
+  "code": "51 51001 55101",
+  "docstatus": 0,
+  "doctype": "pibiFrappe Town",
+  "modified": "2025-10-17 14:23:17.557413",
+  "municipality": "CEUTA",
+  "name": "BENZU-CEUTA",
+  "province": "CEUTA",
+  "town": "BENZU"
  }
 ]
