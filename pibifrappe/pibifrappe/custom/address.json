@@ -769,7 +769,7 @@
    "columns": 0,
    "creation": "2025-10-15 12:10:16.929890",
    "default": null,
-   "depends_on": "eval: (doc.address_line1 && doc.city) || (doc.country && doc.pincode)",
+   "depends_on": "eval: (doc.country && (doc.pincode || doc.city))",
    "description": "",
    "docstatus": 0,
    "dt": "Address",

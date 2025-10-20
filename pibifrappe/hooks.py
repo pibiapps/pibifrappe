@@ -72,7 +72,7 @@ app_include_js = [
 # ------------
 
 # before_install = "pibifrappe.install.before_install"
-# after_install = "pibifrappe.install.after_install"
+after_install = "pibifrappe.install.after_install"
 
 # Uninstallation
 # ------------
@@ -239,17 +239,17 @@ fixtures = [
   {
     "dt": "Server Script",
     "filters": [["module", "in", ["pibiFrappe"]]]
-  },
-  { "dt": "pibiFrappe Route Type" },
-  { "dt": "pibiFrappe CCAA" },
-  { "dt": "pibiFrappe Province" },
-  { "dt": "pibiFrappe Municipality" },
-  { "dt": "pibiFrappe Town" }
+  }
 ]
 
 fixtures2 = [  { "dt": "System Settings" },
   { "dt": "Website Settings" },
   { "dt": "Navbar Settings" },
   { "dt": "Email Domain" },
-  { "dt": "Email Template" }
+  { "dt": "Email Template" },
+  { "dt": "pibiFrappe Route Type" },
+  { "dt": "pibiFrappe CCAA" },
+  { "dt": "pibiFrappe Province" },
+  { "dt": "pibiFrappe Municipality" },
+  { "dt": "pibiFrappe Town" }
 ]

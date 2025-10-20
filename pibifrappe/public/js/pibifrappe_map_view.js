@@ -24,9 +24,9 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         
         if (this.coords.features && this.coords.features.length) {
             frappe.db.get_doc('pibiFrappe Map', this.doctype)
-            .then(docm => {
+            .then( docm => {
                 if (docm && docm.document === this.doctype) {
-                    await this.renderDocmPoints(docm);
+                    this.renderDocmPoints(docm);
                     // Fit bounds to show all markers for Employee Checkin
                     this.fitBoundsToMarkers();
                 } else {
@@ -67,11 +67,80 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
             } catch (err) {
                 console.error(`Error fetching ${docm.document} data for ${docName}:`, err);
             }
+            
+            var markerColor = '#3b28a7ff';
+            var markerClassIcon = 'fa fa-circle';
+            var marker_field = "";
+            if (docm.marker_changed == 1) {
+                marker_field = feature.properties[docm.marker_field];
+                if (!marker_field) {
+                   marker_field = ""; 
+                }
+                for (let marker of docm.markers) {
+                    if (marker.condition == "Equals" && marker_field == marker.value) {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                    if (marker.condition == "Not Equals" && marker_field != marker.value) {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                    if (marker.condition == "Like" && marker_field.includes(marker.value)) {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                    if (marker.condition == "Not Like" && !marker_field.includes(marker.value)) {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                    if (marker.condition == "In" || marker.condition == "Not In") {
+                        let aa = marker.value.split(",");
+                        if ((marker.condition == "In" && aa.includes(marker_field)) || (marker.condition == "Not In" && !aa.includes(marker_field))) {
+                            markerColor = marker.color;
+                            markerClassIcon = marker.class_icon;
+                            continue;
+                        }  
+                    }
+                    if (marker.condition == "Is" && marker_field != "") {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                    if (marker.condition == ">" && marker_field > marker.value) {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                    if (marker.condition == "<" && marker_field < marker.value) {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                    if (marker.condition == ">=" && marker_field >= marker.value) {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                    if (marker.condition == "<=" && marker_field <= marker.value) {
+                        markerColor = marker.color;
+                        markerClassIcon = marker.class_icon;
+                        continue;
+                    }
+                }
+            } 
+            feature.properties["markerColor"] = markerColor;
+            feature.properties["markerClassIcon"] = markerClassIcon;
+            feature.properties["markerTitle"] = feature.properties[docm.title_field];
+            feature.properties["markerField"] = marker_field;
 
-            const popupContent = this.getDocmPopupContent(feature.properties);
+            const popupContent = this.getDocmPopupContent(feature.properties, docm);
             
             // Create custom marker with color based on log type
-            const markerColor = feature.properties.log_type === 'IN' ? '#28a745' : '#dc3545';
+            // const markerColor = feature.properties.log_type === 'IN' ? '#28a745' : '#dc3545';
             const markerIcon = L.divIcon({
                 html: `<div style="background-color: ${markerColor}; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
                 className: 'custom-div-icon',
@@ -108,26 +177,29 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         });
     }
 
-    getDocmPopupContent(props) {
+    getDocmPopupContent(props, docm) {
         // Format date and time
         const checkinDate = props.time ? frappe.datetime.str_to_user(props.time).split(' ')[0] : '';
         const checkinTime = props.time ? moment(props.time).format('HH:mm:ss') : '';
         
         // Determine log type styles
-        const logTypeColor = props.log_type === 'IN' ? '#28a745' : '#dc3545';
-        const logTypeIcon = props.log_type === 'IN' ? 'log-in' : 'log-out';
+        //const logTypeColor = props.log_type === 'IN' ? '#28a745' : '#dc3545';
+        //const logTypeIcon = props.log_type === 'IN' ? 'log-in' : 'log-out';
+        const logTypeColor = props.markerColor;
+        const logTypeIcon = props.markerClassIcon;
         
         let content = `
             <div class="docm-popup-container">
                 <div class="popup-header">
-                    <div class="popup-title">${props.employee_name || props.employee}</div>
+                    <div class="popup-title">${props.markerTitle}</div>
                     <span class="log-type-badge" style="background-color: ${logTypeColor};">
-                        <i class="fa fa-sign-${logTypeIcon}"></i> ${__(props.log_type)}
+                        <i class="fa fa-sign-${logTypeIcon}"></i> ${__(props.markerField)}
                     </span>
                 </div>
                 
                 <div class="popup-separator"></div>
-                
+        `;        
+        /*
                 <div class="popup-field">
                     <div class="popup-label">${__('Date')}</div>
                     <div class="popup-value">${checkinDate}</div>
@@ -137,7 +209,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                     <div class="popup-label">${__('Time')}</div>
                     <div class="popup-value">${checkinTime}</div>
                 </div>
-        `;
+        
 
         // Add optional fields if they exist
         if (props.shift) {
@@ -166,17 +238,32 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 </div>
             `;
         }
+        */
 
+        // Add optional fields if they exist
+        for (let inf of docm.info) {
+            let dato = props[inf.field];
+            if (dato) {
+                content += `
+                    <div class="popup-field">
+                        <div class="popup-label">${__(props[inf.label])}</div>
+                        <div class="popup-value">${dato}</div>
+                    </div>
+                `;
+            }
+
+        }
         // Add links
         content += `
                 <div class="popup-separator"></div>
                 
                 <div class="popup-links">
                     <a href="/app/employee-checkin/${props.name}" target="_blank" class="primary-link">
-                        <i class="fa fa-external-link"></i> ${__('View Check-in Record')}
+                        <i class="fa fa-external-link"></i> ${__('View Record')}
                     </a>
         `;
 
+        /*
         if (props.employee) {
             content += `
                     <a href="/app/employee/${props.employee}" target="_blank" class="secondary-link">
@@ -184,6 +271,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                     </a>
             `;
         }
+        */
 
         content += `
                 </div>
