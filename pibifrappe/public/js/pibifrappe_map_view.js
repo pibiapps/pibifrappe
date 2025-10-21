@@ -26,6 +26,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
             frappe.db.get_doc('pibiFrappe Map', this.doctype)
             .then( docm => {
                 if (docm && docm.document === this.doctype) {
+                    this.map.setView([docm.latitude, docm.longitude], docm.zoom);
                     this.renderDocmPoints(docm);
                     // Fit bounds to show all markers for Employee Checkin
                     this.fitBoundsToMarkers();
@@ -76,56 +77,70 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 if (!marker_field) {
                    marker_field = ""; 
                 }
+                let lok = 0;
+                let valor1;
+                let valor2;
+                if (typeof marker_field === "string") {
+                    valor1 = marker_field.toUpperCase();
+                    lok = 1;
+                } else {
+                    valor1 = marker_field;
+                }
                 for (let marker of docm.markers) {
-                    if (marker.condition == "Equals" && marker_field == marker.value) {
+                    if (lok == 1) {
+                        valor2 = marker.value.toUpperCase();
+                    } else {
+                       valor2 = marker.value; 
+                    }
+                    if (marker.condition == "Equals" && valor1 == valor2) {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
                     }
-                    if (marker.condition == "Not Equals" && marker_field != marker.value) {
+                    if (marker.condition == "Not Equals" && valor1 != valor2) {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
                     }
-                    if (marker.condition == "Like" && marker_field.includes(marker.value)) {
+                    if (marker.condition == "Like" && valor1.includes(valor2)) {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
                     }
-                    if (marker.condition == "Not Like" && !marker_field.includes(marker.value)) {
+                    if (marker.condition == "Not Like" && !valor1.includes(valor2)) {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
                     }
                     if (marker.condition == "In" || marker.condition == "Not In") {
-                        let aa = marker.value.split(",");
-                        if ((marker.condition == "In" && aa.includes(marker_field)) || (marker.condition == "Not In" && !aa.includes(marker_field))) {
+                        let aa = valor2.split(",");
+                        if ((marker.condition == "In" && aa.includes(valor1)) || (marker.condition == "Not In" && !aa.includes(valor1))) {
                             markerColor = marker.color;
                             markerClassIcon = marker.class_icon;
                             continue;
                         }  
                     }
-                    if (marker.condition == "Is" && marker_field != "") {
+                    if (marker.condition == "Is" && valor1 != "") {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
                     }
-                    if (marker.condition == ">" && marker_field > marker.value) {
+                    if (marker.condition == ">" && valor1 > valor2) {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
                     }
-                    if (marker.condition == "<" && marker_field < marker.value) {
+                    if (marker.condition == "<" && valor1 < valor2) {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
                     }
-                    if (marker.condition == ">=" && marker_field >= marker.value) {
+                    if (marker.condition == ">=" && valor1 >= valor2) {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
                     }
-                    if (marker.condition == "<=" && marker_field <= marker.value) {
+                    if (marker.condition == "<=" && valor1 <= valor2) {
                         markerColor = marker.color;
                         markerClassIcon = marker.class_icon;
                         continue;
@@ -136,6 +151,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
             feature.properties["markerClassIcon"] = markerClassIcon;
             feature.properties["markerTitle"] = feature.properties[docm.title_field];
             feature.properties["markerField"] = marker_field;
+            feature.properties["doctype"] = docm.document.toLowerCase().replace(/ /g, "_");
 
             const popupContent = this.getDocmPopupContent(feature.properties, docm);
             
@@ -243,11 +259,13 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         // Add optional fields if they exist
         for (let inf of docm.info) {
             let dato = props[inf.field];
+            let vlabel = inf.label || " ";
+            let vstyle = inf.additional_style? ('style="' + inf.additional_style + '"') : "";
             if (dato) {
                 content += `
-                    <div class="popup-field">
-                        <div class="popup-label">${__(props[inf.label])}</div>
-                        <div class="popup-value">${dato}</div>
+                    <div class="popup-field" ${vstyle}>
+                        <div class="popup-label">${__(vlabel)}</div>
+                        <div class="popup-value" ${vstyle}>${dato}</div>
                     </div>
                 `;
             }
@@ -258,7 +276,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 <div class="popup-separator"></div>
                 
                 <div class="popup-links">
-                    <a href="/app/employee-checkin/${props.name}" target="_blank" class="primary-link">
+                    <a href="/app/${props.doctype}/${props.name}" target="_blank" class="primary-link">
                         <i class="fa fa-external-link"></i> ${__('View Record')}
                     </a>
         `;

@@ -12,11 +12,18 @@ def get_doctypes_with_coordinates(doctype, txt, searchfield, start, page_len, fi
           AND istable = 0
           AND is_virtual = 0
           AND name IN (
-              SELECT parent
-              FROM `tabDocField`
-              WHERE fieldname IN ('longitude', 'latitude')
-              GROUP BY parent
-              HAVING COUNT(DISTINCT fieldname) = 2
+            SELECT parent
+            FROM (
+                SELECT parent, fieldname
+                FROM `tabDocField`
+                WHERE fieldname IN ('longitude', 'latitude')
+                UNION ALL
+                SELECT dt AS parent, fieldname
+                FROM `tabCustom Field`
+                WHERE fieldname IN ('longitude', 'latitude')
+            ) AS all_fields
+            GROUP BY parent
+            HAVING COUNT(DISTINCT fieldname) = 2
           )
           AND name LIKE %(txt)s
         ORDER BY name
