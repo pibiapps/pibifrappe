@@ -8,7 +8,9 @@
  "field_order": [
   "field",
   "label",
-  "additional_style"
+  "additional_style",
+  "table_field",
+  "rows"
  ],
  "fields": [
   {
@@ -29,12 +31,23 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Additional style"
+  },
+  {
+   "fieldname": "table_field",
+   "fieldtype": "Select",
+   "label": "Table field"
+  },
+  {
+   "default": "1",
+   "fieldname": "rows",
+   "fieldtype": "Int",
+   "label": "Rows"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-10-15 12:34:21.265392",
+ "modified": "2025-10-21 12:39:29.692952",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Map Info",

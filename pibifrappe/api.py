@@ -34,3 +34,4 @@ def get_doctypes_with_coordinates(doctype, txt, searchfield, start, page_len, fi
         "page_len": page_len,
     })
     return doctypes
+          

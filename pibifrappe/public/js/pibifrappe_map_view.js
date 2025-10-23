@@ -23,13 +23,18 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         L.control.scale().addTo(this.map);
         
         if (this.coords.features && this.coords.features.length) {
-            frappe.db.get_doc('pibiFrappe Map', this.doctype)
-            .then( docm => {
-                if (docm && docm.document === this.doctype) {
-                    this.map.setView([docm.latitude, docm.longitude], docm.zoom);
-                    this.renderDocmPoints(docm);
-                    // Fit bounds to show all markers for Employee Checkin
-                    this.fitBoundsToMarkers();
+            frappe.db.exists('pibiFrappe Map', this.doctype)
+            .then(exists => {
+                if (exists) {
+                    frappe.db.get_doc('pibiFrappe Map', this.doctype)
+                        .then( docm => {
+                            if (docm && docm.document === this.doctype) {
+                                this.map.setView([docm.latitude, docm.longitude], docm.zoom);
+                                this.renderDocmPoints(docm);
+                                // Fit bounds to show all markers for Employee Checkin
+                                this.fitBoundsToMarkers();
+                            }
+                        });
                 } else {
                     // Use default rendering for other doctypes
                     this.renderDefaultPoints();
