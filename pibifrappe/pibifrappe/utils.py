@@ -11,6 +11,24 @@ from email import policy
 from email.parser import BytesParser
 from email.utils import parsedate_to_datetime
 import html2markdown
+import os
+
+@frappe.whitelist()
+def file_to_array(file_name: str):
+    """Reads a file in /public/files/ and returns a list with one entry per line."""
+    if not file_name:
+        frappe.throw("You must specify the file name.")
+
+    site_path = frappe.get_site_path("public", "files")
+    file_path = os.path.join(site_path, file_name)
+
+    if not os.path.exists(file_path):
+        frappe.throw(f"The file {file_name} does not exist in /public/files/")
+
+    with open(file_path, "r", encoding="utf-8") as f:
+        lines = [line.strip() for line in f.readlines()]
+
+    return lines
 
 @frappe.whitelist()
 def haversine(lon1, lat1, lon2, lat2):

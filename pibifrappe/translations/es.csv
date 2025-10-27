@@ -1,10 +1,8 @@
  (between 0 and 1),(entre 0 y 1)
-"""""Team Members"" or ""Management""
-""Replied""","""""Miembros del equipo"" o ""Gerencia"" ""Respondió"""
+"""""Team Members"" or ""Management"" ""Replied""""","""""Miembros del equipo"" o ""Gerencia"" ""Respondió"""""
 0 - Draft; 1 - Submitted; 2 - Cancelled,0 - Borrador; 1 - Enviado; 2 - Cancelado
 0 is highest,0 es el valor máximo
-"1 Currency = [?] Fraction
-For e.g. 1 USD = 100 Cent","1 Moneda = [?] Fracción. Por ejemplo, 1 USD = 100 céntimos."
+1 Currency = [?] Fraction\nFor e.g. 1 USD = 100 Cent,"1 Moneda = [?] Fracción. Por ejemplo, 1 USD = 100 céntimos"
 A list of resources which the Client App will have access to after the user allows it.<br> e.g. project,"Una lista de recursos a los que la aplicación cliente tendrá acceso después de que el usuario lo permita.<br> Por ejemplo, proyecto"
 A record already exists for: {0},Ya existe un registro para: {0}
 A symbol for this currency. For e.g. $,"Un símbolo para esta moneda. Por ejemplo, $"
@@ -34,7 +32,7 @@ Add Space at Top,Añadir espacio en la parte superior
 Add Total Row,Añadir fila total
 Add Unsubscribe Link,Añadir enlace para cancelar la suscripción
 Add Video Conferencing,Añadir videoconferencia
-"Added HTML in the &lt;head&gt; section of the web page, primarily used for website verification and SEO","HTML añadido en la sección <head> de la página web, utilizado principalmente para la verificación del sitio web y el SEO"
+"""Added HTML in the &lt;head&gt; section of the web page, primarily used for website verification and SEO""","""HTML añadido en la sección <head> de la página web, utilizado principalmente para la verificación del sitio web y el SEO"""
 Additional Permissions,Permisos adicionales
 Additional settings,Configuración adicional
 Additional style,Estilo adicional
@@ -63,8 +61,7 @@ align-justify,Alinear y justificar
 align-left,Alinear a la izquierda
 align-right,Alinear a la derecha
 Align,Alinear
-"""All possible Workflow States and roles of the workflow. Docstatus Options: 0 is ""Saved"", 1 is ""Submitted"" and 2 is ""Cancelled""
-""Client Information""","""Todos los posibles estados y roles del flujo de trabajo. Opciones de estado del documento: 0 es ""Guardado"", 1 es ""Enviado"" y 2 es ""Cancelado"". ""Información del cliente"""""
+"""All possible Workflow States and roles of the workflow. Docstatus Options: 0 is ""Saved"", 1 is ""Submitted"" and 2 is ""Cancelled""""\n""Client Information""","""Todos los posibles estados y roles del flujo de trabajo. Opciones de estado del documento: 0 es ""Guardado"", 1 es ""Enviado"" y 2 es ""Cancelado"". ""Información del cliente"""""
 ALL,TODOS
 Allocated To,Asignado a
 Allot Points To Assigned Users,Asignar puntos a usuarios asignados
@@ -101,7 +98,7 @@ Allow Self Approval,Permitir autoaprobación
 Allow Sending Usage Data for Improving Applications,Permitir el envío de datos de uso para mejorar las aplicaciones
 Allow user to login only after this hour (0-24),Permitir que el usuario inicie sesión solo después de esta hora (0-24)
 Allow user to login only before this hour (0-24),Permitir que el usuario inicie sesión solo antes de esta hora (0-24)
-"Allow users to log in without a password, using a login link sent to their email",Permitir a los usuarios iniciar sesión sin contraseña mediante un enlace de inicio de sesión enviado a su correo electrónico.
+"""Allow users to log in without a password, using a login link sent to their email""","""Permitir a los usuarios iniciar sesión sin contraseña mediante un enlace de inicio de sesión enviado a su correo electrónico"""
 Allowed File Extensions,Extensiones de archivo permitidas
 Allowed In Mentions,Menciones permitidas
 Allowed Modules,Módulos permitidos
@@ -149,7 +146,7 @@ Applied On,Aplicado el
 Apply Document Permissions,Aplicar permisos de documento
 Apply Only Once,Aplicar solo una vez
 Apply Strict User Permissions,Aplicar permisos de usuario estrictos
-Apply this rule if the User is the Owner,Aplicar esta regla si el usuario es el propietario.
+Apply this rule if the User is the Owner,Aplicar esta regla si el usuario es el propietario
 Apply this rule only once per document,Aplicar esta regla solo una vez por documento
 Apply To All Document Types,Aplicar a todos los tipos de documentos
 Apply To,Aplicar a
@@ -283,7 +280,7 @@ Button Rounded Corners,Botón con esquinas redondeadas
 Button Shadows,Sombras de botones
 Button,Botón
 """By ""Naming Series"" field""","""Por el campo ""Nombre de serie"""""
-"By default, emails are only sent for failed backups.","De forma predeterminada, solo se envían correos electrónicos para copias de seguridad fallidas."
+"""By default, emails are only sent for failed backups.""","""De forma predeterminada, solo se envían correos electrónicos para copias de seguridad fallidas."""
 By fieldname,Por nombre de campo
 By script,Por script
 Bypass restricted IP Address check If Two Factor Auth Enabled,Omitir la comprobación de dirección IP restringida si la autenticación de dos factores está habilitada
@@ -400,7 +397,7 @@ Context,Contexto
 Contributed,Contribuido
 Contribution Document Name,Nombre del documento de contribución
 Contribution Status,Estado de contribución
-"Controls whether new users can sign up using this Social Login Key. If unset, Website Settings is respected.","Controla si los nuevos usuarios pueden registrarse con esta clave de inicio de sesión social. Si no se configura, se respeta la configuración del sitio web."
+"""Controls whether new users can sign up using this Social Login Key. If unset, Website Settings is respected.""","""Controla si los nuevos usuarios pueden registrarse con esta clave de inicio de sesión social. Si no se configura, se respeta la configuración del sitio web."""
 Counter,Contador
 Country Name,Nombre del país
 County ,CCAA España / Condado EEUU
@@ -486,7 +483,7 @@ Delivery Status,Estado de entrega
 Department,Departamento
 Dependencies,Dependencias
 Depends On,Depende de
-"Description for listing page, in plain text, only a couple of lines. (max 200 characters)","Descripción de la página de listado, en texto plano, solo un par de líneas (máximo 200 caracteres)"
+"""Description for listing page, in plain text, only a couple of lines. (max 200 characters)""","""Descripción de la página de listado, en texto plano, solo un par de líneas (máximo 200 caracteres)"""
 Description to inform the user about any action that is going to be performed,Descripción para informar al usuario sobre cualquier acción que se vaya a realizar
 Description updated successfully,Descripción actualizada correctamente
 Description,Descripción
@@ -541,8 +538,8 @@ Document,Documento
 Documentation URL,URL de la documentación
 Domain Name,Nombre de dominio
 Domains HTML,HTML de dominios
-"Don't encode HTML tags like &lt;script&gt; or just characters like &lt; or &gt;, as they could be intentionally used in this field","No codifique etiquetas HTML como <script> ni solo caracteres como < o >, ya que podrían usarse intencionalmente en este campo"
-"Don't HTML Encode HTML tags like &lt;script&gt; or just characters like &lt; or &gt;, as they could be intentionally used in this field","No codificar en HTML etiquetas HTML como <script> ni solo caracteres como < o >, ya que podrían usarse intencionalmente en este campo."
+"""Don't encode HTML tags like &lt;script&gt; or just characters like &lt; or &gt;, as they could be intentionally used in this field""","""No codifique etiquetas HTML como <script> ni solo caracteres como < o >, ya que podrían usarse intencionalmente en este campo"""
+"""Don't HTML Encode HTML tags like &lt;script&gt; or just characters like &lt; or &gt;, as they could be intentionally used in this field""","""No codificar en HTML etiquetas HTML como <script> ni solo caracteres como < o >, ya que podrían usarse intencionalmente en este campo"""
 Don't Override Status,No anular estado 
 Don't Send Emails,No enviar correos electrónicos
 Door,Puerta
@@ -560,8 +557,7 @@ Dynamic Filters,Filtros dinámicos
 Dynamic Report Filters,Filtros de informes dinámicos 
 Dynamic Route,Ruta dinámica
 Dynamic Template,Plantilla dinámica
-"""e.g. ""Support"", ""Sales"", ""Jerry Yang""
-""Clear Logs After (days)""","""p. ej., ""Soporte"", ""Ventas"", ""Jerry Yang"" ""Borrar registros después de (días)"""""
+"""e.g. ""Support"", ""Sales"", ""Jerry Yang"" ""Clear Logs After (days)""""","""p. ej., ""Soporte"", ""Ventas"", ""Jerry Yang"" ""Borrar registros después de (días)"""""
 e.g. pop.gmail.com / imap.gmail.com,"p. ej., pop.gmail.com / imap.gmail.com"
 e.g. replies@yourcomany.com. All replies will come to this inbox.,"p. ej., replies@yourcomany.com. Todas las respuestas llegarán a esta bandeja de entrada."
 e.g. smtp.gmail.com,"p. ej., smtp.gmail.com"
@@ -608,7 +604,7 @@ Enable Social Login,Habilitar inicio de sesión con redes sociales
 Enable Social Sharing,Habilitar compartir en redes sociales
 Enable,Habilitar
 Enables Calendar and Gantt views.,Habilita las vistas de calendario y de Gantt.
-"Enabling this will register your site on a central relay server to send push notifications for all installed apps through Firebase Cloud Messaging. This server only stores user tokens and error logs, and no messages are saved. ","Al habilitar esta opción, su sitio web se registrará en un servidor de retransmisión central para enviar notificaciones push para todas las aplicaciones instaladas a través de Firebase Cloud Messaging. Este servidor solo almacena tokens de usuario y registros de errores, y no se guardan mensajes."
+"""Enabling this will register your site on a central relay server to send push notifications for all installed apps through Firebase Cloud Messaging. This server only stores user tokens and error logs, and no messages are saved. ""","""Al habilitar esta opción, su sitio web se registrará en un servidor de retransmisión central para enviar notificaciones push para todas las aplicaciones instaladas a través de Firebase Cloud Messaging. Este servidor solo almacena tokens de usuario y registros de errores, y no se guardan mensajes"""
 Enabling this will submit documents in background,"Al habilitar esta opción, los documentos se enviarán en segundo plano"
 Encrypt Backups,Cifrar respaldos
 End Date Field,Campo de fecha de finalización
@@ -620,7 +616,7 @@ Energy Point,Punto de energía
 Enqueued By,En cola por
 """Enter default value fields (keys) and values. If you add multiple values for a field, the first one will be picked. These defaults are also used to set ""match"" permission rules. To see list of fields, go to ""Customize Form"".""","""Introduzca los campos de valores predeterminados (claves) y los valores. Si agrega varios valores a un campo, se seleccionará el primero. Estos valores predeterminados también se utilizan para establecer reglas de permisos de coincidencia. Para ver la lista de campos, vaya a ""Personalizar formulario""."""
 Enter Form Type,Ingresar tipo de formulario
-"Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)","Introduzca aquí los parámetros de URL estática (p. ej., remitente=ERPNext, nombre de usuario=ERPNext, contraseña=1234, etc.)"
+"""Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)""","""Introduzca aquí los parámetros de URL estática (p. ej., remitente=ERPNext, nombre de usuario=ERPNext, contraseña=1234, etc.)"""
 Enter url parameter for message,Introducir parámetro de URL para el mensaje
 Enter url parameter for receiver nos,Introduzca el parámetro de URL para los números de destinatario
 envelope,Sobre
@@ -630,8 +626,7 @@ Event Category,Categoría del evento
 Event Frequency,Frecuencia de eventos
 Event Type,Tipo de evento 
 Exact Copies,Copias exactas
-"""Example: ""/desk""
-""Job Id""","""Ejemplo: ""/desk"" ""ID de trabajo"""
+"""Example: ""/desk""\n""Job Id""""","""Ejemplo: ""/desk"" ""ID de trabajo"""""
 Example: {{ subject }},Ejemplo: {{ subject }}
 Example: #Tree/Account,Ejemplo: #Árbol/Cuenta 
 Example: 00001,Ejemplo: 00001
@@ -655,7 +650,7 @@ Export without main header,Exportar sin encabezado principal
 export,Exportar
 Expose Recipients,Exponer destinatarios
 Expression (old style),Expresión (estilo antiguo)
-"Expression, Optional",Expresión (opcional)
+"""Expression, Optional""","""Expresión (opcional)"""
 Expression,Expresión
 Extra Parameters,Parámetros adicionales
 eye-close,cierre de ojos
@@ -677,7 +672,7 @@ Fetch Map,Obtener mapa
 Fetch on Save if Empty,Recuperar al guardar si está vacío
 Field Description,Descripción del campo
 Field Name,Nombre del campo
-"Field that represents the Workflow State of the transaction (if field is not present, a new hidden Custom Field will be created)","Campo que representa el estado del flujo de trabajo de la transacción (si el campo no está presente, se creará un nuevo campo personalizado oculto)"
+"""Field that represents the Workflow State of the transaction (if field is not present, a new hidden Custom Field will be created)""","""Campo que representa el estado del flujo de trabajo de la transacción (si el campo no está presente, se creará un nuevo campo personalizado oculto)"""
 Field To Check,Campo a verificar
 Field to Track,Campo a rastrear
 Fields Multicheck,Multicomprobación de campos
@@ -699,7 +694,7 @@ Filters Configuration,Configuración de filtros
 Filters Display,Filtros de visualización
 Filters JSON,Filtros JSON
 Filters Section,Sección de filtros
-"Filters will be accessible via <code>filters</code>. <br><br>Send output as <code>result = [result]</code>, or for old style <code>data = [columns], [result]</code>","Se podrá acceder a los filtros mediante <code>filters</code>. <br><br>Enviar la salida como <code>result = [result]</code>, o para el estilo antiguo como <code>data = [columns], [result]</code>"
+"""Filters will be accessible via <code>filters</code>. <br><br>Send output as <code>result = [result]</code>, or for old style <code>data = [columns], [result]</code>""","""Se podrá acceder a los filtros mediante <code>filters</code>. <br><br>Enviar la salida como <code>result = [result]</code>, o para el estilo antiguo como <code>data = [columns], [result]</code>"""
 Filters,Filtros
 Finished At,Finalizado en
 Finished,Terminado
@@ -718,8 +713,7 @@ Font Properties,Propiedades de fuente
 Font Size,Tamaño de fuente
 Font,Fuente
 Fonts,Fuentes
-"""Footer ""Powered By""
-""Footer Template Values""","""Pie de página ""Desarrollado por"" ""Valores de plantilla de pie de página"""""
+"""Footer ""Powered By""\n""Footer Template Values""""","""Pie de página ""Desarrollado por"" ""Valores de plantilla de pie de página"""""
 Footer Based On,Pie de página (basado en)
 Footer Content,Contenido del pie de página
 Footer Details,Detalles del pie de página
@@ -737,7 +731,7 @@ For Document Event,Para evento de documento
 For example: {} Open,Por ejemplo: {} Abrir
 """For help see <a href=""https://frappeframework.com/docs/user/en/guides/portal-development/web-forms"" target=""_blank"">Client Script API and Examples</a>""","""Para obtener ayuda, consulte <a href=""https://frappeframework.com/docs/user/en/guides/portal-development/web-forms"" target=""_blank"">API de script de cliente y ejemplos</a>"""
 """For more information, <a class=""text-muted"" href=""https://erpnext.com/docs/user/manual/en/setting-up/email/linking-emails-to-document"">click here</a>.""","""Para obtener más información, <a class=""text-muted"" href=""https://erpnext.com/docs/user/manual/en/setting-up/email/linking-emails-to-document"">haga clic aquí</a>. """
-"For multiple addresses, enter the address on different line. e.g. test@test.com \u23ce test1@test.com","Para varias direcciones, introdúzcalas en líneas diferentes. Por ejemplo, test@test.com o test1@test.com"
+"""For multiple addresses, enter the address on different line. e.g. test@test.com \u23ce test1@test.com""","""Para varias direcciones, introdúzcalas en líneas diferentes. Por ejemplo, test@test.com o test1@test.com"""
 For Value,Por valor
 Force Re-route to Default View,Forzar redireccionamiento a la vista predeterminada
 Force Show,Forzar visualización
@@ -771,7 +765,7 @@ globe,globo
 GNU Affero General Public License,Licencia pública general GNU Affero
 GNU General Public License,Licencia pública general de GNU
 Go to Page,Ir a la página
-Go to this URL after completing the form,Vaya a esta URL después de completar el formulario.
+Go to this URL after completing the form,Vaya a esta URL después de completar el formulario
 Google Analytics anonymise IP,Google Analytics anonimiza IP
 Google Analytics ID,ID de Google Analytics
 Google Calendar Event ID,ID de evento de Google Calendar
@@ -801,7 +795,7 @@ Has Next Condition,Tiene la siguiente condición
 Header and Breadcrumbs,Encabezado y ruta de navegación
 Header HTML,HTML del encabezado
 Header Script,Script de encabezado
-"Header, Robots","Encabezado, Robots"
+"""Header, Robots""","""Encabezado, Robots"""
 Header,Encabezado
 Headers,Encabezados
 headphones,auriculares
@@ -824,7 +818,7 @@ Hide Descendants,Ocultar descendientes
 Hide footer in auto email reports,Ocultar pie de página en informes automáticos por correo electrónico
 Hide footer signup,Ocultar registro en pie de página
 Hide Login,Ocultar inicio de sesión
-"Hide Previous, Next and Close button on highlight dialog.","Ocultar los botones Anterior, Siguiente y Cerrar en el cuadro de diálogo resaltado."
+"""Hide Previous, Next and Close button on highlight dialog.""","""Ocultar los botones Anterior, Siguiente y Cerrar en el cuadro de diálogo resaltado."""
 Hide Seconds,Ocultar segundos
 Hide Standard Menu,Ocultar menú estándar 
 Higher priority rule will be applied first,Se aplicará primero la regla de mayor prioridad 
@@ -836,7 +830,7 @@ Horizontal scroll in list view,Desplazamiento horizontal en la vista de lista
 Hourly Long,Longitud horaria
 Hourly rate limit for generating password reset links,Límite de velocidad por hora para generar enlaces de restablecimiento de contraseña
 Hourly,Cada hora
-"How should this currency be formatted? If not set, will use system defaults","¿Cómo se debe formatear esta moneda? Si no se configura, se usarán los valores predeterminados del sistema."
+"""How should this currency be formatted? If not set, will use system defaults""","""¿Cómo se debe formatear esta moneda? Si no se configura, se usarán los valores predeterminados del sistema"""
 HTML Disclaimer,Aviso legal HTML
 HTML Editor,Editor HTML
 HTML Footer view,Vista de pie de página HTML
@@ -846,31 +840,31 @@ Icon will appear on the button,El icono aparecerá en el botón
 icon,ícono
 ID (name) of the entity whose property is to be set,ID (nombre) de la entidad cuya propiedad se configurará
 Identity Details,Datos de identidad
-"IDs must contain only alphanumeric characters, not contain spaces, and should be unique.","Los ID deben contener solo caracteres alfanuméricos, no espacios, y deben ser únicos."
-"If Apply Strict User Permission is checked and User Permission is defined for a DocType for a User, then all the documents where value of the link is blank, will not be shown to that User","""Si se marca la opción ""Aplicar permiso de usuario estricto"" y se define el permiso de usuario para un tipo de documento, no se mostrarán los documentos cuyo valor del enlace esté en blanco. """
-If Checked workflow status will not override status in list view,"Si se marca, el estado del flujo de trabajo no anulará el estado en la vista de lista."
-"If checked, all other workflows become inactive.","Si se marca, todos los demás flujos de trabajo se desactivan."
-"If checked, negative numeric values of Currency, Quantity or Count would be shown as positive","Si se marca, los valores numéricos negativos de Moneda, Cantidad o Conteo se mostrarán como positivos."
-"If checked, users will not see the Confirm Access dialog.","Si se marca, los usuarios no verán el cuadro de diálogo Confirmar acceso."
-"If disabled, this role will be removed from all users.","Si está deshabilitado, este rol se eliminará de todos los usuarios."
-"If enabled, all users can login from any IP Address using Two Factor Auth. This can also be set only for specific user(s) in User Page","Si está habilitado, todos los usuarios pueden iniciar sesión desde cualquier dirección IP mediante la autenticación de dos factores. Esto también se puede configurar solo para usuarios específicos en la página de usuario."
-"If enabled, the notification will show up in the notifications dropdown on the top right corner of the navigation bar.","Si está habilitado, la notificación aparecerá en el menú desplegable de notificaciones en la esquina superior derecha de la barra de navegación."
-"If enabled, the password strength will be enforced based on the Minimum Password Score value. A value of 2 being medium strong and 4 being very strong.","Si se habilita, la seguridad de la contraseña se aplicará según el valor de la puntuación mínima de contraseña. Un valor de 2 es medio seguro y 4 es muy seguro."
-"If enabled, users who login from Restricted IP Address, won't be prompted for Two Factor Auth","Si está habilitado, a los usuarios que inicien sesión desde una dirección IP restringida no se les solicitará la autenticación de dos factores."
-"If enabled, users will be notified every time they login. If not enabled, users will only be notified once.","Si está habilitado, se notificará a los usuarios cada vez que inicien sesión. Si no está habilitado, solo se notificará una vez."
-"If left empty, the default workspace will be the last visited workspace","Si se deja vacío, el espacio de trabajo predeterminado será el último espacio de trabajo visitado."
-"If non standard port (e.g. 587). If on Google Cloud, try port 2525.","Si el puerto no es estándar (p. ej., 587). Si está en Google Cloud, pruebe con el puerto 2525."
+"""IDs must contain only alphanumeric characters, not contain spaces, and should be unique.""","""Los ID deben contener solo caracteres alfanuméricos, no espacios, y deben ser únicos."""
+"""If Apply Strict User Permission is checked and User Permission is defined for a DocType for a User, then all the documents where value of the link is blank, will not be shown to that User""","""Si se marca la opción ""Aplicar permiso de usuario estricto"" y se define el permiso de usuario para un tipo de documento, no se mostrarán los documentos cuyo valor del enlace esté en blanco. """
+If Checked workflow status will not override status in list view,"Si se marca, el estado del flujo de trabajo no anulará el estado en la vista de lista"
+"""If checked, all other workflows become inactive.""","""Si se marca, todos los demás flujos de trabajo se desactivan."""
+"""If checked, negative numeric values of Currency, Quantity or Count would be shown as positive""","""Si se marca, los valores numéricos negativos de Moneda, Cantidad o Conteo se mostrarán como positivos"""
+"""If checked, users will not see the Confirm Access dialog.""","""Si se marca, los usuarios no verán el cuadro de diálogo Confirmar acceso."""
+"""If disabled, this role will be removed from all users.""","""Si está deshabilitado, este rol se eliminará de todos los usuarios."""
+"""If enabled, all users can login from any IP Address using Two Factor Auth. This can also be set only for specific user(s) in User Page""","""Si está habilitado, todos los usuarios pueden iniciar sesión desde cualquier dirección IP mediante la autenticación de dos factores. Esto también se puede configurar solo para usuarios específicos en la página de usuario"""
+"""If enabled, the notification will show up in the notifications dropdown on the top right corner of the navigation bar.""","""Si está habilitado, la notificación aparecerá en el menú desplegable de notificaciones en la esquina superior derecha de la barra de navegación."""
+"""If enabled, the password strength will be enforced based on the Minimum Password Score value. A value of 2 being medium strong and 4 being very strong.""","""Si se habilita, la seguridad de la contraseña se aplicará según el valor de la puntuación mínima de contraseña. Un valor de 2 es medio seguro y 4 es muy seguro."""
+"""If enabled, users who login from Restricted IP Address, won't be prompted for Two Factor Auth""","""Si está habilitado, a los usuarios que inicien sesión desde una dirección IP restringida no se les solicitará la autenticación de dos factores"""
+"""If enabled, users will be notified every time they login. If not enabled, users will only be notified once.""","""Si está habilitado, se notificará a los usuarios cada vez que inicien sesión. Si no está habilitado, solo se notificará una vez."""
+"""If left empty, the default workspace will be the last visited workspace""","""Si se deja vacío, el espacio de trabajo predeterminado será el último espacio de trabajo visitado"""
+"""If non standard port (e.g. 587). If on Google Cloud, try port 2525.""","""Si el puerto no es estándar (p. ej., 587). Si está en Google Cloud, pruebe con el puerto 2525."""
 If non standard port (e.g. 587),"Si el puerto no es estándar (p. ej., 587)"
-"If non-standard port (e.g. POP3: 995/110, IMAP: 993/143)","Si el puerto no es estándar (p. ej., POP3: 995/110, IMAP: 993/143)"
-"If not set, the currency precision will depend on number format","Si no se configura, la precisión de la moneda dependerá del formato numérico "
-"If set, only user with these roles can access this chart. If not set, DocType or Report permissions will be used.","Si se configura, solo los usuarios con estos roles pueden acceder a este gráfico. Si no se configura, se utilizarán los permisos de tipo de documento o informe."
+"""If non-standard port (e.g. POP3: 995/110, IMAP: 993/143)""","""Si el puerto no es estándar (p. ej., POP3: 995/110, IMAP: 993/143)"""
+"""If not set, the currency precision will depend on number format""","""Si no se configura, la precisión de la moneda dependerá del formato numérico"""
+"""If set, only user with these roles can access this chart. If not set, DocType or Report permissions will be used.""","""Si se configura, solo los usuarios con estos roles pueden acceder a este gráfico. Si no se configura, se utilizarán los permisos de tipo de documento o informe."""
 If the condition is satisfied user will be rewarded with the points. eg. doc.status == 'Closed',"Si se cumple la condición, el usuario recibirá los puntos. Por ejemplo, doc.status == 'Cerrado'"
 """If the user has any role checked, then the user becomes a ""System User"". ""System User"" has access to the desktop""","""Si el usuario tiene algún rol seleccionado, se convierte en ""Usuario del sistema"". El ""Usuario del sistema"" tiene acceso al escritorio."""
-"If unchecked, the value will always be re-fetched on save.","Si no se selecciona, el valor siempre se volverá a obtener al guardar."
+"""If unchecked, the value will always be re-fetched on save.""","""Si no se selecciona, el valor siempre se volverá a obtener al guardar."""
 If user is the owner,Si el usuario es el propietario
-"If you set this, this Item will come in a drop-down under the selected parent.","Si configura esta opción, este elemento aparecerá en un menú desplegable debajo del elemento principal seleccionado."
-"If your data is in HTML, please copy paste the exact HTML code with the tags.","Si sus datos están en HTML, copie y pegue el código HTML exacto con las etiquetas."
-Ignore attachments over this size,Ignorar archivos adjuntos que superen este tamaño.
+"""If you set this, this Item will come in a drop-down under the selected parent.""","""Si configura esta opción, este elemento aparecerá en un menú desplegable debajo del elemento principal seleccionado."""
+"""If your data is in HTML, please copy paste the exact HTML code with the tags.""","""Si sus datos están en HTML, copie y pegue el código HTML exacto con las etiquetas."""
+Ignore attachments over this size,Ignorar archivos adjuntos que superen este tamaño
 Ignore User Permissions,Ignorar permisos de usuario
 Ignore XSS Filter,Ignorar filtro XSS 
 Ignored Apps,Aplicaciones ignoradas
@@ -1051,7 +1045,7 @@ Link Field Results Limit,Límite de resultados del campo de enlace
 Link Fieldname,Nombre del campo de enlace
 Link Filters,Filtros de enlaces
 Link Name,Nombre del enlace
-"Link that is the website home page. Standard Links (home, login, products, blog, about, contact)","Enlace a la página de inicio del sitio web. Enlaces estándar (inicio, inicio de sesión, productos, blog, acerca de, contacto)"
+"""Link that is the website home page. Standard Links (home, login, products, blog, about, contact)""","""Enlace a la página de inicio del sitio web. Enlaces estándar (inicio, inicio de sesión, productos, blog, acerca de, contacto)"""
 Link Title,Título del enlace
 Link to the page you want to open. Leave blank if you want to make it a group parent.,Enlace a la página que desea abrir. Déjelo en blanco si desea que sea la página principal del grupo.
 Link To,Enlazar a
@@ -1093,7 +1087,7 @@ Main Section (Markdown),Sección principal (Markdown)
 Main Section,Sección principal
 Major,Principal
 Make Attachments Public by Default,Hacer públicos los archivos adjuntos por defecto
-Make sure to configure a Social Login Key before disabling to prevent lockout,Asegúrese de configurar una clave de inicio de sesión social antes de desactivarla para evitar el bloqueo.
+Make sure to configure a Social Login Key before disabling to prevent lockout,Asegúrese de configurar una clave de inicio de sesión social antes de desactivarla para evitar el bloqueo
 Mandatory Depends On,Obligatorio (depende de)
 Mandatory,Obligatorio
 Map route parameters into form variables. Example <code>/project/&lt;name&gt;</code>,Asignar parámetros de ruta a variables de formulario. Ejemplo: <code>/project/<name></code>
@@ -1163,9 +1157,8 @@ Multiplier Field,Campo multiplicador
 Municipality,Municipio
 music,Música
 Must be a publicly accessible Google Sheets URL,Debe ser una URL de Hojas de cálculo de Google de acceso público
-"Must be enclosed in '()' and include '{0}', which is a placeholder for the user/login name. i.e. (&(objectclass=user)(uid={0}))","Debe estar entre '()' e incluir '{0}', que es un marcador de posición para el nombre de usuario/inicio de sesión. Por ejemplo, (&(objectclass=user)(uid={0}))"
-"""Must be of type ""Attach Image""
-""started""","""Debe ser del tipo ""Adjuntar imagen"" ""Iniciado"""""
+"""Must be enclosed in '()' and include '{0}', which is a placeholder for the user/login name. i.e. (&(objectclass=user)(uid={0}))""","""Debe estar entre '()' e incluir '{0}', que es un marcador de posición para el nombre de usuario/inicio de sesión. Por ejemplo, (&(objectclass=user)(uid={0}))"""
+"""Must be of type ""Attach Image""\n""started""""","""Debe ser del tipo ""Adjuntar imagen"" ""Iniciado"""""
 Mute Sounds,Silenciar sonidos
 Naming Rule,Regla de nombres
 Naming Series,Serie de nombres
@@ -1201,9 +1194,9 @@ Normalized Copies,Copias normalizadas
 Normalized Query,Consulta normalizada
 Not Helpful,No útil
 Note: By default emails for failed backups are sent.,"Nota: De forma predeterminada, se envían correos electrónicos para las copias de seguridad fallidas."
-"Note: For best results,  images must be of the same size and width must be greater than height.","Nota: Para obtener mejores resultados, las imágenes deben tener el mismo tamaño y el ancho debe ser mayor que la altura."
-Note: Multiple sessions will be allowed in case of mobile device,Nota: Se permitirán varias sesiones en dispositivos móviles.
-NOTE: This box is due for depreciation. Please re-setup LDAP to work with the newer settings,NOTA: Esta casilla está próxima a desactualizarse. Vuelva a configurar LDAP para que funcione con la configuración más reciente.
+"""Note: For best results,  images must be of the same size and width must be greater than height.""","""Nota: Para obtener mejores resultados, las imágenes deben tener el mismo tamaño y el ancho debe ser mayor que la altura."""
+Note: Multiple sessions will be allowed in case of mobile device,Nota: Se permitirán varias sesiones en dispositivos móviles
+NOTE: This box is due for depreciation. Please re-setup LDAP to work with the newer settings,NOTA: Esta casilla está próxima a desactualizarse. Vuelva a configurar LDAP para que funcione con la configuración más reciente
 Notifications and bulk mails will be sent from this outgoing server.,Las notificaciones y los correos masivos se enviarán desde este servidor saliente.
 notified,notificado
 Notify by Email,Notificar por correo electrónico
@@ -1231,7 +1224,7 @@ Offset Y,Desplazamiento Y
 old_parent,padre anterior 
 Older backups will be automatically deleted,Las copias de seguridad anteriores se eliminarán automáticamente
 Oldest Unscheduled Job,Trabajo no programado más antiguo 
-"On checking this option, URL will be treated like a jinja template string","Al marcar esta opción, la URL se tratará como una cadena de plantilla Jinja."
+"""On checking this option, URL will be treated like a jinja template string""","""Al marcar esta opción, la URL se tratará como una cadena de plantilla Jinja"""
 On Hold,En espera
 On Payment Authorization,Al autorizar el pago
 on_update,al_actualizar
@@ -1357,7 +1350,7 @@ Print Hide,Imprimir/Ocultar
 Print Server,Servidor de impresión
 Print Style Name,Nombre del estilo de impresión
 Print Style Preview,Vista previa del estilo de impresión
-"Print Width of the field, if the field is a column in a table","Ancho de impresión del campo, si es una columna de una tabla"
+"""Print Width of the field, if the field is a column in a table""","""Ancho de impresión del campo, si es una columna de una tabla"""
 Print Width,Ancho de impresión
 Print with letterhead,Imprimir con membrete
 print,imprimir
@@ -1368,7 +1361,7 @@ processlist,lista de procesos
 Property Depends On,Propiedad: depende de
 Property Type,Tipo de propiedad
 ProTip: Add <code>Reference: {{ reference_doctype }} {{ reference_name }}</code> to send document reference,Consejo: Agregue <code>Reference: {{reference_doctype}} {{reference_name}}</code> para enviar la referencia del documento
-"Provide a list of allowed file extensions for file uploads. Each line should contain one allowed file type. If unset, all file extensions are allowed. Example: <br>CSV<br>JPG<br>PNG","Proporcione una lista de extensiones de archivo permitidas para la carga de archivos. Cada línea debe contener un tipo de archivo permitido. Si no se configura, se permiten todas las extensiones de archivo. Ejemplo: <br>CSV<br>JPG<br>PNG"
+"""Provide a list of allowed file extensions for file uploads. Each line should contain one allowed file type. If unset, all file extensions are allowed. Example: <br>CSV<br>JPG<br>PNG""","""Proporcione una lista de extensiones de archivo permitidas para la carga de archivos. Cada línea debe contener un tipo de archivo permitido. Si no se configura, se permiten todas las extensiones de archivo. Ejemplo: <br>CSV<br>JPG<br>PNG"""
 Provider Name,Nombre del proveedor
 Provider,Proveedor
 Province,Provincia
@@ -1481,8 +1474,8 @@ Request Structure,Estructura de la solicitud
 Request Timeout,Tiempo de espera de la solicitud
 Request URL,URL de solicitud
 Require Trusted Certificate,Requerir certificado de confianza
-"Requires any valid fdn path. i.e. ou=groups,dc=example,dc=com","Requiere cualquier ruta fdn válida, por ejemplo: ou=groups,dc=example,dc=com"
-"Requires any valid fdn path. i.e. ou=users,dc=example,dc=com","Requiere cualquier ruta fdn válida, por ejemplo: ou=users,dc=example,dc=com"
+"""Requires any valid fdn path. i.e. ou=groups,dc=example,dc=com""","""Requiere cualquier ruta fdn válida, por ejemplo: ou=groups,dc=example,dc=com"""
+"""Requires any valid fdn path. i.e. ou=users,dc=example,dc=com""","""Requiere cualquier ruta fdn válida, por ejemplo: ou=users,dc=example,dc=com"""
 Reset Password Key,Clave para restablecer contraseña
 Reset Password Link Expiry Duration,Duración de caducidad del enlace para restablecer contraseña
 Reset Password Template,Plantilla para restablecer contraseña
@@ -1514,8 +1507,7 @@ Roles Html,Roles HTML
 Rounding Method,Método de redondeo
 Route Redirects,Redirecciones de ruta
 Route Type,Tipo de vía
-"""Route: Example ""/app""
-""If enabled,  user can login from any IP Address using Two Factor Auth, this can also be set for all users in System Settings""","""Ruta: Ejemplo: ""/app"" ""Si está habilitado, el usuario puede iniciar sesión desde cualquier dirección IP utilizando la autenticación de dos factores; esto también se puede configurar para todos los usuarios en la configuración del sistema."""
+"""Route: Example ""/app""\n""If enabled,  user can login from any IP Address using Two Factor Auth, this can also be set for all users in System Settings""""","""Ruta: Ejemplo: ""/app"" ""Si está habilitado, el usuario puede iniciar sesión desde cualquier dirección IP utilizando la autenticación de dos factores; esto también se puede configurar para todos los usuarios en la configuración del sistema."""""
 Route,Vía
 Row Index,Índice de filas
 Row Indexes,Índices de fila 
@@ -1525,7 +1517,7 @@ Rule Conditions,Condiciones de la regla
 Rule Name,Nombre de la regla
 Rule,Regla
 Rules defining transition of state in the workflow.,Reglas que definen la transición de estado en el flujo de trabajo.
-"Rules for how states are transitions, like next state and which role is allowed to change state etc.","Reglas sobre cómo se realizan las transiciones de estados, como el siguiente estado y qué rol puede cambiar de estado, etc."
+"""Rules for how states are transitions, like next state and which role is allowed to change state etc.""","""Reglas sobre cómo se realizan las transiciones de estados, como el siguiente estado y qué rol puede cambiar de estado, etc."""
 Rules with higher priority number will be applied first.,Las reglas con mayor prioridad se aplicarán primero.
 Run Jobs only Daily if Inactive For (Days),Ejecutar trabajos solo a diario si está inactivo durante (días)
 Run scheduled jobs only if checked,Ejecutar trabajos programados solo si está marcado
@@ -1651,8 +1643,7 @@ Show Preview Popup,Mostrar ventana emergente de vista previa
 Show Processlist,Mostrar lista de procesos
 Show Section Headings,Mostrar encabezados de sección
 Show Sidebar,Mostrar barra lateral
-"""Show title in browser window as ""Prefix - title""
-""User Tags""","""Mostrar el título en la ventana del navegador como ""Prefijo - título"" ""Etiquetas de usuario"""""
+"""Show title in browser window as ""Prefix – title""\n""User Tags""""","""Mostrar el título en la ventana del navegador como ""Prefijo - título"" ""Etiquetas de usuario"""""
 Show Title in Link Fields,Mostrar título en los campos de enlace
 Show Title,Mostrar título
 Side image of the login,Imagen lateral del inicio de sesión
@@ -1663,7 +1654,7 @@ Sign Up and Confirmation,Registro y confirmación
 Sign ups,Registros
 signal,señal
 Signature,Firma
-"Simple Python Expression, Example: status == 'Open' and type == 'Bug'","Expresión simple de Python, ejemplo: status == 'Open' y type == 'Bug'"
+"""Simple Python Expression, Example: status == 'Open' and type == 'Bug'""","""Expresión simple de Python, ejemplo: status == 'Open' y type == 'Bug'"""
 """Simple Python Expression, Example: Status in (""Closed"", ""Cancelled"")""","""Expresión simple de Python, ejemplo: Estado en (""Cerrado"", ""Cancelado"")"""
 """Simple Python Expression, Example: Status in (""Invalid"")""","""Expresión simple de Python, ejemplo: Estado en (""Inválido"")"""
 Simultaneous Sessions,Sesiones simultáneas
@@ -1676,7 +1667,7 @@ Slideshow Name,Nombre de la presentación
 Slideshow,Presentación
 Small screen devices,Dispositivos de pantalla pequeña
 Small Text,Texto pequeño 
-Smallest circulating fraction unit (coin). For e.g. 1 cent for USD and it should be entered as 0.01,"Unidad de fracción circulante más pequeña (moneda). Por ejemplo, 1 centavo de dólar estadounidense debe ingresarse como 0.01."
+Smallest circulating fraction unit (coin). For e.g. 1 cent for USD and it should be entered as 0.01,"Unidad de fracción circulante más pequeña (moneda). Por ejemplo, 1 centavo de dólar estadounidense debe ingresarse como 0.01"
 Smallest Currency Fraction Value,Valor de fracción de moneda más pequeño
 Smart management,La Gestión Inteligente
 SMS Gateway URL,URL de la puerta de enlace de SMS
@@ -1693,8 +1684,7 @@ Sort Order,Orden de clasificación
 Source DocType,Tipo de documento de origen
 Source Name,Nombre de la fuente
 Splash Image,Imagen de bienvenida
-"""SQL Conditions. Example: status=""Open""
-""File Backup""","""Condiciones SQL. Ejemplo: status=""Abierto"" ""Copia de seguridad de archivo"""
+"""SQL Conditions. Example: status=""Open""\n""File Backup""""","""Condiciones SQL. Ejemplo: status=""Abierto"" ""Copia de seguridad de archivo"""""
 SQL Output,Salida SQL
 SQL Queries,Consultas SQL
 SSL/TLS Mode,Modo SSL/TLS
@@ -1725,18 +1715,16 @@ Storage Usage By Table,Uso de almacenamiento por tabla
 Store Attached PDF Document,Almacenar documento PDF adjunto
 Stores the datetime when the last reset password key was generated.,Almacena la fecha y hora en que se generó la última clave de restablecimiento de contraseña.
 Stores the JSON of last known versions of various installed apps. It is used to show release notes.,Almacena el JSON de las últimas versiones conocidas de varias aplicaciones instaladas. Se utiliza para mostrar notas de la versión.
-"string value, i.e. {0} or uid={0},ou=users,dc=example,dc=com","Valor de cadena, p. ej., {0} o uid={0},ou=users,dc=example,dc=com"
-"string value, i.e. group","Valor de cadena, p. ej., grupo"
-"string value, i.e. member","Valor de cadena (p. ej., miembro)"
+"""string value, i.e. {0} or uid={0},ou=users,dc=example,dc=com""","""Valor de cadena, p. ej., {0} o uid={0},ou=users,dc=example,dc=com"""
+"""string value, i.e. group""","""Valor de cadena, p. ej., grupo"""
+"""string value, i.e. member""","""Valor de cadena (p. ej., miembro)"""
 Strip EXIF tags from uploaded images,Eliminar etiquetas EXIF de las imágenes cargadas
-"Style represents the button color: Success - Green, Danger - Red, Inverse - Black, Primary - Dark Blue, Info - Light Blue, Warning - Orange","El estilo representa el color del botón: Éxito - Verde, Peligro - Rojo, Inverso - Negro, Primario - Azul oscuro, Información - Azul claro, Advertencia - Naranja"
+"""Style represents the button color: Success - Green, Danger - Red, Inverse - Black, Primary - Dark Blue, Info - Light Blue, Warning - Orange""","""El estilo representa el color del botón: Éxito - Verde, Peligro - Rojo, Inverso - Negro, Primario - Azul oscuro, Información - Azul claro, Advertencia - Naranja"""
 Style Settings,Configuración de estilo
 Style Sheet,Hoja de estilo
 Style,Estilo
 Stylesheet,Hoja de estilo
-"""Sub-currency. For e.g. ""Cent""
-""Default: ""Contact Us""
-""Sidebar""","""Submoneda. Por ejemplo, ""Cent"" ""Predeterminado: ""Contáctenos"" ""Barra lateral"""
+"""Sub-currency. For e.g. ""Cent""\n""Default: ""Contact Us""\n""Sidebar""","""Submoneda. Por ejemplo, ""Cent"" Predeterminado: ""Contáctenos"" ""Barra lateral""”"
 Sub-domain provided by erpnext.com,Subdominio proporcionado por erpnext.com
 Subdomain,Subdominio
 Subject Field,Campo de asunto
@@ -1791,7 +1779,7 @@ text-width,ancho de texto
 Text,Texto
 Texto de origen,Translated Text
 The application name will be used in the Login page.,El nombre de la aplicación se usará en la página de inicio de sesión.
-"The document type selected is a child table, so the parent document type is required.","El tipo de documento seleccionado es una tabla secundaria, por lo que se requiere el tipo de documento principal."
+"""The document type selected is a child table, so the parent document type is required.""","""El tipo de documento seleccionado es una tabla secundaria, por lo que se requiere el tipo de documento principal."""
 The name that will appear in Google Calendar,El nombre que aparecerá en Google Calendar
 The next tour will start from where the user left off.,El siguiente recorrido comenzará desde donde lo dejó el usuario.
 The number of seconds until the request expires,Segundos hasta que caduque la solicitud
@@ -1805,8 +1793,8 @@ These settings are required if 'Custom' LDAP Directory is used,Esta configuraci�
 These values will be automatically updated in transactions and also will be useful to restrict permissions for this user on transactions containing these values.,Estos valores se actualizarán automáticamente en las transacciones y también serán útiles para restringir los permisos de este usuario en las transacciones que contengan estos valores.
 Third Party Authentication,Autenticación de terceros
 This card will be available to all Users if this is set,Esta tarjeta estará disponible para todos los usuarios si esta opción está configurada
-This chart will be available to all Users if this is set,Este gráfico estará disponible para todos los usuarios si se configura.
-This format is used if country specific format is not found,Este formato se utiliza si no se encuentra el formato específico del país.
+This chart will be available to all Users if this is set,Este gráfico estará disponible para todos los usuarios si se configura
+This format is used if country specific format is not found,Este formato se utiliza si no se encuentra el formato específico del país
 This goes above the slideshow.,Esto se coloca encima de la presentación.
 This is an example Google SERP Preview.,Este es un ejemplo de vista previa de Google SERP.
 This is the number of the last created transaction with this prefix,Este es el número de la última transacción creada con este prefijo
@@ -1838,7 +1826,7 @@ Title Color - Red,Color del título: Rojo
 Title Field,Campo de título
 Title Prefix,Prefijo del título
 To and CC,Para y CC
-"To begin the date range at the start of the chosen period. For example, if 'Year' is selected as the period, the report will start from January 1st of the current year.","""Para que el rango de fechas comience al inicio del período seleccionado. Por ejemplo, si se selecciona ""Año"" como período, el informe comenzará a partir del 1 de enero del año en curso."""
+"""To begin the date range at the start of the chosen period. For example, if 'Year' is selected as the period, the report will start from January 1st of the current year.""","""""Para que el rango de fechas comience al inicio del período seleccionado. Por ejemplo, si se selecciona ""Año"" como período, el informe comenzará a partir del 1 de enero del año en curso."""""
 To Date Field,"""Campo ""Hasta la fecha"""""
 To print output use <code>print(text)</code>,"Para imprimir la salida, use <code>print(text)</code>"
 """To use Google Indexing, enable <a href=""/app/google-settings"">Google Settings</a>.""","""Para usar la indexación de Google, activa la <a href=""/app/google-settings"">Configuración de Google</a>."""
@@ -1946,7 +1934,7 @@ Validity,Validez
 Value Based On,Valor basado en
 Value Change,Cambio de valor
 Value Changed,Valor modificado
-Value from this field will be set as the due date in the ToDo,El valor de este campo se establecerá como fecha de vencimiento en la lista de tareas pendientes.
+Value from this field will be set as the due date in the ToDo,El valor de este campo se establecerá como fecha de vencimiento en la lista de tareas pendientes
 Value To Be Set,Valor a configurar
 Value to Validate,Valor a validar
 Verified,Verificado
@@ -1984,10 +1972,10 @@ Weekly Long,Semanal largo
 Welcome Email Template,Plantilla de correo electrónico de bienvenida
 Welcome URL,URL de bienvenida
 when clicked on element it will focus popover if present.,"Al hacer clic en un elemento, se enfocará la ventana emergente si está presente."
-"When enabled this will allow guests to upload files to your application, You can enable this if you wish to collect files from user without having them to log in, for example in job applications web form.","Al habilitar esta opción, los invitados podrán subir archivos a su aplicación. Puede habilitarla si desea recopilar archivos de los usuarios sin que inicien sesión, por ejemplo, en el formulario web de solicitudes de empleo."
-"When it is not equal, it is searched for as a value contained in the destination string","Si no es igual, se busca como un valor contenido en la cadena de destino"
-"When sending document using email, store the PDF on Communication. Warning: This can increase your storage usage.","Al enviar un documento por correo electrónico, guarde el PDF en Comunicación. Advertencia: Esto puede aumentar el uso de almacenamiento."
-"When uploading files, force the use of the web-based image capture. If this is unchecked, the default behavior is to use the mobile native camera when use from a mobile is detected.","Al subir archivos, fuerce el uso de la captura de imágenes web. Si esta opción no está marcada, el comportamiento predeterminado es usar la cámara nativa del móvil al detectar el uso desde un móvil."
+"""When enabled this will allow guests to upload files to your application, You can enable this if you wish to collect files from user without having them to log in, for example in job applications web form.""","""Al habilitar esta opción, los invitados podrán subir archivos a su aplicación. Puede habilitarla si desea recopilar archivos de los usuarios sin que inicien sesión, por ejemplo, en el formulario web de solicitudes de empleo."""
+"""When it is not equal, it is searched for as a value contained in the destination string""","""Si no es igual, se busca como un valor contenido en la cadena de destino"""
+"""When sending document using email, store the PDF on Communication. Warning: This can increase your storage usage.""","""Al enviar un documento por correo electrónico, guarde el PDF en Comunicación. Advertencia: Esto puede aumentar el uso de almacenamiento."""
+"""When uploading files, force the use of the web-based image capture. If this is unchecked, the default behavior is to use the mobile native camera when use from a mobile is detected.""","""Al subir archivos, fuerce el uso de la captura de imágenes web. Si esta opción no está marcada, el comportamiento predeterminado es usar la cámara nativa del móvil al detectar el uso desde un móvil."""
 Wildcard Filter,Filtro comodín
 """Will add ""%"" before and after the query""","""Añadirá ""%"" antes y después de la consulta"""
 Will be used in url (usually first name).,Se usará en la URL (normalmente el nombre).
@@ -2012,3 +2000,902 @@ Your organization name and address for the email footer.,El nombre y la direcci�
 Zero means send records updated at anytime,Cero significa enviar registros actualizados en cualquier momento
 zoom-in,Acercar
 zoom-out,Alejar
+#,#
+#,#
+Section with Tabs,Sección con pestañas
+Color Scroll,Color barra desplazamiento
+barcode,Código de barras
+Bypass Restricted IP Address Check If Two Factor Auth Enabled,Omitir la comprobación de dirección IP restringida si la autenticación de dos factores está habilitada
+Send Email for Successful Backup,Enviar correo electrónico para una copia de seguridad exitosa
+Maximum points allowed after multiplying points with the multiplier value\n(Note: For no limit leave this field empty or set 0),"Máximo de puntos permitidos después de multiplicar los puntos por el valor del multiplicador (Nota: Para no tener límite, deje este campo vacío o establezca en 0)"
+System Health Report Errors,Errores del informe de estado del sistema
+mm/dd/yyyy,mm/dd/aaaa
+ok-sign,signo de aprobación
+frappe.automation.doctype.auto_repeat.auto_repeat.make_auto_repeat_entry,frappe.automation.doctype.auto_repeat.auto_repeat.make_auto_repeat_entry 
+Write,Escribe
+"""<h4>Default Template</h4>\n<p>Uses <a href=""http://jinja.pocoo.org/docs/templates/"">Jinja Templating</a> and all the fields of Address (including Custom Fields if any) will be available</p>\n<pre><code>{{ address_line1 }}&lt;br&gt;\n{% if address_line2 %}{{ address_line2 }}&lt;br&gt;{% endif -%}\n{{ city }}&lt;br&gt;\n{% if state %}{{ state }}&lt;br&gt;{% endif -%}\n{% if pincode %} PIN:  {{ pincode }}&lt;br&gt;{% endif -%}\n{{ country }}&lt;br&gt;\n{% if phone %}Phone: {{ phone }}&lt;br&gt;{% endif -%}\n{% if fax %}Fax: {{ fax }}&lt;br&gt;{% endif -%}\n{% if email_id %}Email: {{ email_id }}&lt;br&gt;{% endif -%}\n</code></pre>""","""<h4>Plantilla predeterminada</h4>\n<p>Usa <a href=""http://jinja.pocoo.org/docs/templates/"">Plantilla Jinja</a> y todos los campos de Dirección (incluidos los campos personalizados, si los hay) estarán disponibles</p>\n<pre><code>{{ address_line1 }}<br>\n{% if address_line2 %}{{ address_line2 }}<br>{% endif -%}\n{{ city }}<br>\n{% if state %}{{ state }}<br>{% endif -%}\n{% if pincode %} PIN: {{ pincode }}<br>{% endif -%}\n{{ country }}<br>\n{% if phone %}Phone: {{ phone }}<br>{% endif -%}\n{% if fax %}Fax: {{ fax }}<br>{% endif -%}\n{% if email_id %}Correo electrónico: {{ email_id }}<br>{% endif -%}\n</code></pre>"""
+Guest,Invitado
+County,CCAA España / Condado EEUU
+Prefer not to say,Prefiero no decirlo
+pibiFrappe Map Info,Información del mapa de pibiFrappe
+Section with Small CTA,Sección con una pequeña llamada a la acción
+Audit System Hooks,Ganchos del sistema de auditoría
+Section with Cards,Sección con tarjetas
+"""Always add ""Draft"" Heading for printing draft documents""","""Añadir siempre el encabezado ""Borrador"" para imprimir documentos en borrador"""
+Response,Respuesta
+"""<h5>Must be done explicitly because it modifies previous configurations if you created them. <br>Go to the <b>actions menu</b> and execute the loads you need.</h5>""","""<h5>Debe hacerse explícitamente, ya que modifica las configuraciones previas si las creó. <br>Vaya al <b>menú de acciones</b> y ejecute las cargas que necesite.</h5>"""
+"""Ex: ""colors"": [""#d1d8dd"", ""#ff5858""]""","""Ej: ""colores"": [""#d1d8dd"", ""#ff5858""]"""
+Indonesia,Indonesia 
+Section with Embed,Sección con incrustación
+off,desactivada
+Full Width Image,Imagen de ancho completo
+Changelog Feed,Historial de cambios
+System Health Report Workers,Trabajadores del informe de estado del sistema
+System Health Report Tables,Tablas del informe de estado del sistema
+Dr,Dr
+"""Footer ""Powered By""""","""Pie de página ""Desarrollado por"""""
+"""List as [{""label"": _(""Jobs""), ""route"":""jobs""}]""","""Listar como [{""label"": _(""Trabajos""), ""ruta"":""trabajos""}]"""
+Section with Features,Sección con características
+Job Id,Id. de trabajo
+Section with Videos,Sección con videos
+CSS Class,Clase CSS
+"""For Links, enter the DocType as range.\nFor Select, enter list of Options, each on a new line.""","""Para enlaces, ingrese el DocType como rango.\nPara seleccionar, ingrese una lista de opciones, cada una en una nueva línea."""
+after_insert,Después de insertar
+DELETE,BORRAR
+Swahili,Suajili
+Pink,Rosa
+on_cancel,al cancelar
+Hero with Right Image,Héroe con imagen derecha
+arrow-down,flecha hacia abajo
+Catal\u00e0,Cataluña
+Sloven\u0161\u010dina (Slovene),Esloveno
+Orange,Naranja
+Amended Document Naming Settings,Configuración de nomenclatura de documentos modificada
+Dansk (Danmark),Dansk (Dinamarca)
+"""Ex.: ""Verdana"", ""Tahoma"", ""Segoe UI"", ""Helvetica"", ""Arial"", ""Figtree""""","""Ej.: ""Verdana"", ""Tahoma"", ""Segoe UI"", ""Helvetica"", ""Arial"", ""Figtree"""""
+Discussion Topic,Tema de discusión
+Norsk,Noruego
+Log,Registro
+Mali,Mali 
+Website User,Usuario del sitio web
+Espa\u00f1ol (Colombia),Español (Colombia)
+System Health Report Failing Jobs,Informe de estado del sistema: Trabajos fallidos
+"""Set the path to a whitelisted function that will return the data for the number card in the format:\n\n<pre class=""small text-muted""><code>\n{\n\t""value"": value,\n\t""fieldtype"": ""Currency"",\n\t""route_options"": {""from_date"": ""2023-05-23""},\n\t""route"": [""query-report"", ""Permitted Documents For User""]\n}</code></pre>""","""Establezca la ruta a una función de la lista blanca que devolverá los datos de la tarjeta numérica en el formato:\n\n<pre class=""small text-muted""><code>\n{\n\t""value"": value,\n\t""fieldtype"": ""Currency"",\n\t""route_options"": {""from_date"": ""2023-05-23""},\n\t""route"": [""query-report"", ""Documentos permitidos para el usuario""]\n}</code></pre>"""
+"""All possible Workflow States and roles of the workflow. Docstatus Options: 0 is ""Saved"", 1 is ""Submitted"" and 2 is ""Cancelled""""","""Todos los posibles estados y roles del flujo de trabajo. Opciones de estado del documento: 0 es ""Guardado"", 1 es ""Enviado"" y 2 es ""Cancelado"""
+forward,Adelante
+Discussions,Discusiones
+"""Example: ""/desk""""","""Ejemplo: ""/desk"""""
+Section with CTA,Sección con CTA
+"""Help: To link to another record in the system, use ""/app/note/[Note Name]"" as the Link URL. (don't use ""http://"")""","""Ayuda: Para vincular a otro registro del sistema, use ""/app/note/[Nombre de la nota]"" como URL del enlace (no use ""http://"")"" "
+Mr,Sr
+Mrs,Sra
+mm-dd-yyyy,mm-dd-aaaa
+Total number of emails to sync in initial sync process ,Número total de correos electrónicos a sincronizar en el proceso de sincronización inicial
+"""<p>Set context before rendering a template. Example:</p><p>\n</p><div><pre><code>\ncontext.project = frappe.get_doc(""Project"", frappe.form_dict.name)\n</code></pre></div>""","""<p>Establecer contexto antes de renderizar una plantilla. Ejemplo:</p><p>\n</p><div><pre><code>\ncontext.project = frappe.get_doc(""Project"", frappe.form_dict.name)\n</code></pre></div>"""
+workflow-builder,generador de flujo de trabajo
+yellow,amarillo
+PATCH,PARCHE 
+"""Set the filters here. For example:\n<pre class=""small text-muted""><code>\n[{\n\tfieldname: ""company"",\n\tlabel: __(""Company""),\n\tfieldtype: ""Link"",\n\toptions: ""Company"",\n\tdefault: frappe.defaults.get_user_default(""Company""),\n\treqd: 1\n},\n{\n\tfieldname: ""account"",\n\tlabel: __(""Account""),\n\tfieldtype: ""Link"",\n\toptions: ""Account"",\n\treqd: 1\n}]\n</code></pre>""","“Establezca los filtros aquí. Por ejemplo:\n<pre class=""small text-muted""><code>\n[{\n\tfieldname: ""company"",\n\tlabel: __(""Company""),\n\tfieldtype: ""Link"",\n\toptions: ""Company"",\n\tdefault: frappe.defaults.get_user_default(""Company""),\n\treqd: 1\n},\n{\n\tfieldname: ""account"",\n\tlabel: __(""Account""),\n\tfieldtype: ""Link"",\n\toptions: ""Account"",\n\treqd: 1\n}]\n</code></pre>”"
+Redesign,Rediseño
+Login page,Página de inicio de sesión
+"""Provide a list of allowed file extensions for file uploads. Each line should contain one allowed file type. If unset, all file extensions are allowed. Example: <br>CSV<br>JPG<br>PNG""","""Proporcione una lista de extensiones de archivo permitidas para la carga de archivos. Cada línea debe contener un tipo de archivo permitido. Si no se configura, se permiten todas las extensiones de archivo. Ejemplo: <br>CSV<br>JPG<br>PNG"""
+Random,Aleatorio
+Standard Footer,Pie de página estándar
+Monochrome,Monocromo
+Flag,Bandera
+Send Notification To,Enviar notificación a
+pibiFrappe Municipality.xlsx,pibiFrappe Municipio.xlsx
+"""Sub-currency. For e.g. ""Cent""""","""Submoneda. Por ejemplo, ""Centavo"""""
+"""Simple Python Expression, Example: Status in (""Closed"", ""Cancelled"")""","""Expresión simple de Python, ejemplo: Estado en (""Cerrado"", ""Cancelado"")"""
+Primary Navbar,Barra de navegación principal
+Document Naming Settings,Configuración de nombres de documentos
+Personal Data Deletion Step,Paso de eliminación de datos personales
+Helvetica,Helvetica 
+Portugu\u00eas Brasileiro,Portugués Brasileño
+ProTip: Add <code>Reference: {{ reference_doctype }} {{ reference_name }}</code> to send document reference,Consejo: Agregar <code>Referencia: {{reference_doctype}} {{reference_name}}</code> para enviar la referencia del documento
+English (United Kingdom),Inglés (Reino Unido)
+bold,negrita
+Reject,Rechazar
+Ms,Sra
+Client Id,ID de cliente
+"""Show ""Call to Action"" in Blog""","""Mostrar ""Llamada a la acción"" en el blog"""
+leaf,hoja
+Workflow Action Permitted Role,Acción de flujo de trabajo permitida Rol
+Roles,Perfiles
+Espa\u00f1ol (Rep\u00fablica Dominicana),Español (República Dominicana)
+"""Brand is what appears on the top-left of the toolbar. If it is an image, make sure it\nhas a transparent background and use the &lt;img /&gt; tag. Keep size as 200px x 30px""","""La marca aparece en la esquina superior izquierda de la barra de herramientas. Si es una imagen, asegúrese de que tenga un fondo transparente y use la etiqueta <img />. Mantener tamaño a 200 px x 30 px"""
+Logs To Clear,Registros para borrar
+pibiFrappe Query,Consulta de pibiFrappe
+Database Storage Usage By Tables,Uso de almacenamiento de la base de datos por tablas
+Workflows,Flujos de trabajo
+Protecci\u00f3n Civil Teo-Billing,Protección Civil Teo-Facturación
+tasks,Tareas
+dd/mm/yyyy,dd/mm/aaaa
+Print Format Field Template,Plantilla de campo de formato de impresión 
+"""Append as communication against this DocType (must have fields: ""Sender"" and ""Subject""). These fields can be defined in the email settings section of the appended doctype.""","""Añadir como comunicación a este DocType (debe tener los campos ""Remitente"" y ""Asunto""). Estos campos se pueden definir en la sección de configuración de correo electrónico del DocType añadido."""
+Change the starting / current sequence number of an existing series. <br>\n\nWarning: Incorrectly updating counters can prevent documents from getting created. ,Cambia el número de secuencia inicial/actual de una serie existente. <br>\n\nAdvertencia: La actualización incorrecta de los contadores puede impedir la creación de documentos
+Audit Trail,Pista de auditoría
+English,Inglés
+"""To add dynamic subject, use jinja tags like\n\n<div><pre><code>{{ doc.name }} Delivered</code></pre></div>""","""Para agregar un asunto dinámico, use etiquetas jinja como\n\n<div><pre><code>{{ doc.name }} Entregado</code></pre></div>"""
+italic,cursiva
+Cover Image,Imagen de portada
+gray,gris
+Approved,Aprobado
+Split Section with Image,Dividir sección con imagen
+Espa\u00f1ol (Guatemala),Español (Guatemala)
+Classic,Clásico
+Submission Queue,Cola de envíos
+Armenia,Armenia 
+pibiFrappe Document,Documento de pibiFrappe
+"""The project number obtained from Google Cloud Console under <a href=""https://console.cloud.google.com/iam-admin/settings"">\n""IAM &amp; Admin"" &gt; ""Settings""\n</a>""","""El número de proyecto obtenido de Google Cloud Console en <a href=""https://console.cloud.google.com/iam-admin/settings"">\n""IAM y Administrador > Configuración"
+"""If enabled,  user can login from any IP Address using Two Factor Auth, this can also be set for all users in System Settings""","""Si está habilitado, el usuario puede iniciar sesión desde cualquier dirección IP mediante la autenticación de dos factores. Esto también se puede configurar para todos los usuarios en la configuración del sistema"""
+Emails,Correos electrónicos
+Social,Redes sociales
+La Ba\u00f1eza-Billing,La Ba\u00f1eza-Facturación
+Standard Navbar,Barra de navegación estándar
+"""By ""Naming Series"" field""","""Por el campo ""Serie de nombres"""""
+"""Enabling this will register your site on a central relay server to send push notifications for all installed apps through Firebase Cloud Messaging. This server only stores user tokens and error logs, and no messages are saved. ""","""Al habilitar esta opción, su sitio web se registrará en un servidor de retransmisión central para enviar notificaciones push a todas las aplicaciones instaladas a través de Firebase Cloud Messaging. Este servidor solo almacena tokens de usuario y registros de errores, y no se guardan mensajes"""
+"""Contact options, like ""Sales Query, Support Query"" etc each on a new line or separated by commas.""","""Opciones de contacto, como ""Consulta de ventas, Consulta de soporte"", etc., cada una en una nueva línea o separadas por comas"""
+Configure how amended documents will be named.<br>\n\nDefault behaviour is to follow an amend counter which adds a number to the end of the original name indicating the amended version. <br>\n\nDefault Naming will make the amended document to behave same as new documents.,Configure el nombre de los documentos modificados.<br>\n\nEl comportamiento predeterminado es seguir un contador de modificaciones que añade un número al final del nombre original para indicar la versión modificada. <br>\n\nLa nomenclatura predeterminada hará que el documento modificado se comporte igual que los documentos nuevos.
+Ecuador,Configure el nombre de los documentos modificados.<br>\n\nEl comportamiento predeterminado es seguir un contador de modificaciones que añade un número al final del nombre original para indicar la versión modificada.<br>\n\nLa nomenclatura predeterminada hará que el documento modificado se comporte igual que los documentos nuevos. Ecuador
+Time format,Formato de hora
+"""To use Slack Channel, add a <a href=""#List/Slack%20Webhook%20URL/List"">Slack Webhook URL</a>.""","""Para usar el canal de Slack, agregue una <a href=""#List/Slack%20Webhook%20URL/List"">URL de webhook de Slack</a>."""
+Miss,Señorita
+"""To add dynamic subject, use jinja tags like\n\n<div><pre><code>New {{ doc.doctype }} #{{ doc.name }}</code></pre></div>""","""Para agregar un asunto dinámico, use etiquetas jinja como\n\n<div><pre><code>Nuevo {{ doc.doctype }} #{{ doc.name }}</code></pre></div>"""
+Espa\u00f1ol (Ecuador),Español (Ecuador)
+pibiFrappe Town Import on 2025-10-17 14:11:41.754463,pibiFrappe Town Importado el 17/10/2025 14:11:41.754463
+User Select Document Type,Seleccionar tipo de documento 
+Web Form List Column,Columna de lista de formulario web
+Do Not Create New User ,No crear nuevo usuario
+font,fuente
+A list of resources which the Client App will have access to after the user allows it.<br> e.g. project,"Una lista de recursos a los que la aplicación cliente tendrá acceso después de que el usuario lo permita.<br> p. ej., proyecto"
+User Tags,Etiquetas de usuario
+Email ID,ID de correo electrónico
+Response ,Respuesta
+Deletion Steps ,Pasos de eliminación
+"""For multiple addresses, enter the address on different line. e.g. test@test.com \u23ce test1@test.com""","""Para varias direcciones, introdúzcalas en una línea diferente. p. ej., test@test.com o test1@test.com"""
+Cache,Caché
+Transgender,Transgénero
+Restrict to Domain,Restringir al dominio
+Inter,Inter 
+Discussion Reply,Respuesta a la discusión
+"""Will add ""%"" before and after the query""","""Se añadirá ""%"" antes y después de la consulta"""
+Notify by email,Notificar por correo electrónico
+"""If the user has any role checked, then the user becomes a ""System User"". ""System User"" has access to the desktop""","""Si el usuario tiene algún rol seleccionado, se convierte en ""Usuario del sistema"". El ""Usuario del sistema"" tiene acceso al escritorio"""
+"""Set Default Options for all charts on this Dashboard (Ex: ""colors"": [""#d1d8dd"", ""#ff5858""])""","""Establecer opciones predeterminadas para todos los gráficos de este panel (ej.: ""colors"": [""#d1d8dd"", ""#ff5858""])"""
+Introduction to Website,Introducción al sitio web
+System User,Usuario del sistema
+Section with Collapsible Content,Sección con contenido plegable
+"""Enter default value fields (keys) and values. If you add multiple values for a field, the first one will be picked. These defaults are also used to set ""match"" permission rules. To see list of fields, go to ""Customize Form"".""","""Introducir campos con valores predeterminados (claves) y valores. Si agrega varios valores a un campo, se seleccionará el primero. Estos valores predeterminados también se utilizan para establecer reglas de permisos de coincidencia. Para ver la lista de campos, vaya a ""Personalizar formulario"""
+"""To use Google Indexing, enable <a href=""/app/google-settings"">Google Settings</a>.""","""Para usar la indexación de Google, habilite la <a href=""/app/google-settings"">Configuración de Google</a>"""
+leaderboard,Leaderboard
+Query / Script,Query/Script 
+"""Fields separated by comma (,) will be included in the ""Search By"" list of Search dialog box""","Los campos separados por coma (,) se incluirán en la lista ""Buscar por"" del cuadro de diálogo Buscar"
+"""Filters will be accessible via <code>filters</code>. <br><br>Send output as <code>result = [result]</code>, or for old style <code>data = [columns], [result]</code>""","""Se podrá acceder a los filtros mediante <code>filters</code>. <br><br>Enviar la salida como <code>result = [result]</code>, o para el estilo antiguo <code>data = [columns], [result]</code>"""
+pibiFrappe Settings,Configuración de pibiFrappe
+setup-wizard,asistente de configuración
+Amend,Corregir
+"""e.g. ""Support"", ""Sales"", ""Jerry Yang""""","""p. ej., ""Soporte"", ""Ventas"", ""Jerry Yang"""""
+PS Welcome email,Correo electrónico de bienvenida de PS
+Section with Image,Sección con imagen
+Package Release,Lanzamiento del paquete
+Off,Desactivado
+Awaiting Password,Esperando contraseña
+dd-mm-yyyy,dd-mm-aaaa
+Espa\u00f1ol (Chile),Español (Chile)
+Espa\u00f1ol (M\u00e9xico),Español (México)
+Replied,Respondió
+English (United States),Inglés (Estados Unidos)
+This field will appear only if the fieldname defined here has value OR the rules are true (examples):\nmyfield\neval:doc.myfield=='My Value'\neval:doc.age&gt;18,Este campo solo aparecerá si el nombre de campo definido aquí tiene valor O si las reglas son verdaderas (ejemplos):\nmyfield\neval:doc.myfield=='My Valor'\neval:doc.age>18
+List,Lista
+Espa\u00f1ol (Bolivia),Español (Bolivia)
+ok,Conforme
+Non-Conforming,No conforme
+"""To add dynamic values from the document, use jinja tags like\n\n<div>\n<pre><code>{ ""id"": ""{{ doc.name }}"" }</code>\n</pre>\n</div>""","""Para agregar valores dinámicos desde el documento, use etiquetas jinja como\n\n<div>\n<pre><code>{ ""id"": ""{{ doc.name }}"" }</code>\n</pre>\n</div>"""
+Red,Rojo
+pibiFrappe Map,Mapa de pibiFrappe
+pibiFrappe Province,Provincia de pibiFrappe
+OAuth Client Role,Rol de cliente OAuth
+Title field,Campo de título
+Footer Template Values,Valores de la plantilla de pie de página
+"""Show title in browser window as ""Prefix - title""""","""Mostrar el título en la ventana del navegador como ""Prefijo - título"""""
+Form Tour Step,Paso del recorrido del formulario
+folder-open,Abrir carpeta
+"""For help see <a href=""https://frappeframework.com/docs/user/en/guides/portal-development/web-forms"" target=""_blank"">Client Script API and Examples</a>""","Para obtener ayuda, consulte <a href=""https://frappeframework.com/docs/user/en/guides/portal-development/web-forms"" target=""_blank"">API de script de cliente y ejemplos</a>"
+"""""Company History""""","""Historial de la empresa"""
+Package Import,Importación de paquetes
+"""The Client ID obtained from the Google Cloud Console under <a href=""https://console.cloud.google.com/apis/credentials"">\n""APIs &amp; Services"" &gt; ""Credentials""\n</a>""","""El ID de cliente obtenido de Google Cloud Console en <a href=""https://console.cloud.google.com/apis/credentials"">\n""API y servicios"" > ""Credenciales""\n</a>"" "
+System Health Report Queue,Cola de informes de estado del sistema
+<pre>*  *  *  *  *\n\u252c  \u252c  \u252c  \u252c  \u252c\n\u2502  \u2502  \u2502  \u2502  \u2502\n\u2502  \u2502  \u2502  \u2502  \u2514 day of week (0 - 6) (0 is Sunday)\n\u2502  \u2502  \u2502  \u2514\u2500\u2500\u2500\u2500\u2500 month (1 - 12)\n\u2502  \u2502  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 day of month (1 - 31)\n\u2502  \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 hour (0 - 23)\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 minute (0 - 59)\n\n---\n\n* - Any value\n/ - Step values\n</pre>\n,<pre>* * * * *\n\u252c \u252c \u252c \u252c \u252c\n\u2502 \u2502 \u2502 \u2502 \u2502\n\u2502 \u2502 \u2502 \u2514 día de la semana (0 - 6) (0 es domingo)\n\u2502 \u2502 \u2502 \u2514\u2500\u2500\u2500\u2500\u2500 mes (1 - 12)\n\u2502 \u2502 \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 día del mes (1 - 31)\n\u2502 \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 hora (0 - 23)\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 minuto (0 - 59)\n\n---\n\n* - Cualquier valor\n/ - Valores de paso\n</pre>\n
+Section with Image Grid,Sección con cuadrícula de imágenes
+"""Simple Python Expression, Example: Status in (""Invalid"")""","""Expresión simple de Python, ejemplo: Estado en (""Inválido"")"""
+Enable if on click\nopens modal.,Habilitar si al hacer clic se abre el modal.
+"""For more information, <a class=""text-muted"" href=""https://erpnext.com/docs/user/manual/en/setting-up/email/linking-emails-to-document"">click here</a>.""","Para obtener más información, <a class=""text-muted"" href=""https://erpnext.com/docs/user/manual/en/setting-up/email/linking-emails-to-document"">haga clic aquí</a>"
+Email Linking,Vinculación de correo electrónico
+File Backup,Copia de seguridad de archivos
+UIDVALIDITY,VALIDEZ UID
+Client Information,Información del cliente
+Colombia,Colombia 
+Check,Comprobar
+Madam,Señora
+"""Naming Options:\n<ol><li><b>field:[fieldname]</b> - By Field</li><li><b>naming_series:</b> - By Naming Series (field called naming_series must be present)</li><li><b>Prompt</b> - Prompt user for a name</li><li><b>[series]</b> - Series by prefix (separated by a dot); for example PRE.#####</li>\n<li><b>format:EXAMPLE-{MM}morewords{fieldname1}-{fieldname2}-{#####}</b> - Replace all braced words (fieldnames, date words (DD, MM, YY), series) with their value. Outside braces, any characters can be used.</li></ol>""","""Opciones de nombres:\n<ol><li><b>campo:[nombrecampo]</b> - Por campo</li><li><b>serie_de_nombres:</b> - Por serie de nombres (el campo llamado serie_de_nombres debe estar presente)</li><li><b>Solicitar</b> - Solicitar un nombre al usuario</li><li><b>[serie]</b> - Serie por prefijo (separado por un punto); por ejemplo, PRE.#####</li>\n<li><b>formato:EXAMPLE-{MM}morewords{nombrecampo1}-{nombrecampo2}-{#####}</b> - Reemplazar todas las palabras entre llaves (nombres de campo, palabras de fecha (DD, MM, AA), serie) con su valor. Fuera de las llaves, se puede usar cualquier carácter"""
+fairlogin,fairlogin 
+email,Correo electrónico
+Clear Logs After (days),Borrar registros después de (días)
+Timor-Leste,Timor Oriental
+In-Context Translation,Traducción en contexto
+Reference Docname,Nombre del documento de referencia
+To print output use <code>print(text)</code>,"Para imprimir la salida, use <code>print(text)</code>"
+Enable Website Tracking,Habilitar seguimiento del sitio web
+Blue,Azul
+Espa\u00f1ol (Per\u00fa),Español (Perfil)
+"""Track if your email has been opened by the recipient.\n<br>\nNote: If you're sending to multiple recipients, even if 1 recipient reads the email, it'll be considered ""Opened""""","""Realice un seguimiento si el destinatario ha abierto su correo electrónico.\n<br>\nNota: Si envía a varios destinatarios, incluso si uno de ellos lee el correo electrónico, se considerará ""Abierto""."""
+Time in seconds to retain QR code image on server. Min:<strong>240</strong>,Tiempo en segundos para conservar la imagen del código QR en el servidor. Mínimo: 240
+fire,fire 
+"""Must be of type ""Attach Image""""","""Debe ser del tipo ""Adjuntar imagen"""""
+"""Route: Example ""/app""""","""Ruta: Ejemplo ""/app"""""
+Newsletter Attachment,Adjunto de boletín informativo
+Portugu\u00eas,Portugués
+Modern,Moderno
+green,verde
+Svenska,Sueco
+"""The browser API key obtained from the Google Cloud Console under <a href=""https://console.cloud.google.com/apis/credentials"">\n""APIs &amp; Services"" &gt; ""Credentials""\n</a>""","""La clave de API del navegador obtenida de Google Cloud Console en <a href=""https://console.cloud.google.com/apis/credentials"">\n""API y servicios"" > ""Credenciales""\n</a>"""
+Espa\u00f1ol,Español
+"""URIs for receiving authorization code once the user allows access, as well as failure responses. Typically a REST endpoint exposed by the Client App.\n<br>e.g. http://hostname/api/method/frappe.integrations.oauth2_logins.login_via_facebook""","""URI para recibir el código de autorización una vez que el usuario permite el acceso, así como respuestas ante errores. Normalmente, un punto final REST expuesto por la aplicación cliente.\n<br>p. ej. http://hostname/api/method/frappe.integrations.oauth2_logins.login_via_facebook"""
+Map route parameters into form variables. Example <code>/project/&lt;name&gt;</code>,Asignar parámetros de ruta a variables de formulario. Ejemplo: <code>/project/<name></code>
+Male,Masculino
+Fran\u00e7ais Canadien,Francés canadiense
+JSON,JSON 
+Recorder Query,Consulta de grabadora
+map-marker,marcador de mapa
+gift,regalo
+Trash,Papelera
+User ID,ID de usuario
+Translator,Traductor
+Push Notification Settings,Configuración de notificaciones push
+Hide descendant records of <b>For Value</b>.,Ocultar registros descendientes de <b>For Value</b>.
+chevron-right,chevron-right 
+Copyright,Derechos de autor
+Web Page Tour,Visita guiada a la página web
+Section with Testimonials,Sección con testimonios
+Recorder Suggested Index,Índice sugerido por el registrador
+"""Different ""States"" this document can exist in. Like ""Open"", ""Pending Approval"" etc.""","""Diferentes estados en los que puede existir este documento. Como ""Abierto"", ""Pendiente de aprobación"", etc."""
+dd.mm.yyyy,dd.mm.aaaa
+Failed,Error
+Document Share Key,Clave para compartir documentos
+Call to Action,Llamada a la acción
+Sloven\u010dina (Slovak),Sloven\u010dina (Eslovaco)
+pibiFrappe Query Type,Tipo de consulta de pibiFrappe
+ (between 0 and 1),(entre 0 y 1)
+Contacts,Contactos 
+backups,Copias de seguridad
+Monospace,Monoespacial
+Genderqueer,Género queer
+Replies,Respuestas
+User Document Type,Tipo de documento de usuario
+Desk,Escritorio
+1 Currency = [?] Fraction\nFor e.g. 1 USD = 100 Cent,"1 Moneda = [?] Fracción\nPor ejemplo, 1 USD = 100 céntimos"
+frappe.email.doctype.email_account.email_account.pull,frappe.email.doctype.email_account.email_account.pull 
+Auto Repeat Day,Repetir día automáticamente
+yyyy-mm-dd,aaaa-mm-dd
+Espa\u00f1ol (Argentina),Español (Argentina)
+&lt;head&gt; HTML,<head> HTML
+"""Default: ""Contact Us""""","""Predeterminado: ""Contáctenos"""""
+"""SQL Conditions. Example: status=""Open""""","""Condiciones SQL. Ejemplo: status=""Abierto"""""
+Approve,Aprobar
+question-sign,signo de pregunta
+pibiFrappe Municipality,Municipio de pibiFrappe
+finished,terminado
+Fran\u00e7ais,Francés
+Allow Consecutive Login Attempts ,Permitir intentos de inicio de sesión consecutivos
+twitter,twitter 
+Custom Doctype,Tipo de documento personalizado
+cyan,cian
+on_change,Cuando cambia
+"""""Team Members"" or ""Management""""","""""Miembros del equipo"" o ""Gestión"""""
+"""Trigger on valid methods like ""before_insert"", ""after_update"", etc (will depend on the DocType selected)""","""Activar con métodos válidos como ""before_insert"", ""after_update"", etc. (dependerá del tipo de documento seleccionado)"""
+Dominica,Dominica
+#,#
+#,#
+Maximum points allowed after multiplying points with the multiplier value\n(Note: For no limit leave this field empty or set 0),"Puntos máximos permitidos tras multiplicar los puntos por el valor del multiplicador. (Nota: Si no hay límite, deje este campo vacío o establezca en 0)"
+SWATCHES,MUESTRAS
+Quarter Day,Trimestre diario
+Search for icons...,Buscar iconos...
+"""Filters will be accessible via <code>filters</code>. <br><br>Send output as <code>result = [result]</code>, or for old style <code>data = [columns], [result]</code>""","""Se podrá acceder a los filtros mediante <code>filters</code>. <br><br>Enviar la salida como <code>result = [result]</code>, o para el estilo antiguo <code>data = [columns], [result]</code>"""
+Role has been set as per the user type {0},El rol se ha configurado según el tipo de usuario {0}
+"""List as [{""label"": _(""Jobs""), ""route"":""jobs""}]""","""Listar como [{""label"": _(""Jobs""), ""route"":""jobs""}]"""
+Add section above,Añadir sección anterior
+First,Primero
+No failed logs,Sin registros de errores
+Remove page break,Eliminar salto de página
+"""Track if your email has been opened by the recipient.\n<br>\nNote: If you're sending to multiple recipients, even if 1 recipient reads the email, it'll be considered ""Opened""""","""Realice un seguimiento si el destinatario ha abierto su correo electrónico"".\n<br>\nNota: Si envía el correo a varios destinatarios, incluso si uno de ellos lo lee, se considerará ""Abierto"""
+Please set the document name,Establezca el nombre del documento
+The reset password link has been expired,El enlace para restablecer la contraseña ha expirado
+Sr No.,N.º de serie
+Aggregate Field is required to create a number card,El campo agregado es obligatorio para crear una tarjeta numérica
+Change Image,Cambiar imagen
+Onboarding Name,Nombre de incorporación
+Scripting,Secuencias de comandos
+You can only set the 3 custom doctypes in the Document Types table.,"Solo puede configurar los 3 tipos de documento personalizados en la tabla ""Tipos de documento""."
+"""<h4>Default Template</h4>\n<p>Uses <a href=""http://jinja.pocoo.org/docs/templates/"">Jinja Templating</a> and all the fields of Address (including Custom Fields if any) will be available</p>\n<pre><code>{{ address_line1 }}&lt;br&gt;\n{% if address_line2 %}{{ address_line2 }}&lt;br&gt;{% endif -%}\n{{ city }}&lt;br&gt;\n{% if state %}{{ state }}&lt;br&gt;{% endif -%}\n{% if pincode %} PIN:  {{ pincode }}&lt;br&gt;{% endif -%}\n{{ country }}&lt;br&gt;\n{% if phone %}Phone: {{ phone }}&lt;br&gt;{% endif -%}\n{% if fax %}Fax: {{ fax }}&lt;br&gt;{% endif -%}\n{% if email_id %}Email: {{ email_id }}&lt;br&gt;{% endif -%}\n</code></pre>""","""<h4>Plantilla predeterminada</h4>\n<p>Usa <a href=""http://jinja.pocoo.org/docs/templates/"">Jinja Templating</a> y todos los campos de Dirección (incluidos los Campos personalizados, si los hay) estarán disponibles</p>\n<pre><code>{{ address_line1 }}<br>\n{% if address_line2 %}{{ address_line2 }}<br>{% endif -%}\n{{ city }}<br>\n{% if state %}{{ state }}<br>{% endif -%}\n{% if pincode %} PIN: {{ pincode }}<br>{% endif -%}\n{{ country }}<br>\n{% if phone %}Phone: {{ phone }}<br>{% endif -%}\n{% if fax %}Fax: {{ fax }}<br>{% endif -%}\n{% if email_id %}Correo electrónico: {{ email_id }}<br>{% endif -%}\n</code></pre>"""
+Not Permitted to read {0},No se permite leer {0}
+A template already exists for field {0} of {1},Ya existe una plantilla para el campo {0} de {1}
+This form is not editable due to a Workflow.,Este formulario no se puede editar debido a un flujo de trabajo.
+Bulk operation is enqueued in background.,La operación masiva se pone en cola en segundo plano. 
+"""Always add ""Draft"" Heading for printing draft documents""","""Añadir siempre el encabezado ""Borrador"" para imprimir borradores"""
+Patch type {} not found in patches.txt,No se encontró el tipo de parche {} en patches.txt
+ID (name),ID (nombre)
+Move current and all subsequent sections to a new tab,Mover la sección actual y todas las subsiguientes a una nueva pestaña
+"""Report Name, Report Field and Fucntion are required to create a number card""","""Se requieren el nombre del informe, el campo del informe y la función para crear una tarjeta numérica"""
+Note: Etc timezones have their signs reversed.,Nota: Las zonas horarias de ETC tienen los signos invertidos.
+Throttled,Limitado
+Fields `file_name` or `file_url` must be set for File,Los campos `file_name` o `file_url` deben estar configurados para Archivo
+"""Fields separated by comma (,) will be included in the ""Search By"" list of Search dialog box""","""Los campos separados por coma (,) se incluirán en la lista ""Buscar por"" del cuadro de diálogo de búsqueda"""
+Queued for Submission. You can track the progress over {0}.,En cola para envío. Puede seguir el progreso en {0}.
+Queuing emails...,En cola de correos electrónicos...
+Cannot get file contents of a Folder,No se puede obtener el contenido de una carpeta
+{} field cannot be empty.,El campo {} no puede estar vacío.
+Add page break,Añadir salto de página 
+Open in a new tab,Abrir en una nueva pestaña
+Updating counter may lead to document name conflicts if not done properly,Actualizar el contador puede generar conflictos con el nombre del documento si no se realiza correctamente
+"""Default: ""Contact Us""""","""Predeterminado: ""Contáctenos"""""
+Select a field to edit its properties.,Seleccione un campo para editar sus propiedades.
+Past dates are not allowed for Scheduling.,No se permiten fechas pasadas para la programación.
+Show Related Errors,Mostrar errores relacionados
+You can also access wkhtmltopdf variables (valid only in PDF print):,También puede acceder a las variables wkhtmltopdf (válido solo para impresión en PDF):
+Failed to generate preview of series,Error al generar la vista previa de la serie
+Method Not Allowed,Método no permitido
+Field Template,Plantilla de campo
+Either key or IP flag is required.,Se requiere la clave o el indicador de IP.
+To allow more reports update limit in System Settings.,"Para permitir más informes, actualice el límite en la configuración del sistema."
+Sorry! User should have complete access to their own record.,¡Lo sentimos! El usuario debe tener acceso completo a su propio registro.
+This Year,Este año
+You can increase the limit from System Settings.,Puede aumentar el límite desde la configuración del sistema.
+Uploading backup to Google Drive.,Subiendo la copia de seguridad a Google Drive.
+User Document Types Limit Exceeded,Límite de tipos de documentos del usuario excedido
+Atleast one field of Parent Document Type is mandatory,Al menos un campo del tipo de documento principal es obligatorio
+Section Title,Título de la sección
+Active Directory,Directorio activo
+Edit Shortcut,Editar acceso directo
+command,comando
+Refresh List,Actualizar lista
+"""Naming Options:\n<ol><li><b>field:[fieldname]</b> - By Field</li><li><b>naming_series:</b> - By Naming Series (field called naming_series must be present)</li><li><b>Prompt</b> - Prompt user for a name</li><li><b>[series]</b> - Series by prefix (separated by a dot); for example PRE.#####</li>\n<li><b>format:EXAMPLE-{MM}morewords{fieldname1}-{fieldname2}-{#####}</b> - Replace all braced words (fieldnames, date words (DD, MM, YY), series) with their value. Outside braces, any characters can be used.</li></ol>""","""Opciones de nombre:\n<ol><li><b>campo:[nombrecampo]</b> - Por campo</li><li><b>serie_de_nombres:</b> - Por serie de nombres (el campo llamado serie_de_nombres debe estar presente)</li><li><b>Solicitar</b> - Solicitar al usuario un nombre</li><li><b>[serie]</b> - Serie por prefijo (separado por un punto); por ejemplo, PRE.#####</li>\n<li><b>formato:EXAMPLE-{MM}morewords{nombrecampo1}-{nombrecampo2}-{#####}</b> - Reemplazar todas las palabras entre llaves (nombres de campo, palabras de fecha (DD, MM, AA), serie) con su valor. Fuera de las llaves, se puede usar cualquier carácter.</li></ol>"""
+Only the assignee can complete this to-do.,Solo el usuario asignado puede Completa esta tarea.
+Cannot Download Report due to insufficient permissions,No se puede descargar el informe debido a permisos insuficientes
+Database Table Row Size Limit,Límite de tamaño de fila de la tabla de la base de datos
+Rest of the day,Resto del día
+facebook,Facebook
+Standard DocType can not be deleted.,El tipo de documento estándar no se puede eliminar.
+Select a document to check if it meets conditions.,Selecciona un documento para comprobar si cumple las condiciones.
+Background Print (required for >25 documents),Impresión en segundo plano (obligatorio para más de 25 documentos)
+You need to create these first:,Primero debes crear lo siguiente:
+Failed to send email with subject:,Error al enviar el correo electrónico con el asunto:
+resize-vertical,cambiar tamaño vertical
+Edit Filter,Editar filtro
+Email Queue flushing aborted due to too many failures.,Se interrumpió el vaciado de la cola de correo electrónico debido a demasiados fallos.
+No RQ Workers connected. Try restarting the bench.,No hay trabajadores RQ conectados. Intente reiniciar el banco de pruebas.
+rank,rango
+this form,este formulario
+started,comenzó 
+The limit has not set for the user type {0} in the site config file.,No se ha establecido el límite para el tipo de usuario {0} en el archivo de configuración del sitio.
+Country Code Required,Código de país obligatorio
+Synced Fields,Campos sincronizados
+"""Example: ""/desk""""","""Ejemplo: ""/desk"""""
+Optimize,Optimizar 
+Schedule Newsletter,Programar boletín informativo
+The Push Relay Server URL key (`push_relay_server_url`) is missing in your site config,Falta la clave de la URL del servidor de retransmisión push (`push_relay_server_url`) en la configuración del sitio
+"""SQL Conditions. Example: status=""Open""""","""Condiciones SQL. Ejemplo: status=""Open"""""
+Invalid Outgoing Mail Server or Port: {0},Servidor o puerto de correo saliente no válido: {0}
+long,largo 
+Has Attachments,Contiene archivos adjuntos
+"""The browser API key obtained from the Google Cloud Console under <a href=""https://console.cloud.google.com/apis/credentials"">\n""APIs &amp; Services"" &gt; ""Credentials""\n</a>""","""Clave de API del navegador obtenida de Google Cloud Console en <a href=""https://console.cloud.google.com/apis/credentials"">\n""APIs y Servicios"" > ""Credenciales""\n</a>"""
+"""Change the starting / current sequence number of an existing series. <br>\n\nWarning: Incorrectly updating counters can prevent documents from getting created. ""","""Cambiar el número de secuencia inicial/actual de una serie existente. <br>\n\nAdvertencia: Actualizar los contadores incorrectamente puede impedir la creación de documentos."""
+"""Rule for this doctype, role, permlevel and if-owner combination already exists.""","""La regla para esta combinación de tipo de documento, rol, nivel de permiso y propietario ya existe."""
+Documentation,Documentación
+Delete Kanban Board,Eliminar tablero Kanban
+Schedule sending,Programar envío
+Invalid docstatus,Estado de documento no válido
+Edit Letter Head Footer,Editar membrete/pie de página
+Failed to aquire lock: {}. Lock may be held by another process.,Error al adquirir el bloqueo: {}. Es posible que otro proceso mantenga el bloqueo.
+Data Clipped,Datos recortados
+Missing Permission,Permiso faltante
+Column width cannot be zero.,El ancho de columna no puede ser cero. 
+Prepend the template to the email message,Añadir la plantilla al mensaje de correo electrónico
+Add tab,Añadir pestaña
+Search fieldtypes...,Buscar tipos de campo...
+You have hit the row size limit on database table: {0},Se ha alcanzado el límite de tamaño de fila en la tabla de la base de datos: {0}
+"""<p>Set context before rendering a template. Example:</p><p>\n</p><div><pre><code>\ncontext.project = frappe.get_doc(""Project"", frappe.form_dict.name)\n</code></pre></div>""","""<p>Establecer contexto antes de generar una plantilla. Ejemplo:</p><p>\n</p><div><pre><code>\ncontext.project = frappe.get_doc(""Project"", frappe.form_dict.name)\n</code></pre></div>"""
+hand-left,mano izquierda
+"""For multiple addresses, enter the address on different line. e.g. test@test.com \u23ce test1@test.com""","""Para varias direcciones, introduzca la dirección en una línea diferente. Por ejemplo, test@test.com o test1@test.com"""
+Implement `clear_old_logs` method to enable auto error clearing.,Implementar el método `clear_old_logs` para habilitar la eliminación automática de errores.
+Newsletter must be published to send webview link in email,El boletín debe estar publicado para enviar el enlace de la vista web por correo electrónico
+Tab Label,Etiqueta de pestaña:
+purple,morado
+File type of {0} is not allowed,No se permite el tipo de archivo {0}
+Lists,Listas
+Read Only Mode,Modo de solo lectura
+Toggle Section,Activar sección
+"""By ""Naming Series"" field""","""Por el campo ""Nombrar serie"""""
+You need {0} permission to fetch values from {1} {2},Necesita el permiso {0} para obtener valores de {1} {2}
+Cannot change to/from autoincrement autoname in Customize Form,No se puede cambiar a/desde el nombre automático de incremento automático en Personalizar formulario
+{0} removed their assignment.,{0} eliminó su asignación.
+array,matriz
+"""Brand is what appears on the top-left of the toolbar. If it is an image, make sure it\nhas a transparent background and use the &lt;img /&gt; tag. Keep size as 200px x 30px""","""La marca es lo que aparece en la esquina superior izquierda de la barra de herramientas. Si es una imagen, asegúrese de que tenga un fondo transparente y use la etiqueta <img />. Mantenga el tamaño a 200 px x 30 px"""
+Prepared report render failed,Error al generar el informe preparado
+Cannot share {0} with submit permission as the doctype {1} is not submittable,No se puede compartir {0} con permiso de envío porque el tipo de documento {1} no se puede enviar
+Get more insights with,Obtenga más información con
+"""Ex.: ""Verdana"", ""Tahoma"", ""Segoe UI"", ""Helvetica"", ""Arial"", ""Figtree""""","""Ej.: ""Verdana"", ""Tahoma"", ""Segoe UI"", ""Helvetica"", ""Arial"", ""Figtree"""""
+Reset All Customizations,Restablecer todas las personalizaciones
+Length of passed data array is greater than value of maximum allowed label points!,La longitud de la matriz de datos pasada es mayor que el valor máximo de puntos de etiqueta permitidos
+View Blog Post,Ver entrada del blog
+Drag to add state,Arrastrar para agregar el estado
+"""Show ""Call to Action"" in Blog""","""Mostrar ""Llamada a la acción"" en el blog"""
+Generate Tracking URL,Generar URL de seguimiento
+"""e.g. ""Support"", ""Sales"", ""Jerry Yang""""","""Ej. ""Soporte"", ""Ventas"", ""Jerry Yang"""""
+Report timed out.,Se agotó el tiempo de espera del informe.
+Updating naming series options,Actualizando las opciones de nomenclatura de la serie
+Contains {0} security fix,Contiene la corrección de seguridad {0}
+Following Report Filters have missing values:,Faltan valores en los siguientes filtros de informe:
+Remove all fields in the column,Eliminar todos los campos de la columna
+"""You can only upload JPG, PNG, PDF, TXT or Microsoft documents.""","""Solo se pueden cargar documentos JPG, PNG, PDF, TXT o Microsoft"""
+Updating related fields...,Actualizando campos relacionados...
+"""To add dynamic subject, use jinja tags like\n\n<div><pre><code>{{ doc.name }} Delivered</code></pre></div>""","""Para agregar un asunto dinámico, use etiquetas jinja como\n\n<div><pre><code>{{ doc.name }} Entregado</code></pre></div>"""
+Places,Lugares
+Add/Update Filter,Añadir/Actualizar filtro
+Drag columns to set order. Column width is set in percentage. The total width should not be more than 100. Columns marked in red will be removed.,Arrastre las columnas para ordenarlas. El ancho de columna se establece en porcentaje. El ancho total no debe ser superior a 100. Las columnas marcadas en rojo se eliminarán.
+Following fields have missing values,En los siguientes campos faltan valores
+assignees,Asignados
+align-center,Alinear al centro
+Search for countries...,Buscar países...
+Report limit reached,Límite de informes alcanzado
+Render labels to the left and values to the right in this section,Mostrar las etiquetas a la izquierda y los valores a la derecha en esta sección
+string,Cadena
+Show More Activity,Mostrar más actividad
+Close properties,Cerrar propiedades
+wrench,Llave inglesa
+The following Assignment Days have been repeated: {0},Los siguientes días de asignación se han repetido: {0}
+Inavlid Values,Valores inválidos
+Web Template is not specified,Plantilla web no especificada
+Official Documentation,Documentación oficial
+Please specify a valid parent DocType for {0},Especifique un DocType principal válido para {0}
+Your site is undergoing maintenance or being updated.,Su sitio web está en mantenimiento o se está actualizando.
+Load more,Cargar más
+"""Sync token was invalid and has been reset, Retry syncing.""","""El token de sincronización no era válido y se ha restablecido. Vuelva a intentar la sincronización."""
+Child DocTypes are not allowed,Los DocType secundarios no están permitidos 
+Query analysis complete. Check suggested indexes.,Análisis de consulta completo. Revisar índices sugeridos.
+Frappe page builder using components,Constructor de páginas Frappe usando componentes
+"""To print output use <code>print(text)</code>""","""Para imprimir la salida, usar <code>print(text)</code>"""
+Layout Reset,Restablecer diseño
+Do Not Create New User ,No crear nuevo usuario
+Suggest Optimizations,Sugerir optimizaciones
+Update Hooks Resolution Order,Actualizar orden de resolución de ganchos
+Workflow Details,Detalles del flujo de trabajo
+Date Range,Rango de fechas
+No changes to update,Sin cambios para actualizar
+"""Hide descendant records of <b>For Value</b>.""","""Ocultar registros descendientes de <b>For Value</b>."""
+There is nothing new to show you right now.,No hay nada nuevo que mostrarte por ahora.
+Please select a file first.,Selecciona un archivo primero.
+Invalid redirect regex in row #{}: {},Redirección regular no válida en la fila #{}: {}
+Invalid Table Fieldname,Nombre de campo de tabla no válido
+This action is irreversible. Do you wish to continue?,Esta acción es irreversible. ¿Desea continuar?
+Your form has been successfully updated,Su formulario se ha actualizado correctamente
+The reset password link has either been used before or is invalid,El enlace para restablecer la contraseña se ha utilizado anteriormente o no es válido
+"""Import timed out, please re-try.""","""Tiempo de espera de importación agotado, inténtelo de nuevo."""
+number,Número
+Positionals:,Posicionales:
+Looks like you haven\\u2019t received any notifications.,Parece que no has recibido ninguna notificación.
+All Results,Todos los resultados
+Remove last column,Eliminar la última columna
+Most probably your password is too long.,Probablemente tu contraseña sea demasiado larga.
+Queuing {0} for Submission,En cola para envío de {0}
+Search fields,Campos de búsqueda
+Missing Field,Campo faltante
+Change Letter Head,Cambiar membrete
+Maximum Attachment Limit of {0} has been reached for {1} {2}.,Se ha alcanzado el límite máximo de archivos adjuntos de {0} para {1} {2}.
+Connection Lost,Conexión perdida
+User {0} does not have the permission to create a Workspace.,El usuario {0} no tiene permiso para crear un espacio de trabajo.
+Workflow updated successfully,Flujo de trabajo actualizado correctamente
+Letter Head Scripts,Scripts de membrete
+Uploading to Google Drive,Subiendo a Google Drive
+Attached To Name must be a string or an integer,Adjunto a: El nombre debe ser una cadena o un entero
+Primary Contact,Contacto principal 
+Failed to get method {0} with {1},No se pudo obtener el método {0} con {1}
+Copy Embed Code,Copiar código para insertar
+Select two versions to view the diff.,Seleccione dos versiones para ver la diferencia.
+Remove Filter,Eliminar filtro
+"""The project number obtained from Google Cloud Console under <a href=""https://console.cloud.google.com/iam-admin/settings"">\n""IAM &amp; Admin"" &gt; ""Settings""\n</a>""","""El número de proyecto se obtuvo de Google Cloud Console en <a href=""https://console.cloud.google.com/iam-admin/settings"">\n""IAM & Admin"" > ""Configuración""\n</a>"""
+Added default log doctypes: {},Tipos de documento de registro predeterminados añadidos: {}
+Double click to edit label,Haga doble clic para editar la etiqueta
+Half Day,Medio día
+Schedule Send At,Programar envío a las
+User Id Field is mandatory in the user type {0},El campo ID de usuario es obligatorio en el tipo de usuario {0}
+Page Margins,Márgenes de página
+Standard rich text editor with controls,Editor de texto enriquecido estándar con controles
+All Time,Siempre
+Recents,Recientes
+There can be only 9 Page Break fields in a Web Form,Solo puede haber 9 campos de salto de página en un formulario web
+This wont be captured,Esto no se capturará
+"""Will add ""%"" before and after the query""","""Añadirá ""%"" antes y después de la consulta"""
+"""For more information, <a class=""text-muted"" href=""https://erpnext.com/docs/user/manual/en/setting-up/email/linking-emails-to-document"">click here</a>.""","""Para más información, <a class=""text-muted"" href=""https://erpnext.com/docs/user/manual/en/setting-up/email/linking-emails-to-document"">haga clic aquí</a>."""
+"""""Company History""""","""Historial de la empresa"""
+Reset To Default,Restablecer valores predeterminados
+{} does not support automated log clearing.,{} no admite la limpieza automática de registros.
+New Workflow Name,Nuevo nombre de flujo de trabajo
+Upload file,Subir archivo
+New Shortcut,Nuevo acceso directo
+Cannot enable {0} for a non-submittable doctype,No se puede habilitar {0} para un tipo de documento no enviable
+Select a document to preview request data,Seleccione un documento para previsualizar los datos de la solicitud
+Custom Document Types Limit Exceeded,Límite de tipos de documentos personalizados excedido
+Relay Server URL missing,Falta la URL del servidor de retransmisión
+Failed to compute request body: {},Error al calcular el cuerpo de la solicitud: {}
+Navigate to main content,Ir al contenido principal
+Invalid name type (integer) for varchar name column,Tipo de nombre no válido (entero) para la columna de nombre varchar
+Move the current field and the following fields to a new column,Mover el campo actual y los siguientes campos a una nueva columna
+Options for Rating field can range from 3 to 10,Las opciones para el campo de calificación pueden variar de 3 a 10
+Save the document.,Guardar el documento
+removed,Eliminado
+This Week,Esta semana
+You need to select indexes you want to add first.,Primero debe seleccionar los índices que desea agregar.
+Move sections to new tab,Mover secciones a una nueva pestaña
+"""To use Slack Channel, add a <a href=""#List/Slack%20Webhook%20URL/List"">Slack Webhook URL</a>.""","""Para usar el canal de Slack, agregue una <a href=""#List/Slack%20Webhook%20URL/List"">URL de webhook de Slack</a>."""
+Field Orientation (Top-Down),Orientación del campo (arriba-abajo)
+Raw Printing Setting,Configuración de impresión sin procesar
+Invalid Parameters.,Parámetros no válidos.
+"""Report initiated, click to view status""","""Informe iniciado, haga clic para ver el estado"""
+"""ProTip: Add <code>Reference: {{ reference_doctype }} {{ reference_name }}</code> to send document reference""","""Consejo: Agregue <code>Referencia: {{reference_doctype}} {{reference_name}}</code> para enviar la referencia del documento"""
+Amendment naming rules updated.,Se actualizaron las reglas de nomenclatura de las modificaciones.
+Only reports of type Report Builder can be deleted,Solo se pueden eliminar los informes del tipo Generador de informes
+You do not have Read or Select Permissions for {},No tiene permisos de lectura ni selección para {}
+"""Different ""States"" this document can exist in. Like ""Open"", ""Pending Approval"" etc.""","""Diferentes ""estados"" en los que puede existir este documento. Como ""Abierto"", ""Pendiente de aprobación"", etc."""
+Document Links Row #{0}: Parent DocType is mandatory for internal links,Fila n.° {0} de enlaces de documentos: El tipo de documento principal es obligatorio para los enlaces internos
+Document Links Row #{0}: Table Fieldname is mandatory for internal links,Fila n.° {0} de enlaces de documentos: El nombre del campo de tabla es obligatorio para los enlaces internos
+Monthly Rank,Clasificación mensual
+Remove tab,Eliminar pestaña
+Invalid wkhtmltopdf version,Versión de wkhtmltopdf no válida
+Bulk operations only support up to 500 documents.,Las operaciones en bloque solo admiten hasta 500 documentos.
+count,contar 
+Failed to delete {0} documents: {1},Error al eliminar {0} documentos: {1}
+Reminder cannot be created in past.,No se pudo crear un recordatorio en el pasado.
+Failed to generate names from the series,Error al generar nombres de la serie
+Old and new fieldnames are same.,Los nombres de campo antiguos y nuevos son iguales.
+Your browser does not support the video element.,Su navegador no admite el elemento de vídeo.
+Note: This will be shared with user.,Nota: Esto se compartirá con el usuario.
+Search properties...,Propiedades de búsqueda...
+"""Standard Web Forms can not be modified, duplicate the Web Form instead.""","""Los formularios web estándar no se pueden modificar; duplique el formulario web."""
+Updated To A New Version \\u{1F389},Actualizado a una nueva versión \\u{1F389}
+"""Enabling this will register your site on a central relay server to send push notifications for all installed apps through Firebase Cloud Messaging. This server only stores user tokens and error logs, and no messages are saved. """",""""Al habilitar esta opción, su sitio web se registrará en un servidor de retransmisión central para enviar notificaciones push para todas las aplicaciones instaladas a través de Firebase Cloud Messaging. Este servidor solo almacena tokens de usuario y registros de errores, y no se guardan mensajes.""","""Al habilitar esto, se registrará su sitio en un servidor de retransmisión central para enviar notificaciones push para todas las aplicaciones instaladas a través de Firebase Cloud Messaging. Este servidor solo almacena tokens de usuario y registros de errores, y no se guardan mensajes. """",""""Al habilitar esta opción, su sitio web se registrará en un servidor de retransmisión central para enviar notificaciones push para todas las aplicaciones instaladas a través de Firebase Cloud Messaging. Este servidor solo almacena tokens de usuario y registros de errores, y no se guardan mensajes."""
+You are not permitted to access this page without login.,No tiene permiso para acceder a esta página sin iniciar sesión.
+You have received a \u2764\ufe0f like on your blog post,Has recibido un me gusta en tu entrada de blog
+Loading user profile,Cargando perfil de usuario
+Please delete the field from {0} or add the required doctype.,Elimina el campo {0} o añade el tipo de documento requerido.
+Your PDF is ready for download,Tu PDF está listo para descargar
+"""Footer ""Powered By""""","""Pie de página ""Desarrollado por"""""
+Successfully reset onboarding status for all users.,Se restableció correctamente el estado de incorporación de todos los usuarios.
+{0} is not a field of doctype {1},{0} no es un campo del tipo de documento {1}
+"""For Links, enter the DocType as range.\nFor Select, enter list of Options, each on a new line.""","""Para enlaces, introduzca el tipo de documento como rango.\nPara seleccionar, introduzca una lista de opciones, cada una en una línea nueva."""
+Let us continue with the onboarding,Continuemos con la incorporación
+Failed to update global settings,Error al actualizar la configuración global
+User does not have permission to create the new {0},El usuario no tiene permiso para crear el nuevo {0}
+Workflow Builder,Generador de flujo de trabajo
+Rename Fieldname,Cambiar nombre de campo
+aliases:,alias:
+All Submissions,Todos los envíos
+issingle,es un solo 
+No Letterhead,Sin membrete
+"""Column <b>{0}</b> already exist.""","""La columna <b>{0}</b> ya existe."""
+Previous Document,Documento anterior
+"""{} Possibly invalid python code. <br>{}""","""{} Posiblemente código de Python no válido. <br>{}."""
+Enable if on click\nopens modal.,Habilitar si al hacer clic se abre el modal.
+darkgrey,gris oscuro
+Overview,Resumen
+Do not have permission to access bucket {0}.,No se tiene permiso para acceder al contenedor {0}.
+Invalid aggregate function,Función de agregado no válida
+"""Append as communication against this DocType (must have fields: ""Sender"" and ""Subject""). These fields can be defined in the email settings section of the appended doctype.""","""Anexar como comunicación para este tipo de documento (debe tener los campos ""Remitente"" y ""Asunto""). Estos campos se pueden definir en la sección de configuración de correo electrónico del tipo de documento añadido."""
+Allow recording my first session to improve user experience,Permitir grabar mi primera sesión para mejorar la experiencia del usuario
+Invalid File URL,URL de archivo no válida
+Cannot use {0} in order/group by,No se puede usar {0} en la orden/agrupación 
+Quoting must be between 0 and 3,Las comillas deben estar entre 0 y 3
+You viewed this,Viste esto
+Failed to send notification email,Error al enviar el correo electrónico de notificación
+Inbox View,Vista de la bandeja de entrada
+User {0} is disabled. Please contact your System Manager.,El usuario {0} está deshabilitado. Contacta con el administrador del sistema.
+"""Configure how amended documents will be named.<br>\n\nDefault behaviour is to follow an amend counter which adds a number to the end of the original name indicating the amended version. <br>\n\nDefault Naming will make the amended document to behave same as new documents.""","""Configure cómo se nombrarán los documentos modificados.<br>\n\nEl comportamiento predeterminado es seguir un contador de modificaciones que añade un número al final del nombre original para indicar la versión modificada. <br>\n\nEl nombre predeterminado hará que el documento modificado se comporte igual que los documentos nuevos."""
+Upload Image,Subir imagen
+No records tagged.,No hay registros etiquetados. 
+"""Time in seconds to retain QR code image on server. Min:<strong>240</strong>""","""Tiempo en segundos para conservar la imagen del código QR en el servidor. Mínimo: <strong>240</strong> """
+Edit Header,Editar encabezado
+Tree View,Vista de árbol
+added,añadido
+Bucket {0} not found.,No se encontró el contenedor {0}.
+Failed to evaluate conditions: {},No se pudieron evaluar las condiciones: {}
+"""""Team Members"" or ""Management""""","""""Miembros del equipo"" o ""Gerencia"""""
+parent,padre
+Options:,Opciones:
+Use of function {0} in field is restricted,El uso de la función {0} en el campo está restringido
+No Email Accounts Assigned,No hay cuentas de correo electrónico asignadas
+Add New,Añadir nuevo
+Database Row Size Utilization,Utilización del tamaño de fila de la base de datos
+Please check your email login credentials.,"Por favor, revise sus credenciales de inicio de sesión de correo electrónico."
+Remove field,Eliminar campo
+"""This document has unsaved changes which might not appear in final PDF. <br> Consider saving the document before printing.""","""Este documento tiene cambios sin guardar que podrían no aparecer en el PDF final. <br> Considere guardar el documento antes de imprimirlo"""
+Drop files here,Suelte archivos aquí
+A file with same name {} already exists,Ya existe un archivo con el mismo nombre {}
+The total number of user document types limit has been crossed.,Se ha superado el límite de tipos de documentos de usuario.
+Updating Email Queue Statuses. The emails will be picked up in the next scheduled run.,Actualizando los estados de la cola de correo electrónico. Los correos electrónicos se recogerán en la próxima ejecución programada.
+Create your workflow visually using the Workflow Builder.,Cree su flujo de trabajo visualmente con el Generador de flujos de trabajo.
+No activities to show,No hay actividades para mostrar
+Edit Footer,Editar pie de página
+Recursive Fetch From,Obtener recursivamente desde
+Only reports of type Report Builder can be edited,Solo se pueden editar los informes del tipo Generador de informes
+You can continue with the onboarding after exploring this page,Puede continuar con la incorporación después de explorar esta página
+Add a row below the current row,Añadir una fila debajo de la fila actual
+"""All possible Workflow States and roles of the workflow. Docstatus Options: 0 is ""Saved"", 1 is ""Submitted"" and 2 is ""Cancelled""""","""Todos los posibles estados y roles del flujo de trabajo. Opciones de estado del documento: 0 es ""Guardado"", 1 es ""Enviado"" y 2 es ""Cancelado"""""
+QZ Tray Connection Active!,¡Conexión de QZ Tray activa!
+on_trash,al borrar
+You do not have permission to view this document,No tiene permiso para ver este documento
+Ensure the user and group search paths are correct.,Asegúrese de que las rutas de búsqueda de usuario y grupo sean correctas.
+Get Header and Footer wkhtmltopdf variables,Obtener las variables wkhtmltopdf de encabezado y pie de página 
+Re-Run in Console,Re-Ejecutar en la consola
+"""To use Google Indexing, enable <a href=""/app/google-settings"">Google Settings</a>.""","""Para usar la indexación de Google, habilite <a href=""/app/google-settings"">Configuración de Google</a>."""
+Cron format is required for job types with Cron frequency.,El formato Cron es necesario para los tipos de trabajo con frecuencia Cron.
+Create or Edit Workflow,Crear o editar flujo de trabajo
+You are not allowed to edit the report.,No tiene permiso para editar el informe.
+Document is only editable by users with role,El documento solo puede ser editado por usuarios con rol
+Your account has been deleted,Su cuenta ha sido eliminada
+Login with username and password is not allowed.,No se permite iniciar sesión con nombre de usuario y contraseña.
+Confirm Deletion of Account,Confirmar eliminación de cuenta
+Uploading successful.,Subida exitosa.
+Show Traceback,Mostrar seguimiento
+Login To {0},Iniciar sesión en {0}
+Enqueued creation of indexes,Creación de índices en cola
+This doctype has no orphan fields to trim,Este tipo de documento no tiene campos huérfanos que recortar
+Only allowed to export customizations in developer mode,Solo se permite exportar personalizaciones en modo desarrollador
+Cannot delete standard field. You can hide it if you want,No se puede eliminar el campo estándar. Puede ocultarlo si lo desea
+Type your reply here...,Escriba su respuesta aquí...
+Enable developer mode to create a standard Print Template,Habilite el modo de desarrollador para crear una plantilla de impresión estándar
+Method is required to create a number card,Se requiere un método para crear una tarjeta numérica
+Standard Reports cannot be edited,Los informes estándar no se pueden editar
+Go to Login Required field,Ir al campo obligatorio de inicio de sesión
+This will reset this tour and show it to all users. Are you sure?,Esto restablecerá este recorrido y lo mostrará a todos los usuarios. ¿Está seguro?
+No Suggestions,Sin sugerencias
+Export Import Log,Exportar registro de importación
+Empty column,Columna vacía
+Index created successfully on column {0} of doctype {1},Índice creado correctamente en la columna {0} del tipo de documento {1}
+"""You can select one from the following,""","""Puede seleccionar una opción de las siguientes opciones"""
+"""Show title in browser window as ""Prefix - title""""","""Mostrar título en la ventana del navegador como ""Prefijo – título"""
+App Access Key and/or Secret Key are not present.,La clave de acceso a la aplicación o la clave secreta no están presentes
+Total number of emails to sync in initial sync process ,Número total de correos electrónicos para sincronizar en el proceso de sincronización inicial
+month_year,Mes_año
+{0}: fieldname cannot be set to reserved keyword {1},{0}: el nombre del campo no se puede configurar como palabra clave reservada {1}
+No Preview Available,No hay vista previa disponible
+"""Layout will be reset to standard layout, are you sure you want to do this?""","""El diseño se restablecerá al diseño estándar. ¿Seguro que desea hacerlo?"""
+Update from Frappe Cloud,Actualización de Frappe Cloud
+Field Orientation (Left-Right),Orientación del campo (izquierda-derecha)
+Please enable {} before continuing.,Habilite {} antes de continuar.
+"""Number of attachment fields are more than {}, limit updated to {}.""","""El número de campos adjuntos es superior a {}, límite actualizado a {}."""
+Add column,Añadir columna
+Previous Submission,Envío anterior
+Setting,Configuración
+You have not entered a value. The field will be set to empty.,No ha introducido ningún valor. El campo quedará vacío.
+FavIcon,Icono de favorito
+Create a Reminder,Crear un recordatorio
+"""The Client ID obtained from the Google Cloud Console under <a href=""https://console.cloud.google.com/apis/credentials"">\n""APIs &amp; Services"" &gt; ""Credentials""\n</a>""","""El ID de cliente obtenido de la consola de Google Cloud en <a href=""https://console.cloud.google.com/apis/credentials"">\n""APIs y servicios"" > ""Credenciales""\n</a>"""
+Number of backups must be greater than zero.,El número de copias de seguridad debe ser mayor que cero.
+DocType,Tipo de documento
+Image View,Vista de imagen
+Missing Filters Required,Filtros faltantes (obligatorios)
+Notes,Notas
+Auto Repeat Schedule,Programación de repetición automática
+Preview type,Tipo de vista previa
+This Quarter,Este trimestre 
+"""URIs for receiving authorization code once the user allows access, as well as failure responses. Typically a REST endpoint exposed by the Client App.\n<br>e.g. http://hostname/api/method/frappe.integrations.oauth2_logins.login_via_facebook""","URI para recibir el código de autorización una vez que el usuario permite el acceso, así como respuestas ante fallos. Normalmente, un punto final REST expuesto por la aplicación cliente.\n<br>p. ej., http://hostname/api/method/frappe.integrations.oauth2_logins.login_via_facebook"""
+Cannot delete standard document state.,No se puede eliminar el estado estándar del documento.
+Footer HTML set from attachment {0},HTML de pie de página establecido desde el archivo adjunto {0}
+"""Help: To link to another record in the system, use ""/app/note/[Note Name]"" as the Link URL. (don't use ""http://"")""","""Ayuda: Para vincular a otro registro del sistema, use ""/app/note/[Nombre de la nota]"" como URL del enlace. (No use ""http://"")"""
+Roles HTML,HTML de roles
+This is a virtual doctype and data is cleared periodically.,Este es un tipo de documento virtual y los datos se borran periódicamente.
+Overdue,Vencido
+"""Route: Example ""/app""""","""Ruta: Ejemplo ""/app"""""
+"""A list of resources which the Client App will have access to after the user allows it.<br> e.g. project""","""Una lista de recursos a los que la aplicación cliente tendrá acceso después de que el usuario lo permita.<br> p. ej., proyecto"""
+Edit Letter Head,Editar membrete
+Password cannot be filtered,No se puede filtrar la contraseña
+"""Set the path to a whitelisted function that will return the data for the number card in the format:\n\n<pre class=""small text-muted""><code>\n{\n\t""value"": value,\n\t""fieldtype"": ""Currency"",\n\t""route_options"": {""from_date"": ""2023-05-23""},\n\t""route"": [""query-report"", ""Permitted Documents For User""]\n}</code></pre>""","""Establecer la ruta a una función de la lista blanca que devolverá los datos de la tarjeta numérica en el formato:\n\n<pre class=""small text-muted""><code>\n{\n\t""value"": value,\n\t""fieldtype"": ""Currency"",\n\t""route_options"": {""from_date"": ""2023-05-23""},\n\t""route"": [""query-report"", ""Permitted Documents For User""]\n}</code></pre>"""
+Please attach an image file to set HTML for Footer.,Adjunte un archivo de imagen para configurar el HTML del pie de página.
+No changes made because old and new name are the same.,No se realizaron cambios porque el nombre anterior y el nuevo son iguales.
+Field not permitted in query,Campo no permitido en la consulta
+Section must have at least one column,La sección debe tener al menos una columna
+Content data shoud be a list,Los datos de contenido deben ser una lista
+You need to set one IMAP folder for {0},Debe configurar una carpeta IMAP para {0}
+Compare Versions,Comparar versiones
+Go to Workflow,Ir al flujo de trabajo
+Can only change to/from Autoincrement naming rule when there is no data in the doctype,Solo se puede cambiar a/desde la regla de nomenclatura de autoincremento cuando no hay datos en el tipo de documento
+State Properties,Propiedades de estado
+Compilation warning,Advertencia de compilación
+No Select Field Found,No se encontró ningún campo de selección
+"""Simple Python Expression, Example: Status in (""Closed"", ""Cancelled"")""","""Expresión simple de Python, ejemplo: Estado en (""Cerrado"", ""Cancelado"")"""
+Gantt View,Vista de Gantt
+Received an invalid token type.,Se recibió un tipo de token no válido.
+You must be logged in to use this form.,Debe iniciar sesión para usar este formulario.
+Skipping fixture syncing for doctype {0} from file {1},Omitiendo la sincronización de accesorios para el tipo de documento {0} del archivo {1}
+This field will appear only if the fieldname defined here has value OR the rules are true (examples):\nmyfield\neval:doc.myfield=='My Value'\neval:doc.age&gt;18,Este campo solo aparecerá si el nombre de campo definido aquí tiene valor O si las reglas son verdaderas (ejemplos): \nmyfield\neval:doc.myfield=='Mi valor'\neval:doc.age>18
+Password missing in Email Account,Falta la contraseña en la cuenta de correo electrónico
+Invalid request arguments,Argumentos de solicitud no válidos
+Scheduler can not be re-enabled when maintenance mode is active.,El programador no se puede reactivar cuando el modo de mantenimiento está activo.
+"""Sub-currency. For e.g. ""Cent""""","""Submoneda. Por ejemplo, ""Centavo"""""
+Apply,Aplicar
+"""Trigger on valid methods like ""before_insert"", ""after_update"", etc (will depend on the DocType selected)""","""Activar con métodos válidos como ""antes de la inserción"", ""después de la actualización"", etc. (dependerá del tipo de documento seleccionado)"""
+This Month,Este mes
+No broken links found in the email content,No se encontraron enlaces rotos en el contenido del correo electrónico 
+generated-value,valor generado
+Reload File,Recargar archivo
+Send again,Enviar de nuevo
+"""If the user has any role checked, then the user becomes a ""System User"". ""System User"" has access to the desktop""","""Si el usuario tiene algún rol marcado, se convierte en ""Usuario del sistema"". El ""Usuario del sistema"" tiene acceso al escritorio"""
+Edit Chart,Editar gráfico
+1 of 2,1 de 2
+"""<h5>Must be done explicitly because it modifies previous configurations if you created them. <br>Go to the <b>actions menu</b> and execute the loads you need.</h5>""","""<h5>Debe hacerse explícitamente, ya que modifica las configuraciones previas si las creó. <br>Vaya al <b>menú de acciones</b> y ejecute las cargas que necesite.</h5>"""
+{} not found in PATH! This is required to access the console.,{} no se encuentra en PATH. Es necesario para acceder a la consola.
+Embed code copied,Código de inserción copiado
+Please attach the package,Adjunte el paquete
+Tracking URL generated and copied to clipboard,URL de seguimiento generada y copiada al portapapeles
+Bulk {0} is enqueued in background.,El lote {0} se pone en cola en segundo plano.
+DocType must be a string,DocType debe ser una cadena
+"""You are only allowed to update order, do not remove or add apps.""","""Solo puede actualizar el pedido; no puede eliminar ni añadir aplicaciones"""
+Failed to export python type hints,Error al exportar las sugerencias de tipo de Python
+Spain,España
+Defaults Updated,Valores predeterminados actualizados
+Liked by me,Me gusta
+Document not Relinked,Documento no reenlazado
+Show Tour,Mostrar recorrido
+Transition Properties,Propiedades de transición
+Cannot Update After Submit,No se puede actualizar después del envío
+You can disable this {0} instead of deleting it.,Puede desactivar este {0} en lugar de eliminarlo.
+"""Awesome, now try making an entry yourself""","""¡Genial! Ahora intente crear una entrada usted mismo"""
+"""Set Default Options for all charts on this Dashboard (Ex: ""colors"": [""#d1d8dd"", ""#ff5858""])""","""Establecer opciones predeterminadas para todos los gráficos de este panel (Ej.: ""colores"": [""#d1d8dd"", ""#ff5858""])"""
+Examples:,Ejemplos:
+The link you trying to login is invalid or expired.,El enlace al que intenta acceder no es válido o ha caducado.
+Trigger caching,Activar almacenamiento en caché
+Login Failed please try again,Error de inicio de sesión. Inténtelo de nuevo
+You are not permitted to access this resource.,No tiene permiso para acceder a este recurso.
+Following fields have invalid values:,Los siguientes campos tienen valores no válidos:
+Failed to get method for command {0} with {1},No se pudo obtener el método para el comando {0} con {1}
+You must add atleast one link.,Debe agregar al menos un enlace.
+"""Ex: ""colors"": [""#d1d8dd"", ""#ff5858""]""","""Ej.: ""colores"": [""#d1d8dd"", ""#ff5858""]"""
+"""Customizations for <b>{0}</b> exported to:<br>{1}""","""Personalizaciones para <b>{0}</b> exportadas a:<br>{1}"""
+Invalid values:,Valores no válidos:
+owner,Propietario
+"""Must be of type ""Attach Image""""","""Debe ser del tipo ""Adjuntar imagen"""""
+Spacer,Espaciador
+Encryption key is invalid! Please check site_config.json,"¡La clave de cifrado no es válida! Por favor, revise site_config.json"
+Deletion Steps ,Pasos de eliminación
+Atleast one field is required in Web Form Fields Table,Al menos un campo es obligatorio en la tabla de campos del formulario web
+Delimiter must be a single character,El delimitador debe ser un solo carácter
+nonce, mientras tanto
+Invalid Transition,Transición no válida
+Select From Date,Seleccionar desde fecha
+Open Link,Abrir enlace
+Document Unlocked,Documento desbloqueado
+User Changed,Usuario modificado
+Please set Dropbox access keys in site config or doctype,Configura las claves de acceso de Dropbox en la configuración del sitio o en el tipo de documento
+Open Translation,Abrir traducción
+Domains,Dominios
+Clear all filters,Borrar todos los filtros
+DocType not supported by Log Settings.,El tipo de documento no es compatible con la configuración de registro.
+Please contact your system manager to install correct version.,Contacta con el administrador del sistema para instalar la versión correcta.
+Link Type in Row,Tipo de enlace en la fila
+Click on the lock icon to toggle public/private,Haz clic en el icono del candado para alternar entre público y privado
+"""Contact options, like ""Sales Query, Support Query"" etc each on a new line or separated by commas.""","""Opciones de contacto, como ""Consulta de ventas, Consulta de soporte"", etc., cada una en una nueva línea o separadas por comas"""
+Email Account not setup. Please create a new Email Account from Settings > Email Account,Cuenta de correo electrónico no configurada. Crea una nueva cuenta de correo electrónico desde Configuración > Cuenta de correo electrónico
+magnet,imán 
+"""To add dynamic subject, use jinja tags like\n\n<div><pre><code>New {{ doc.doctype }} #{{ doc.name }}</code></pre></div>""","""Para añadir un asunto dinámico, usa etiquetas jinja como\n\n<div><pre><code>Nuevo {{ doc.doctype }} #{{ doc.name }}</code></pre></div>"""
+Insufficient attachment limit,Límite de archivos adjuntos insuficiente
+This file is public. It can be accessed without authentication.,Este archivo es público. Se puede acceder a él sin autenticación.
+See all Activity,Ver toda la actividad 
+deprecated,Obsoleto
+Include filters,Incluir filtros
+Sidebar,Barra lateral
+Card Links,Enlaces de tarjeta
+PDF generation may not work as expected.,La generación de PDF podría no funcionar correctamente.
+user_role,perfil de usuario
+Create New Kanban Board,Crear nuevo tablero Kanban
+Your browser does not support the audio element.,Su navegador no admite el elemento de audio.
+Encryption key is in invalid format!,¡El formato de la clave de cifrado no es válido!
+Sessions,Sesiones
+Add a row at the top,Añadir una fila al principio
+Link To in Row,Enlazar a en la fila
+Too many changes to database in single action.,Demasiados cambios en la base de datos en una sola acción.
+Remove section,Eliminar sección
+title,título
+Cannot set Notification with event {0} on Document Type {1},No se puede establecer la notificación con el evento {0} en el tipo de documento {1}
+"""Provide a list of allowed file extensions for file uploads. Each line should contain one allowed file type. If unset, all file extensions are allowed. Example: <br>CSV<br>JPG<br>PNG""","""Proporcione una lista de extensiones de archivo permitidas para la carga de archivos. Cada línea debe contener un tipo de archivo permitido. Si no se establece, se permiten todas las extensiones de archivo. Ejemplo: <br>CSV<br>JPG<br>PNG"""
+Breadcrumbs,Ruta de navegación
+Cannot Fetch Values,No se pueden obtener valores
+"""Google Calendar - Contact / email not found. Did not add attendee for -<br>{0}""","""Google Calendar - Contacto/correo electrónico no encontrado. No se agregó asistente para -<br>{0}"""
+Letter Head cannot be both disabled and default,El membrete no puede estar deshabilitado y predeterminado a la vez
+Onboarding complete,Incorporación completa
+Website Search Field must be a valid fieldname,El campo de búsqueda del sitio web debe ser un nombre de campo válido
+Assignment Rule is not allowed on {0} document type,La regla de asignación no está permitida en el tipo de documento {0}
+Duplicate field,Campo duplicado
+Parent Document Type is required to create a number card,Se requiere el tipo de documento principal para crear una tarjeta numérica
+Standard user type {0} can not be deleted.,El tipo de usuario estándar {0} no se puede eliminar.
+Add new tab,Agregar nueva pestaña
+Only {0} emailed reports are allowed per user.,Solo se permiten {0} informes por correo electrónico por usuario.
+SQL API RESTful ( /api/method/pfp-sql-exe ),API SQL RESTful ( /api/method/pfp-sql-exe )
+Schedule,Horario
+"""Simple Python Expression, Example: Status in (""Invalid"")""","""Expresión simple de Python, ejemplo: Estado en (""Inválido"")"""
+Document Type and Function are required to create a number card,Se requieren el tipo de documento y la función para crear una tarjeta numérica
+Search Results,Resultados de la búsqueda
+Drag & Drop a section here from another tab,Arrastre y suelte una sección aquí desde otra pestaña 
+"""Set the filters here. For example:\n<pre class=""small text-muted""><code>\n[{\n\tfieldname: ""company"",\n\tlabel: __(""Company""),\n\tfieldtype: ""Link"",\n\toptions: ""Company"",\n\tdefault: frappe.defaults.get_user_default(""Company""),\n\treqd: 1\n},\n{\n\tfieldname: ""account"",\n\tlabel: __(""Account""),\n\tfieldtype: ""Link"",\n\toptions: ""Account"",\n\treqd: 1\n}]\n</code></pre>""","""Establezca los filtros aquí. Por ejemplo:\n<pre class=""small text-muted""><code>\n[{\n\tfieldname: ""company"",\n\tlabel: __(""Company""),\n\tfieldtype: ""Link"",\n\toptions: ""Company"",\n\tdefault: frappe.defaults.get_user_default(""Company""),\n\treqd: 1\n},\n{\n\tfieldname: ""account"",\n\tlabel: __(""Account""),\n\tfieldtype: ""Link"",\n\toptions: ""Account"",\n\treqd: 1\n}]\n</code></pre>"""
+default:,Por defecto:
+"""Failed to import virtual doctype {}, is controller file present?""","""Error al importar el tipo de documento virtual {}, ¿está presente el archivo del controlador?"""
+"""For help see <a href=""https://frappeframework.com/docs/user/en/guides/portal-development/web-forms"" target=""_blank"">Client Script API and Examples</a>""","“Para obtener ayuda, consulte <a href=""https://frappeframework.com/docs/user/en/guides/portal-development/web-forms"" target=""_blank"">API de script de cliente y ejemplos</a>"""
+Correct version :,Versión correcta:
+Clear the email message and add the template,Borrar el mensaje de correo electrónico y agregar la plantilla
+Export all matching rows?,¿Exportar todas las filas coincidentes?
+QZ Tray Failed:,Error en la bandeja QZ:
+You hit the rate limit because of too many requests. Please try after sometime.,Alcanzó el límite de velocidad debido a demasiadas solicitudes. Inténtelo más tarde.
+Image: Corrupted Data Stream,Imagen: Flujo de datos corrupto
+You are impersonating as another user.,Se está haciendo pasar por otro usuario.
+Contains {0} security fixes,Contiene {0} correcciones de seguridad
+Deleted all documents successfully,Todos los documentos se eliminaron correctamente
+"""Map route parameters into form variables. Example <code>/project/&lt;name&gt;</code>""","""Asignar parámetros de ruta a variables de formulario. Ejemplo: <code>/project/<name></code>"""
+Cannot edit filters for standard number cards,No se pueden editar los filtros de las tarjetas numéricas estándar
+Bulk Operation Successful,Operación masiva exitosa
+Sending emails,Enviando correos electrónicos
+User with email address {0} does not exist,El usuario con la dirección de correo electrónico {0} no existe
+Allow Consecutive Login Attempts ,Permitir intentos de inicio de sesión consecutivos
+"""Enter default value fields (keys) and values. If you add multiple values for a field, the first one will be picked. These defaults are also used to set ""match"" permission rules. To see list of fields, go to ""Customize Form"".""","""Introduzca los campos de valores predeterminados (claves) y los valores. Si agrega varios valores a un campo, se seleccionará el primero. Estos valores predeterminados también se utilizan para establecer reglas de permisos de coincidencia. Para ver la lista de campos, vaya a ""Personalizar formulario"""
+"""Parenttype, Parent and Parentfield are required to insert a child record""","""Se requieren Parenttype, Parent y Parentfield para insertar un registro secundario"""
+Create Letter Head,Crear membrete
+DocType must have atleast one field,DocType debe tener al menos un campo
+Edit your workflow visually using the Workflow Builder.,Edite su flujo de trabajo visualmente con el Creador de flujos de trabajo.
+Not allowed to create custom Virtual DocType.,No se permite crear DocType virtual personalizado. 
+Unlock Reference Document,Desbloquear documento de referencia
+Add Indexes,Añadir índices
+Standard Reports cannot be deleted,No se pueden eliminar los informes estándar
+{0} Not allowed to change {1} after submission from {2} to {3},{0} No se permite cambiar {1} de {2} a {3} tras el envío
+Invalid Fieldname,Nombre de campo no válido
+Divider,Divisor
+choices:,Opciones:
+A field with the name {0} already exists in {1},Ya existe un campo con el nombre {0} en {1}
+Configure Recorder,Configurar grabadora
+required,Obligatorio
+No changes to sync,Sincronizar sin cambios
+Parentfield not specified in {0}: {1},Campo principal no especificado en {0}: {1}
+Descendants Of (inclusive),Descendientes de (incluidos)
+Cannot map because following condition fails:,No se puede asignar porque la siguiente condición falla:
+{} has been disabled. It can only be enabled if {} is checked.,{} se ha deshabilitado. Solo se puede habilitar si {} está marcado. 
+Header/Footer scripts can be used to add dynamic behaviours.,Los scripts de encabezado/pie de página se pueden usar para agregar comportamientos dinámicos.
+Auto Repeat Day{0} {1} has been repeated.,Se ha repetido el día de repetición automática {0} {1}.
+Loving Frappe Framework?,¿Te gusta Frappe Framework?
+Add section below,Agregar sección a continuación
+Invalid Naming Series: {},Serie de nombres no válidos: {}
+Implications failed:,Error de implicaciones:
+Document Links Row #{0}: Could not find field {1} in {2} DocType,"Enlaces del documento, fila n.° {0}: No se pudo encontrar el campo {1} en el tipo de documento {2}"
+Module onboarding progress reset,Reinicio del progreso de incorporación del módulo
+Permissions Error,Error de permisos
+Grid Empty State,Estado de cuadrícula vacía
+Document Links Row #{0}: Invalid doctype or fieldname.,"Enlaces del documento, fila n.° {0}: Tipo de documento o nombre de campo no válidos."
+At least one column is required to show in the grid.,Se requiere que al menos una columna se muestre en la cuadrícula.
+No automatic optimization suggestions available.,No hay sugerencias de optimización automática disponibles.
+Error in Header/Footer Script,Error en el script de encabezado/pie de página
+Add field,Agregar campo 
+"""To add dynamic values from the document, use jinja tags like\n\n<div>\n<pre><code>{ ""id"": ""{{ doc.name }}"" }</code>\n</pre>\n</div>""","""Para agregar valores dinámicos desde el documento, use etiquetas jinja como\n\n<div>\n<pre><code>{ ""id"": ""{{ doc.name }}"" }</code>\n</pre>\n</div>"""
+Fieldname called {0} must exist to enable autonaming,El nombre de campo {0} debe existir para habilitar la asignación automática de nombres
+on_update_after_submit,al actualizar después del envío
+fieldname,nombre de campo 
+Click on a file to select it.,Haga clic en un archivo para seleccionarlo.
+Start Recording,Iniciar grabación
+Invalid Login Token,Token de inicio de sesión no válido
+Please attach an image file to set HTML for Letter Head.,Adjunte una imagen para configurar el HTML del membrete.
+\\u2190 Back to upload files,\\u2190 Volver a subir archivos
+No changes made on the page,No se realizaron cambios en la página
+Put on Hold,Poner en espera
+Not allowed via controller permission check,No permitido mediante la comprobación de permisos del controlador
+Table Fieldname Missing,No se encuentra el nombre de campo de la tabla
+Cancel Scheduling,Cancelar programación
+Send Test Email,Enviar correo electrónico de prueba
+Sorry! Sharing with Website User is prohibited.,¡Lo sentimos! Está prohibido compartir con el usuario del sitio web.
+value,valor
+Rebuilding of tree is not supported for {},No se admite la reconstrucción del árbol para {}
+Attachment Limit Reached,Límite de archivos adjuntos alcanzado 
