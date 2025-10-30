@@ -89,7 +89,7 @@ if (window.innerWidth <= 991.98 ) {
                     }
                     }, true);
                 }
-            }, 1000);  
+            }, 600);  
         }
     });
 }
@@ -385,11 +385,7 @@ function get_file_desc(record_file) {
                         if (!r.exc) {
                             record_file.span.textContent = values.pfp_description;
                             record_file.pfp_description = values.pfp_description;
-                            record_file.span.onclick = function (e) {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                get_file_desc(record_file);
-                            }  
+                            record_file.a.title=`${frappe.utils.escape_html(values.pfp_description)}`
                             frappe.show_alert(__('Description updated successfully'));
                         }
                     });
@@ -410,6 +406,7 @@ function get_file_descc(fileid) {
     }).then(records => {
         if (records && records.length > 0) {
             records[0]['span'] = document.getElementById(fileid);
+            records[0]['a'] = document.getElementById(fileid + "_a");
             get_file_desc(records[0]);
         }
     });
@@ -437,12 +434,13 @@ frappe.db.get_single_value('pibiFrappe Settings', 'ncf_attach_desc')
                         if (records && records.length > 0) {
                             var file_desc = records[0].pfp_description ? records[0].pfp_description : file_name;
                             let file_label = `
-                                <a target="_blank" title="${frappe.utils.escape_html(file_desc)}"
+                                <span onclick="get_file_descc('${fileid}')" > → </span>
+                                <a title="${frappe.utils.escape_html(file_desc)}" id="${fileid}_a"
                                     class="ellipsis" style="max-width: calc(100% - 43px);"
-                                >
-                                    <span onclick="get_file_descc('${fileid}')" id="${fileid}" >${file_desc}</span>
+                                >   
+                                    <span onclick="window.open('${file_url}', '_blank')" id="${fileid}" style="font-size: 80%;" >${file_desc}</span>
                                 </a>`;
-                    //
+                    // 
 
                             let remove_action = null;
                             if (frappe.model.can_write(this.frm.doctype, this.frm.name)) {

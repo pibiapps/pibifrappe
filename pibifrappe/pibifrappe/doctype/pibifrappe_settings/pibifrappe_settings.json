@@ -334,7 +334,7 @@
    "mandatory_depends_on": "eval: doc.look_and_feel"
   },
   {
-   "default": "0",
+   "default": "1",
    "fieldname": "look_and_feel",
    "fieldtype": "Check",
    "label": "Custom Frappe Light theme"
@@ -367,7 +367,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-10-15 09:46:37.007068",
+ "modified": "2025-10-30 12:39:36.476770",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",
