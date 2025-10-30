@@ -35609,7 +35609,7 @@ msgstr "URL del video"
 #: desk/doctype/form_tour/form_tour.json
 msgctxt "Form Tour"
 msgid "View"
-msgstr "Vista "
+msgstr "Vista"
 
 #: core/doctype/success_action/success_action.js:58
 #: public/js/frappe/form/success_action.js:89
@@ -39236,7 +39236,7 @@ msgstr "Árbol {0}"
 
 #: public/js/frappe/list/base_list.js:208
 msgid "{0} View"
-msgstr "{0} Vistas"
+msgstr "Vistas"
 
 #: public/js/frappe/form/footer/form_timeline.js:126
 #: public/js/frappe/form/sidebar/form_sidebar.js:86
@@ -40043,3 +40043,33 @@ msgstr "¡{} no encontrado en RUTA! Esto es necesario para restaurar la base de 
 msgid "{} not found in PATH! This is required to take a backup."
 msgstr "¡{} no se encuentra en PATH! Esto es necesario para realizar una copia de seguridad."
 
+#: file manager
+msgid "Search by filename or extension"
+msgstr "Buscar por nombre de archivo o extensión"
+
+msgid "Attach a web link"
+msgstr "Adjuntar un enlace web (URL)"
+
+msgid "← Back to upload files"
+msgstr "← Volver a subir archivos"
+
+msgid "Link"
+msgstr "Enlace"
+
+msgid "Library"
+msgstr "Biblioteca"
+
+msgid "My Device"
+msgstr "Mi equipo"
+
+msgid "Drag and drop files here or upload from"
+msgstr "Arrastre y suelte archivos aquí o cárguelos desde"
+
+msgid "Event Reminders"
+msgstr "Recordatorios de eventos"
+
+msgid "Get notified when an email is received on any of the documents assigned to you."
+msgstr "Recibe una notificación cuando se reciba un correo electrónico sobre cualquiera de los documentos asignados a ti."
+
+msgid "Email Threads on Assigned Document"
+msgstr "Hilos de correo electrónico sobre el documento asignado"
