@@ -73,6 +73,47 @@ def get_untranslated_literals(app_name: str, lang: str) -> list[str]:
                 last_msgid = None
 
     return untranslated
+@frappe.whitelist()
+def get_translated_literals(app_name: str, lang: str) -> list[str]:
+    """
+    Devuelve una lista con los literales (msgid) que SI tienen traducción
+    en el archivo .po de una app Frappe.
+
+    Args:
+        app_name (str): Nombre de la app (por ejemplo 'miapp')
+        lang (str): Código del idioma (por ejemplo 'es')
+
+    Returns:
+        list[str]: Lista de literales traducidos
+    """
+    # Obtiene la ruta completa de la app (por ejemplo: /home/frappe/frappe-bench/apps/miapp/miapp)
+    app_path = Path(frappe.get_app_path(app_name))
+
+    po_path = app_path / "locale" / f"{lang}.po"
+    if not po_path.exists():
+        frappe.throw(f"No se encontró el archivo de idioma: {po_path}")
+
+    translated = []
+    last_msgid = None
+    msgid_pattern = re.compile(r'^msgid\s+"(.*)"$')
+    msgstr_empty_pattern = re.compile(r'^msgstr\s*""$')
+
+    with po_path.open(encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+
+            # Captura la línea msgid "..."
+            m_id = msgid_pattern.match(line)
+            if m_id:
+                last_msgid = m_id.group(1)
+                continue
+
+            # Si la siguiente línea no es msgstr "" => traducido
+            if not (msgstr_empty_pattern.match(line) and last_msgid):
+                translated.append(last_msgid)
+                last_msgid = None
+
+    return translated
 
 @frappe.whitelist()
 def haversine(lon1, lat1, lon2, lat2):
