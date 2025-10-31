@@ -40073,3 +40073,7 @@ msgstr "Recibe una notificación cuando se reciba un correo electrónico sobre c
 
 msgid "Email Threads on Assigned Document"
 msgstr "Hilos de correo electrónico sobre el documento asignado"
+
+#: public/js/pibifrappe.js:414
+msgid "Go to File Form"
+msgstr "Registro del archivo"

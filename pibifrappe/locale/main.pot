@@ -675,6 +675,10 @@ msgstr ""
 msgid "To"
 msgstr ""
 
+#: public/js/pibifrappe.js:414
+msgid "Go to File Form"
+msgstr ""
+
 #: www/login.html:159
 msgid "To enable it follow the instructions in the following link: {0}"
 msgstr ""

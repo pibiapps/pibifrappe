@@ -141,6 +141,16 @@ frappe.router.on("change", () => {
                     });
                     
                     window.__dt_observer = observer;
+                    
+                    // It doesn't always work on the first charge; you need to reload it.
+                    setTimeout(() => {
+                        const sdiv = document.querySelector('div.dt-scrollable');
+
+                        if (sdiv && sdiv.scrollHeight > sdiv.clientHeight) {
+                            //console.log('➡️ There is vertical scroll');
+                            frappe.ui.toolbar.clear_cache();
+                        }
+                    }, 1000);
                 }
             }
         });
@@ -399,6 +409,15 @@ function get_file_desc(record_file) {
         window.open(record_file["file_url"], '_blank');
     });
     d.show();
+
+    const footer = d.$wrapper.find('.modal-footer');
+    const thirdButton = $('<button class="btn btn-sm btn-secondary">' + __('Go to File Form')+ '</button>')
+        .on('click', () => {
+            d.hide();
+            frappe.set_route(`/app/file/${record_file.name}`);
+        });
+
+    footer.prepend(thirdButton);
 }
 function get_file_descc(fileid) {
     frappe.db.get_list('File', { filters: { name: fileid },
@@ -434,13 +453,11 @@ frappe.db.get_single_value('pibiFrappe Settings', 'ncf_attach_desc')
                         if (records && records.length > 0) {
                             var file_desc = records[0].pfp_description ? records[0].pfp_description : file_name;
                             let file_label = `
-                                <span onclick="get_file_descc('${fileid}')" > → </span>
                                 <a title="${frappe.utils.escape_html(file_desc)}" id="${fileid}_a"
                                     class="ellipsis" style="max-width: calc(100% - 43px);"
                                 >   
                                     <span onclick="window.open('${file_url}', '_blank')" id="${fileid}" style="font-size: 80%;" >${file_desc}</span>
                                 </a>`;
-                    // 
 
                             let remove_action = null;
                             if (frappe.model.can_write(this.frm.doctype, this.frm.name)) {
@@ -460,7 +477,8 @@ frappe.db.get_single_value('pibiFrappe Settings', 'ncf_attach_desc')
                                 };
                             }
 
-                            const icon = `<a href="/app/file/${fileid}">
+                            //const icon = `<a href="/app/file/${fileid}">
+                            const icon = `<a onclick="get_file_descc('${fileid}')" >
                                     ${frappe.utils.icon(attachment.is_private ? "es-line-lock" : "es-line-unlock", "sm ml-0")}
                                 </a>`;
 
