@@ -276,7 +276,7 @@ def get_coordinates_from_address(address=None, city=None, province=None, country
     frappe.log_error(f"Failed to fetch geolocation for address: {address}", "Nominatim API Error")
     return None
 
-@frappe.whitelist()
+
 def backup_and_upload_to_nextcloud():
     """
     Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV.
@@ -310,19 +310,20 @@ def backup_and_upload_to_nextcloud():
     #    key=os.path.getmtime,
     #    reverse=True
     #)[:4]  # los últimos 3 suelen ser: db, files, private-files
-    ignore_files = False if include_files == 1 else True
+    
     backup = scheduled_backup(
-        ignore_files=ignore_files,  
+        ignore_files= not (include_files == 1),  
         backup_path_db=None,  
         backup_path_files=None,
         backup_path_private_files=None,
     )
     if backup:
-        backup_files = [
-            backup.backup_path_db,
-            backup.backup_path_files,
-            backup.backup_path_private_files
-        ]
+        backup_files = [ backup.backup_path_db ]
+        if backup.backup_path_files:
+            backup_files.append(backup.backup_path_files)
+        if backup.backup_path_private_files:
+            backup_files.append(backup.backup_path_private_files)
+
     else: 
         raise Exception("No backup files were found.")
 
@@ -343,3 +344,13 @@ def backup_and_upload_to_nextcloud():
 
         if r.status_code not in (200, 201, 204):
             raise Exception(f"Error uploading {file_name}: {r.status_code} {r.text}")
+
+@frappe.whitelist()
+def enqueue_backup_nextcloud():
+    """Encola la tarea en background."""
+    frappe.enqueue(
+        "pibifrappe.pibifrappe.utils.backup_and_upload_to_nextcloud",
+        queue="long",
+        job_name=f"Backup NextCloud"
+    )
+    return "Backup queued successfully."
