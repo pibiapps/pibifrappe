@@ -56,7 +56,13 @@
   "color_corporate_light",
   "color_icon",
   "footer_view_section",
-  "html_footer_view"
+  "html_footer_view",
+  "backup_to_nc_tab",
+  "webdav",
+  "nc_user",
+  "nc_password",
+  "include_files",
+  "btn_backup"
  ],
  "fields": [
   {
@@ -362,12 +368,47 @@
    "fieldname": "html_footer_view",
    "fieldtype": "HTML Editor",
    "label": "HTML Footer view"
+  },
+  {
+   "fieldname": "backup_to_nc_tab",
+   "fieldtype": "Tab Break",
+   "label": "Backup to NC"
+  },
+  {
+   "description": "https://nube.pibi.net:5555/remote.php/dav/files/my_user/my_backup_folder",
+   "fieldname": "webdav",
+   "fieldtype": "Small Text",
+   "label": "WebDAV",
+   "max_height": "60px"
+  },
+  {
+   "fieldname": "nc_user",
+   "fieldtype": "Data",
+   "label": "NC User"
+  },
+  {
+   "fieldname": "nc_password",
+   "fieldtype": "Password",
+   "label": "NC Password"
+  },
+  {
+   "depends_on": "eval: doc.webdav && doc.nc_user && doc.nc_password",
+   "fieldname": "btn_backup",
+   "fieldtype": "Button",
+   "label": "Make a backup now"
+  },
+  {
+   "default": "1",
+   "description": "To stream large files, install requests_toolbelt",
+   "fieldname": "include_files",
+   "fieldtype": "Check",
+   "label": "Include files"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-10-30 12:39:36.476770",
+ "modified": "2025-11-03 12:13:34.039672",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

@@ -3222,3 +3222,8 @@ wants to access the following details from your account,Quiere acceder a los sig
 "pibiFrappe Multiconnect","pibiFrappe Multiconexión"
 "pibiFrappe Route Type","pibiFrappe Tipo de Vía"
 "pibiFrappe Town","pibiFrappe Población"
+"1 Load standard System Settings","1 Cargar configuración estándar Sistema"
+"2 Load standard Website Settings","2 Cargar configuración estándar Sistio Web"
+"3 Load standard Navbar Settings","3 Cargar configuración estándar Navbar"
+"4 Load Email Domain","4 Cargar Dominio Email"
+"5 Load Email Template","5 Cargar Plantillas Email"

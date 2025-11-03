@@ -15,6 +15,9 @@ import os
 import re
 from pathlib import Path
 
+from requests.auth import HTTPBasicAuth
+from frappe.utils.backups import scheduled_backup
+
 @frappe.whitelist()
 def file_to_array(file_name: str):
     """Reads a file in /public/files/ and returns a list with one entry per line."""
@@ -272,3 +275,71 @@ def get_coordinates_from_address(address=None, city=None, province=None, country
   else:
     frappe.log_error(f"Failed to fetch geolocation for address: {address}", "Nominatim API Error")
     return None
+
+@frappe.whitelist()
+def backup_and_upload_to_nextcloud():
+    """
+    Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV.
+    For streaming large files, install: 
+        bench pip install requests_toolbelt
+    """
+    nextcloud_url = frappe.db.get_single_value("pibiFrappe Settings", "webdav")
+    username  = frappe.db.get_single_value("pibiFrappe Settings", "nc_user")
+    password = frappe.db.get_single_value("pibiFrappe Settings", "nc_password")
+    include_files = frappe.db.get_single_value("pibiFrappe Settings", "include_files")
+
+    #site_name = frappe.local.site
+    #site_path = frappe.get_site_path()
+    # Ruta del sitio
+    # site_path = os.path.join("sites", site_name)
+    #backup_path = os.path.join(site_path, "private", "backups")
+
+    # Ejecutar el comando de backup
+    #print(f"Ejecutando backup de {site_name} ...")
+    #cmd = ["bench", "--site", site_name, "backup", "--with-files"]
+    #result = subprocess.run(cmd, capture_output=True, text=True)
+
+    #if result.returncode != 0:
+    #    raise Exception(f"Error en backup:\n{result.stderr}")
+
+    #print("Backup completado.")
+
+    # Obtener los archivos generados más recientes
+    #backup_files = sorted(
+    #    glob.glob(os.path.join(backup_path, "*")),
+    #    key=os.path.getmtime,
+    #    reverse=True
+    #)[:4]  # los últimos 3 suelen ser: db, files, private-files
+    ignore_files = False if include_files == 1 else True
+    backup = scheduled_backup(
+        ignore_files=ignore_files,  
+        backup_path_db=None,  
+        backup_path_files=None,
+        backup_path_private_files=None,
+    )
+    if backup:
+        backup_files = [
+            backup.backup_path_db,
+            backup.backup_path_files,
+            backup.backup_path_private_files
+        ]
+    else: 
+        raise Exception("No backup files were found.")
+
+    # Upload each file to NextCloud via WebDAV
+    webdav_base = f"{nextcloud_url}/"
+
+    for file_path in backup_files:
+        file_name = os.path.basename(file_path)
+        remote_url = webdav_base + file_name
+
+        with open(file_path, "rb") as f:
+            print(f"Subiendo {file_name} a {remote_url} ...")
+            r = requests.put(
+                remote_url,
+                data=f,
+                auth=HTTPBasicAuth(username, password)
+            )
+
+        if r.status_code not in (200, 201, 204):
+            raise Exception(f"Error uploading {file_name}: {r.status_code} {r.text}")
