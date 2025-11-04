@@ -62,6 +62,7 @@
   "nc_user",
   "nc_password",
   "include_files",
+  "remove_versions",
   "btn_backup"
  ],
  "fields": [
@@ -403,12 +404,19 @@
    "fieldname": "include_files",
    "fieldtype": "Check",
    "label": "Include files"
+  },
+  {
+   "default": "1",
+   "description": "First load and then delete the previous version. <br>You need to add the size of the largest file to your storage space.",
+   "fieldname": "remove_versions",
+   "fieldtype": "Check",
+   "label": "Remove previous versions"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-11-03 12:13:34.039672",
+ "modified": "2025-11-04 11:58:19.576849",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

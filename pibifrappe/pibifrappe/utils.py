@@ -16,7 +16,9 @@ import re
 from pathlib import Path
 
 from requests.auth import HTTPBasicAuth
+from frappe.utils.password import get_decrypted_password
 from frappe.utils.backups import scheduled_backup
+import datetime
 
 @frappe.whitelist()
 def file_to_array(file_name: str):
@@ -277,80 +279,86 @@ def get_coordinates_from_address(address=None, city=None, province=None, country
     return None
 
 
-def backup_and_upload_to_nextcloud():
+def backup_and_upload_to_nextcloud(forced_exec=False):
     """
     Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV.
     For streaming large files, install: 
         bench pip install requests_toolbelt
     """
     nextcloud_url = frappe.db.get_single_value("pibiFrappe Settings", "webdav")
+    if not nextcloud_url or nextcloud_url == "":
+        return "Backup not configured in Nextcloud"
+    
     username  = frappe.db.get_single_value("pibiFrappe Settings", "nc_user")
-    password = frappe.db.get_single_value("pibiFrappe Settings", "nc_password")
+    password = get_decrypted_password("pibiFrappe Settings", "pibiFrappe Settings","nc_password")
     include_files = frappe.db.get_single_value("pibiFrappe Settings", "include_files")
+    remove_versions = frappe.db.get_single_value("pibiFrappe Settings", "remove_versions")
 
-    #site_name = frappe.local.site
-    #site_path = frappe.get_site_path()
-    # Ruta del sitio
-    # site_path = os.path.join("sites", site_name)
-    #backup_path = os.path.join(site_path, "private", "backups")
-
-    # Ejecutar el comando de backup
-    #print(f"Ejecutando backup de {site_name} ...")
-    #cmd = ["bench", "--site", site_name, "backup", "--with-files"]
-    #result = subprocess.run(cmd, capture_output=True, text=True)
-
-    #if result.returncode != 0:
-    #    raise Exception(f"Error en backup:\n{result.stderr}")
-
-    #print("Backup completado.")
-
-    # Obtener los archivos generados más recientes
-    #backup_files = sorted(
-    #    glob.glob(os.path.join(backup_path, "*")),
-    #    key=os.path.getmtime,
-    #    reverse=True
-    #)[:4]  # los últimos 3 suelen ser: db, files, private-files
+    ignore_files = (include_files == 0)
     
     backup = scheduled_backup(
-        ignore_files= not (include_files == 1),  
+        ignore_files=ignore_files,  
         backup_path_db=None,  
         backup_path_files=None,
         backup_path_private_files=None,
+        force=forced_exec
     )
+
     if backup:
         backup_files = [ backup.backup_path_db ]
         if backup.backup_path_files:
             backup_files.append(backup.backup_path_files)
         if backup.backup_path_private_files:
             backup_files.append(backup.backup_path_private_files)
-
+        if backup.backup_path_conf:
+            backup_files.append(backup.backup_path_conf)
     else: 
         raise Exception("No backup files were found.")
 
     # Upload each file to NextCloud via WebDAV
     webdav_base = f"{nextcloud_url}/"
+    auth = HTTPBasicAuth(username, password)
+    day_abbr = datetime.datetime.now().strftime("%a")
 
     for file_path in backup_files:
+        # We've uploaded a new name. 
+        # We'll keep the same name for file backups and use a different one each week for the database.
         file_name = os.path.basename(file_path)
-        remote_url = webdav_base + file_name
+        if "-files" in file_name:
+            new_filename = re.sub(r"^[^-]+-", "", file_name)
+        else:
+            new_filename = re.sub(r"^[^-]+-", f"{day_abbr}-", file_name)
+        remote_url = webdav_base + new_filename
+
+        if remove_versions == 1: 
+            temp_url = remote_url + ".old"
+            r_move = requests.request(
+                "MOVE",
+                remote_url,
+                headers={"Destination": temp_url},
+                auth=auth,
+            )
 
         with open(file_path, "rb") as f:
-            print(f"Subiendo {file_name} a {remote_url} ...")
             r = requests.put(
                 remote_url,
                 data=f,
-                auth=HTTPBasicAuth(username, password)
+                auth=auth,
             )
 
         if r.status_code not in (200, 201, 204):
             raise Exception(f"Error uploading {file_name}: {r.status_code} {r.text}")
+        else:
+            if remove_versions == 1 and r_move.status_code in (200, 201, 204):
+               r_delete = requests.delete(temp_url, auth=auth)
 
 @frappe.whitelist()
-def enqueue_backup_nextcloud():
-    """Encola la tarea en background."""
+def enqueue_backup_nextcloud(forced_exec=False):
     frappe.enqueue(
         "pibifrappe.pibifrappe.utils.backup_and_upload_to_nextcloud",
         queue="long",
-        job_name=f"Backup NextCloud"
+        timeout=3600000,
+        job_name=f"Backup NextCloud",
+        forced_exec=forced_exec
     )
     return "Backup queued successfully."
