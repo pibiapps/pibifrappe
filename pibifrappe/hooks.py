@@ -156,7 +156,7 @@ after_install = "pibifrappe.install.after_install"
 # }
 
 scheduler_events = {
-    "daily": ["pibifrappe.pibifrappe.utils.enqueue_backup_nextcloud"]
+    "daily": ["pibifrappe.pibifrappe.utils.enqueue_backup_nc_ftp"]
 }
 
 # Testing

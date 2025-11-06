@@ -58,11 +58,19 @@
   "footer_view_section",
   "html_footer_view",
   "backup_to_nc_tab",
+  "comment",
+  "section_break_tqvk",
   "webdav",
   "nc_user",
   "nc_password",
-  "include_files",
   "remove_versions",
+  "column_break_thvg",
+  "ftp_host",
+  "ftp_path",
+  "ftp_user",
+  "ftp_password",
+  "section_break_ssab",
+  "include_files",
   "btn_backup"
  ],
  "fields": [
@@ -373,24 +381,28 @@
   {
    "fieldname": "backup_to_nc_tab",
    "fieldtype": "Tab Break",
-   "label": "Backup to NC"
+   "label": "Backup"
   },
   {
    "description": "https://nube.pibi.net:5555/remote.php/dav/files/my_user/my_backup_folder",
    "fieldname": "webdav",
    "fieldtype": "Small Text",
-   "label": "WebDAV",
+   "label": "WebDAV NextCloud",
    "max_height": "60px"
   },
   {
+   "depends_on": "eval: doc.webdav",
    "fieldname": "nc_user",
    "fieldtype": "Data",
-   "label": "NC User"
+   "label": "NC User",
+   "mandatory_depends_on": "eval: doc.webdav"
   },
   {
+   "depends_on": "eval: doc.webdav",
    "fieldname": "nc_password",
    "fieldtype": "Password",
-   "label": "NC Password"
+   "label": "NC Password",
+   "mandatory_depends_on": "eval: doc.webdav"
   },
   {
    "depends_on": "eval: doc.webdav && doc.nc_user && doc.nc_password",
@@ -407,16 +419,61 @@
   },
   {
    "default": "1",
+   "depends_on": "eval: doc.webdav",
    "description": "First load and then delete the previous version. <br>You need to add the size of the largest file to your storage space.",
    "fieldname": "remove_versions",
    "fieldtype": "Check",
    "label": "Remove previous versions"
+  },
+  {
+   "fieldname": "comment",
+   "fieldtype": "HTML",
+   "options": "<p>It will perform a daily backup that is stored on Nextcloud.<br>Backups from the last 7 days will be kept for the database, and only the backup from the last day will be kept for the files.</p><p></p>"
+  },
+  {
+   "fieldname": "section_break_tqvk",
+   "fieldtype": "Section Break",
+   "label": "Backup copy to Nextcloud and/or to a server via FTP"
+  },
+  {
+   "fieldname": "column_break_thvg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ftp_host",
+   "fieldtype": "Data",
+   "label": "FTP Host"
+  },
+  {
+   "depends_on": "eval: doc.ftp_host",
+   "fieldname": "ftp_path",
+   "fieldtype": "Data",
+   "label": "FTP Path",
+   "mandatory_depends_on": "eval: doc.ftp_host"
+  },
+  {
+   "depends_on": "eval: doc.ftp_host",
+   "fieldname": "ftp_user",
+   "fieldtype": "Data",
+   "label": "FTP User",
+   "mandatory_depends_on": "eval: doc.ftp_host"
+  },
+  {
+   "depends_on": "eval: doc.ftp_host",
+   "fieldname": "ftp_password",
+   "fieldtype": "Password",
+   "label": "FTP Password",
+   "mandatory_depends_on": "eval: doc.ftp_host"
+  },
+  {
+   "fieldname": "section_break_ssab",
+   "fieldtype": "Section Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-11-04 17:49:53.252328",
+ "modified": "2025-11-06 10:24:08.057318",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

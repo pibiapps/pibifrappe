@@ -20,6 +20,8 @@ from frappe.utils.password import get_decrypted_password
 from frappe.utils.backups import scheduled_backup
 import datetime
 import time
+from ftplib import FTP
+
 
 @frappe.whitelist()
 def file_to_array(file_name: str):
@@ -280,21 +282,18 @@ def get_coordinates_from_address(address=None, city=None, province=None, country
     return None
 
 
-def backup_and_upload_to_nextcloud(forced_exec=False):
+def backup_and_upload_to_nc_ftp(forced_exec=False):
     """
     Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV.
     For streaming large files, install: 
         bench pip install requests_toolbelt
     """
     nextcloud_url = frappe.db.get_single_value("pibiFrappe Settings", "webdav")
-    if not nextcloud_url or nextcloud_url == "":
+    ftp_host = frappe.db.get_single_value("pibiFrappe Settings", "ftp_host")
+    if (not nextcloud_url or nextcloud_url == "") and (not ftp_host or ftp_host == ""):
         return "Backup not configured in Nextcloud"
     
-    username  = frappe.db.get_single_value("pibiFrappe Settings", "nc_user")
-    password = get_decrypted_password("pibiFrappe Settings", "pibiFrappe Settings","nc_password")
     include_files = frappe.db.get_single_value("pibiFrappe Settings", "include_files")
-    remove_versions = frappe.db.get_single_value("pibiFrappe Settings", "remove_versions")
-
     ignore_files = (include_files == 0)
     
     backup = scheduled_backup(
@@ -315,51 +314,98 @@ def backup_and_upload_to_nextcloud(forced_exec=False):
             backup_files.append(backup.backup_path_conf)
     else: 
         raise Exception("No backup files were found.")
-
-    # Upload each file to NextCloud via WebDAV
-    webdav_base = f"{nextcloud_url}/"
-    auth = HTTPBasicAuth(username, password)
+    
+    remove_versions = frappe.db.get_single_value("pibiFrappe Settings", "remove_versions")
     day_abbr = datetime.datetime.now().strftime("%a")
 
-    for file_path in backup_files:
-        # We've uploaded a new name. 
-        # We'll keep the same name for file backups and use a different one each week for the database.
-        file_name = os.path.basename(file_path)
-        if "-files" in file_name:
-            new_filename = re.sub(r"^[^-]+-", "", file_name)
-        else:
-            new_filename = re.sub(r"^[^-]+-", f"{day_abbr}-", file_name)
-        remote_url = webdav_base + new_filename
+    if nextcloud_url: 
+        username  = frappe.db.get_single_value("pibiFrappe Settings", "nc_user")
+        password = get_decrypted_password("pibiFrappe Settings", "pibiFrappe Settings","nc_password")
 
-        if remove_versions == 1: 
-            temp_url = remote_url + ".old"
-            r_move = requests.request(
-                "MOVE",
-                remote_url,
-                headers={"Destination": temp_url},
-                auth=auth,
-            )
+        # Upload each file to NextCloud via WebDAV
+        webdav_base = f"{nextcloud_url}/"
+        auth = HTTPBasicAuth(username, password)
 
-        with open(file_path, "rb") as f:
-            r = requests.put(
-                remote_url,
-                data=f,
-                auth=auth,
-            )
+        for file_path in backup_files:
+            # We've uploaded a new name. 
+            # We'll keep the same name for file backups and use a different one each week for the database.
+            file_name = os.path.basename(file_path)
+            if "-files" in file_name:
+                new_filename = re.sub(r"^[^-]+-", "", file_name)
+            else:
+                new_filename = re.sub(r"^[^-]+-", f"{day_abbr}-", file_name)
+            remote_url = webdav_base + new_filename
 
-        if r.status_code not in (200, 201, 204):
-            raise Exception(f"Error uploading {file_name}: {r.status_code} {r.text}")
-        else:
-            if remove_versions == 1 and r_move.status_code in (200, 201, 204):
-               r_delete = requests.delete(temp_url, auth=auth)
+            if remove_versions == 1: 
+                temp_url = remote_url + ".old"
+                r_move = requests.request(
+                    "MOVE",
+                    remote_url,
+                    headers={"Destination": temp_url},
+                    auth=auth,
+                )
+
+            with open(file_path, "rb") as f:
+                r = requests.put(
+                    remote_url,
+                    data=f,
+                    auth=auth,
+                )
+
+            if r.status_code not in (200, 201, 204):
+                raise Exception(f"Error uploading {file_name}: {r.status_code} {r.text}")
+            else:
+                if remove_versions == 1 and r_move.status_code in (200, 201, 204):
+                    r_delete = requests.delete(temp_url, auth=auth)
+    
+    # Upload each file to host via FTP
+    if ftp_host:
+        ftp_user  = frappe.db.get_single_value("pibiFrappe Settings", "ftp_user")
+        ftp_pass = get_decrypted_password("pibiFrappe Settings", "pibiFrappe Settings","ftp_password")
+        ftp_path  = frappe.db.get_single_value("pibiFrappe Settings", "ftp_path")
+
+        # Conectarse 
+        ftp = FTP(ftp_host)
+        ftp.login(user=ftp_user, passwd=ftp_pass)
+        ftp.cwd(ftp_path)
+
+        for file_path in backup_files:
+            # We've uploaded a new name. 
+            # We'll keep the same name for file backups and use a different one each week for the database.
+            file_name = os.path.basename(file_path)
+            if "-files" in file_name:
+                new_filename = re.sub(r"^[^-]+-", "", file_name)
+            else:
+                new_filename = re.sub(r"^[^-]+-", f"{day_abbr}-", file_name)
+
+            try:
+                    lexists = ftp.nlst() 
+                    old_name = new_filename  + ".old"
+                    if new_filename  in lexists:
+                        ftp.rename(new_filename, old_name)
+
+                    with open(file_path, 'rb') as f:
+                        ftp.storbinary(f'STOR {new_filename}', f)
+
+                    lexists = ftp.nlst() 
+                    if  new_filename in lexists and old_name in lexists:
+                        ftp.delete(old_name)
+
+            except error_perm as e:
+                print(f"Permission denied or error in {file_path}: {e}")
+            except Exception as e:
+                print(f"Error processing {file_path}: {e}")
+
+        # Cerrar la conexión al terminar
+        ftp.quit()
 
 @frappe.whitelist()
-def enqueue_backup_nextcloud(forced_exec=False):
+def enqueue_backup_nc_ftp(forced_exec=False):
     frappe.enqueue(
-        "pibifrappe.pibifrappe.utils.backup_and_upload_to_nextcloud",
+        "pibifrappe.pibifrappe.utils.backup_and_upload_to_nc_ftp",
         queue="long",
         timeout=3600000,
-        job_name=f"Backup NextCloud",
+        job_name=f"Backup NextCloud FTP",
         forced_exec=forced_exec
     )
     return "Backup queued successfully."
