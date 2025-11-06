@@ -14,9 +14,13 @@ PibiCo extensions for Frappe can be enabled in the settings.
 
 - Allows you to configure a custom look and feel for the client in the light template.
 
-- Enables backups to Nextcloud and/or a remote terminal via FTP.
+- Enables backups to Nextcloud and/or a remote terminal via FTP. It doesn't need to be the same Nextcloud server with which the file management is integrated.
 
-In the pibiFrappe settings, you can view the catalog of enhancements, which are enabled by default upon installation.
+In the first tab of the pibiFrappe settings, you can view the catalog of enhancements, which are enabled by default upon installation. From the actions menu, you can:
+    - Define multi-connections between DocTypes
+    - Customize the map view of DocTypes with geolocation
+    - Define SQL queries with access via REST API
+    - Load the standard pibiCo configuration for Spain
 
 #### License
 
