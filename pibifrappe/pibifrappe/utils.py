@@ -390,7 +390,7 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
                     lexists = ftp.nlst() 
                     if  new_filename in lexists and old_name in lexists:
                         ftp.delete(old_name)
-
+                        
             except error_perm as e:
                 print(f"Permission denied or error in {file_path}: {e}")
             except Exception as e:
