@@ -73,6 +73,7 @@ app_include_js = [
 
 # before_install = "pibifrappe.install.before_install"
 after_install = "pibifrappe.install.after_install"
+boot_session = "pibifrappe.pibifrappe.boot.boot_session"
 
 # Uninstallation
 # ------------

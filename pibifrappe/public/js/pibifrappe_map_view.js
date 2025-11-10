@@ -57,7 +57,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
             const docName = feature.properties.name;
             
             try {
-                // Fetch complete Employee Checkin data
+                // Fetch complete document data permissions user
                 const result = await frappe.db.get_list(docm.document, {
                     fields: ['*'],
                     filters: { name: docName },
@@ -158,10 +158,9 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
             feature.properties["markerField"] = marker_field;
             feature.properties["doctype"] = docm.document.toLowerCase().replace(/ /g, "_");
 
-            const popupContent = this.getDocmPopupContent(feature.properties, docm);
+            const popupContent = await this.getDocmPopupContent(feature.properties, docm);
             
             // Create custom marker with color based on log type
-            // const markerColor = feature.properties.log_type === 'IN' ? '#28a745' : '#dc3545';
             const markerIcon = L.divIcon({
                 html: `<div style="background-color: ${markerColor}; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
                 className: 'custom-div-icon',
@@ -172,11 +171,11 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
             const coords = feature.geometry.coordinates.slice().reverse();
             const marker = L.marker(coords, { icon: markerIcon })
                 .bindPopup(popupContent, {
-                    maxWidth: 350,
+                    maxWidth: "70vw",
                     className: 'docm-popup'
                 })
                 .addTo(this.map);
-
+            
             // Store marker for bounds calculation
             this.docmMarkers.push(marker);
         }
@@ -198,14 +197,12 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         });
     }
 
-    getDocmPopupContent(props, docm) {
+    async getDocmPopupContent(props, docm) {
         // Format date and time
         const checkinDate = props.time ? frappe.datetime.str_to_user(props.time).split(' ')[0] : '';
         const checkinTime = props.time ? moment(props.time).format('HH:mm:ss') : '';
         
         // Determine log type styles
-        //const logTypeColor = props.log_type === 'IN' ? '#28a745' : '#dc3545';
-        //const logTypeIcon = props.log_type === 'IN' ? 'log-in' : 'log-out';
         const logTypeColor = props.markerColor;
         const logTypeIcon = props.markerClassIcon;
         
@@ -219,82 +216,85 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 </div>
                 
                 <div class="popup-separator"></div>
+                <div class="row form-section card-section visible-section">
         `;        
-        /*
-                <div class="popup-field">
-                    <div class="popup-label">${__('Date')}</div>
-                    <div class="popup-value">${checkinDate}</div>
-                </div>
-                
-                <div class="popup-field">
-                    <div class="popup-label">${__('Time')}</div>
-                    <div class="popup-value">${checkinTime}</div>
-                </div>
         
-
-        // Add optional fields if they exist
-        if (props.shift) {
-            content += `
-                <div class="popup-field">
-                    <div class="popup-label">${__('Shift')}</div>
-                    <div class="popup-value">${props.shift}</div>
-                </div>
-            `;
+        let columns = 1;
+        for (let infc of docm.info) { 
+            if (infc.field == "Column Break") {
+                columns += 1;
+            }
         }
-
-        if (props.device_id) {
-            content += `
-                <div class="popup-field">
-                    <div class="popup-label">${__('Device ID')}</div>
-                    <div class="popup-value">${props.device_id}</div>
-                </div>
-            `;
-        }
-
-        if (props.skip_auto_attendance) {
-            content += `
-                <div class="popup-field">
-                    <div class="popup-label">${__('Skip Auto Attendance')}</div>
-                    <div class="popup-value"><i class="fa fa-check text-warning"></i></div>
-                </div>
-            `;
-        }
-        */
+        let classc = (12 / columns);
+        content += `
+            <div class="form-column col-sm-${classc}">
+        `;  
 
         // Add optional fields if they exist
         for (let inf of docm.info) {
-            let dato = props[inf.field];
+            if (inf.field == "Column Break") {
+                content += `
+                    </div>
+                    <div class="form-column col-sm-${classc}">
+                `;
+                continue;
+            }
+            let field = frappe.meta.get_docfield(docm.document, inf.field);
             let vlabel = inf.label || " ";
             let vstyle = inf.additional_style? ('style="' + inf.additional_style + '"') : "";
-            if (dato) {
-                content += `
-                    <div class="popup-field" ${vstyle}>
-                        <div class="popup-label">${__(vlabel)}</div>
-                        <div class="popup-value" ${vstyle}>${dato}</div>
-                    </div>
-                `;
+            
+            if (field.fieldtype == "Table") {
+                
+                let record = await frappe.db.get_doc(docm.document, props.name);
+                if (record) {
+                    let lrecords = applyFilters(record[inf.field], inf.filters);
+                    if (lrecords && lrecords.length > 0) {
+                        content += `
+                        <div class="popup-field" ${vstyle}>
+                            <div class="popup-label">${__(vlabel)}</div>
+                            `;
+                        for (let i = 0; i < inf.rows; i++) {
+                            content += `
+                                <div class="popup-value" ${vstyle}>${lrecords[i][inf.table_field]}</div>
+                                `;
+                        }
+                        content += `
+                        </div>
+                        `;
+
+                    }
+                    
+                }
+            } else {
+                let dato = props[inf.field];
+                if (dato) {
+                    if  (field.fieldtype == "Attach Image") {
+                        content += `
+                        <img class="sidebar-image" ${vstyle} src="${dato}"></img>
+                        `;
+                    } else {
+                        content += `
+                            <div class="popup-field" ${vstyle}>
+                                <div class="popup-label">${__(vlabel)}</div>
+                                <div class="popup-value" ${vstyle}>${dato}</div>
+                            </div>
+                        `;
+                    }
+                }
             }
 
         }
+
         // Add links
         content += `
-                <div class="popup-separator"></div>
+                    </div>
+                </div>
                 
                 <div class="popup-links">
                     <a href="/app/${props.doctype}/${props.name}" target="_blank" class="primary-link">
                         <i class="fa fa-external-link"></i> ${__('View Record')}
                     </a>
         `;
-
-        /*
-        if (props.employee) {
-            content += `
-                    <a href="/app/employee/${props.employee}" target="_blank" class="secondary-link">
-                        <i class="fa fa-user"></i> ${__('View Employee Profile')}
-                    </a>
-            `;
-        }
-        */
 
         content += `
                 </div>
@@ -332,3 +332,30 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         }
     }
 };
+
+function applyFilters(array, filters) {
+    if (!filters || filters.length === 0) {
+        return array;  
+    }
+
+    return array.filter(row => {
+        return filters.every(f => {
+            let [campo, operador, valor] = f;
+            let actual = row[campo];
+
+            switch (operador) {
+                case "=":  return actual == valor;
+                case "!=": return actual != valor;
+                case ">":  return actual > valor;
+                case "<":  return actual < valor;
+                case ">=": return actual >= valor;
+                case "<=": return actual <= valor;
+                case "in": return Array.isArray(valor) && valor.includes(actual);
+                case "not in": return Array.isArray(valor) && !valor.includes(actual);
+                case "like": return actual && actual.toString().includes(valor.replace(/%/g, ""));
+                case "not like": return actual && !actual.toString().includes(valor.replace(/%/g, ""));
+                default: return true; 
+            }
+        });
+    });
+}

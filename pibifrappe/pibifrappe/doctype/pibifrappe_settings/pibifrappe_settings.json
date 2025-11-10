@@ -10,6 +10,9 @@
   "ssd_list_view_button",
   "ssd_sidebar_menu",
   "changes_in_standard_views_section",
+  "csv_view_link",
+  "csv_create_link",
+  "csv_view_list_record",
   "csv_report_view",
   "new_common_functionality_section",
   "ncf_multiconnection",
@@ -468,12 +471,30 @@
   {
    "fieldname": "section_break_ssab",
    "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_view_link",
+   "fieldtype": "Check",
+   "label": "View link in right panel"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_create_link",
+   "fieldtype": "Check",
+   "label": "Create new link in right panel"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_view_list_record",
+   "fieldtype": "Check",
+   "label": "View records from the list view in the right panel"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-11-06 10:24:08.057318",
+ "modified": "2025-11-09 14:02:52.398391",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",
