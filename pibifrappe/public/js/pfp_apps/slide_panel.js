@@ -11,6 +11,8 @@ pfp_apps.slide_panel = {
   navbarHeight: 48, // Default fallback
   activeElement: null, // DJF In source window
   pinSourcePageButton: null, //DJF pin url in source window
+  iframeElementAttach: null, //DJF only view file attch
+  iframeContainer: null, //DJF 2 iframe in the same space
 
   getNavbarHeight() {
     // Try to get the actual navbar height
@@ -42,6 +44,7 @@ pfp_apps.slide_panel = {
       this.curtainElement = existingCurtain;
       this.overlayElement = existingOverlay;
       this.iframeElement = this.curtainElement.querySelector('#apps-curtain-iframe');
+      this.iframeElementAttach = this.curtainElement.querySelector('#apps-curtain-iframe-attach');
       this.closeButton = this.curtainElement.querySelector('#apps-close-curtain');
       this.expandButton = this.curtainElement.querySelector('#apps-expand-curtain');
       this.fullPageButton = this.curtainElement.querySelector('#apps-fullpage-curtain');
@@ -57,8 +60,10 @@ pfp_apps.slide_panel = {
     // Attach event listeners (idempotent)
     this.attachEventListeners();
 
-    // DJF A single opening
+    // DJF A single opening initial
     this.openIframe();
+    this.openWithUrl("/app", "");
+    this.close();
   },
 
   injectCurtainStyles() {
@@ -93,6 +98,30 @@ pfp_apps.slide_panel = {
         display: flex;
         gap: 8px;
         align-items: center;
+      }
+
+      .iframe-container {
+        flex: 1 1 auto; 
+        display: grid;
+        grid-template-areas: "iframe";
+        position: relative; 
+        min-height: 0; 
+      }
+      .iframe-container > .stacked-iframe {
+        grid-area: iframe;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        box-sizing: border-box;
+        opacity: 0;
+        pointer-events: none;  
+        transform: translateZ(0); 
+        transition: opacity .18s ease;
+      }
+      .iframe-container > .stacked-iframe.active {
+        opacity: 1;
+        pointer-events: auto;
+        z-index: 2;
       }
 
       #apps-expand-curtain,
@@ -162,6 +191,14 @@ pfp_apps.slide_panel = {
           transition: none;
         }
       }
+      @media (max-width: 991.98px) {
+        #apps-expand-curtain, 
+        #apps-fullpage-curtain,
+        .apps-curtain-expand-btn,
+        .apps-curtain-fullpage-btn {
+          display: none;
+        }
+      }
     `;
 
     document.head.appendChild(style);
@@ -200,14 +237,26 @@ pfp_apps.slide_panel = {
     // Create iframe
     this.iframeElement = document.createElement('iframe');
     this.iframeElement.id = 'apps-curtain-iframe';
-    this.iframeElement.className = 'apps-curtain-iframe';
-    //this.iframeElement.src = 'about:blank';
-    this.iframeElement.src = '/app';
+    this.iframeElement.className = 'apps-curtain-iframe stacked-iframe active';
+    this.iframeElement.src = 'about:blank';
     this.iframeElement.title = 'DocType Content';
 
+    // Create iframe attach
+    this.iframeElementAttach = document.createElement('iframe');
+    this.iframeElementAttach.id = 'apps-curtain-iframe-attach';
+    this.iframeElementAttach.className = 'apps-curtain-iframe stacked-iframe';
+    this.iframeElementAttach.src = 'about:blank';
+    this.iframeElementAttach.title = 'View File';
+
     // Assemble curtain
+    this.iframeContainer = document.createElement('div');
+    this.iframeContainer.id = 'apps-iframe-container';
+    this.iframeContainer.className = 'iframe-container';
+
     this.curtainElement.appendChild(curtainHeader);
-    this.curtainElement.appendChild(this.iframeElement);
+    this.curtainElement.appendChild(this.iframeContainer);
+    this.iframeContainer.appendChild(this.iframeElement);
+    this.iframeContainer.appendChild(this.iframeElementAttach);
 
     // Get button references
     this.closeButton = curtainHeader.querySelector('#apps-close-curtain');
@@ -226,6 +275,10 @@ pfp_apps.slide_panel = {
     this.iframeElement.addEventListener('load', () => {
       this.onIframeLoad();
     });
+    this.iframeElementAttach.addEventListener('load', () => {
+      this.onIframeAttachLoad();
+    });
+
   },
 
   applyCurtainStyles() {
@@ -267,6 +320,14 @@ pfp_apps.slide_panel = {
 
     // Iframe styles
     Object.assign(this.iframeElement.style, {
+      flex: '1',
+      width: '100%',
+      border: 'none',
+      background: '#fff',
+      opacity: '0',
+      transition: 'opacity 0.3s ease'
+    });
+    Object.assign(this.iframeElementAttach.style, {
       flex: '1',
       width: '100%',
       border: 'none',
@@ -366,39 +427,100 @@ pfp_apps.slide_panel = {
     const listUrl = `/app/list/${encodeURIComponent(doctypeName)}`;
     this.openWithUrl(listUrl, __(doctypeName));
   },
+  set_toptitle(toptitle=""){
+    if (!this.curtainElement || !this.iframeElement) {
+      console.error('Curtain not initialized');
+      return;
+    }
+    // Update title
+    let titleElement = this.curtainElement.querySelector('#appsCurtainTitle');
+    if (titleElement) {
+      titleElement.textContent = toptitle;
+      if (toptitle == "" && this.iframeElement ) {
+        let docif = this.iframeElement.contentDocument || this.iframeElement.contentWindow.document;
+        if (docif) {
+          let origen = docif.getElementById('navbar-breadcrumbs');
+          if (origen ) {
+            let partes = Array.from(origen.children)
+              .map(el => el.textContent.trim())
+              .filter(Boolean); 
 
-  openWithUrl(url, title, active=null) {
+            titleElement.textContent = partes.slice(0, -1).join(' - ');
+          }
+        }
+      }
+    }
+  },
+  showIframe(which) {
+    if (which === 'main') {
+      this.iframeElement.classList.add('active');
+      this.iframeElementAttach.classList.remove('active');
+      this.iframeElementAttach.setAttribute('aria-hidden', 'true');
+      this.iframeElement.removeAttribute('aria-hidden');
+      this.iframeElement.style.visibility = 'visible';
+      this.pinSourcePageButton.style.visibility = 'visible';
+    } else {
+      this.iframeElementAttach.classList.add('active');
+      this.iframeElement.classList.remove('active');
+      this.iframeElement.setAttribute('aria-hidden', 'true');
+      this.iframeElementAttach.removeAttribute('aria-hidden');
+      this.iframeElementAttach.style.visibility = 'visible';
+      this.pinSourcePageButton.style.visibility = 'hidden';
+    }
+    this.overlayElement.style.opacity = '1';
+    this.overlayElement.style.visibility = 'visible';
+    this.overlayElement.style.pointerEvents = 'auto';
+    this.curtainElement.style.right = '0';
+    if (window.innerWidth <= 991.98 && !this.isMaximized) { this.toggleMaximize(); }
+  },
+  openWithUrl(url, toptitle="", active=null) {
     this.activeElement = active;
     if (!this.curtainElement || !this.iframeElement) {
       console.error('Curtain not initialized');
       return;
     }
-    document.body.style.overflow = 'hidden';
-    // Update title
-    const titleElement = this.curtainElement.querySelector('#appsCurtainTitle');
-    if (titleElement) {
-      titleElement.textContent = title;
-    }
-    const iframe = this.iframeElement;
-    
-    if (iframe.contentWindow.frappe && iframe.contentWindow.frappe._custom) {
-      // DJF Change URL without reloading Frappe
-      iframe.contentWindow.frappe._custom.original_set_route(url);
+
+    // Open attacment
+    if (!Array.isArray(url) && url.includes("/files/") && this.iframeElementAttach ) {
+      this.iframeElementAttach.src = url;
+      let loaded = false;
+      this.iframeElementAttach.onload = () => {
+        loaded = true;
+        this.set_toptitle(toptitle);
+        document.body.style.overflow = 'hidden';
+        this.showIframe('attach');
+      }
+      this.iframeElementAttach.onerror = () => {
+        this.close();
+      };
       setTimeout(() => {
-        iframe.style.visibility = 'visible';
-      }, 200);
+        if (!loaded) {
+          this.close();
+        }
+      }, 2500);
+
     } else {
-      // DJF First Frappe load in iframe
-      iframe.src = url;
-      iframe.addEventListener('load', () => {
-        iframe.style.visibility = 'visible';
-      });
+      document.body.style.overflow = 'hidden';
+      const iframe = this.iframeElement;
+      if (iframe.contentWindow.frappe && iframe.contentWindow.frappe._custom) {
+        console.log("original_set_route cambio");
+        // DJF Change URL without reloading Frappe
+        iframe.contentWindow.frappe._custom.original_set_route(url);
+        iframe.contentWindow.frappe.after_ajax(() => {
+          setTimeout(() => {
+            //iframe.style.visibility = 'visible';
+            this.showIframe('main');
+            this.set_toptitle(toptitle);
+          }, 300);
+        });
+
+      } else {
+        console.log("SRC cambio");
+        // DJF First Frappe load in iframe
+        iframe.src = url;
+      }
+      iframe.setAttribute('data-loaded-url', url);
     }
-    iframe.setAttribute('data-loaded-url', url);
-    this.overlayElement.style.opacity = '1';
-    this.overlayElement.style.visibility = 'visible';
-    this.overlayElement.style.pointerEvents = 'auto';
-    this.curtainElement.style.right = '0';
     
   },
 
@@ -460,6 +582,11 @@ pfp_apps.slide_panel = {
     this.overlayElement.style.opacity = '0';
     this.overlayElement.style.visibility = 'hidden';
     this.overlayElement.style.pointerEvents = 'none';
+    document.body.style.overflow = 'initial';
+
+    // Restore: 60% width
+    if (this.isMaximized) { this.toggleMaximize(); }
+
 
     // Slide out curtain
     this.curtainElement.style.right = '-60%';
@@ -474,6 +601,9 @@ pfp_apps.slide_panel = {
     }
     if (this.iframeElement) {
       this.iframeElement.style.visibility = 'hidden';
+    }
+    if (this.iframeElementAttach) {
+      this.iframeElementAttach.style.visibility = 'hidden';
     }
   },
 
@@ -561,6 +691,12 @@ pfp_apps.slide_panel = {
 
     // Set up navigation handling
     this.setupIframeNavigation();
+  },
+  onIframeAttachLoad() {
+    // Fade in the iframe
+    setTimeout(() => {
+      this.iframeElementAttach.style.opacity = '1';
+    }, 100);
   },
 
   injectStylesBeforeRender() {

@@ -1,6 +1,7 @@
 frappe.provide('frappe._custom');
 const original_set_route = frappe.set_route;
 frappe._custom.original_set_route = original_set_route;
+const isInIframe = window.self !== window.top;
 
 // Small screen devices - Horizontal scroll in list view
 if (frappe.boot.pfp_settings.ssd_list_view == 1) {
@@ -91,11 +92,15 @@ if (window.innerWidth <= 991.98 ) {
 
 // Changes in standard views and new common functionality
 
-// Changes in standard views - Open Link in PC
-if ( window.innerWidth > 991.98) {
-    if (frappe.boot.pfp_settings.csv_view_link == 1 || frappe.boot.pfp_settings.csv_create_link == 1 || 
-        frappe.boot.pfp_settings.csv_view_list_record == 1 
-    ) {
+// Changes in standard views - Open Link in PC and/or MOBILE
+if ( (window.innerWidth > 991.98 && (frappe.boot.pfp_settings.csv_view_link == 1 || frappe.boot.pfp_settings.csv_create_link == 1 || 
+        frappe.boot.pfp_settings.csv_view_list_record == 1 )) || 
+    (window.innerWidth <= 991.98 && (frappe.boot.pfp_settings.csv_view_link_mom == 1 || frappe.boot.pfp_settings.csv_create_link_mob == 1 || 
+        frappe.boot.pfp_settings.csv_view_list_record_mob == 1 
+    )) ) {
+
+    // Prevent it from entering a loop of creating successive nested iframes    
+    if ( !isInIframe) {
         frappe.require(['/assets/pibifrappe/js/pfp_apps/slide_panel.js'], function() {
             setTimeout(() => {
                 const pfp_apps = frappe.pfp_apps || window.pfp_apps ;
@@ -105,14 +110,16 @@ if ( window.innerWidth > 991.98) {
             }, 0);
             
         });
-        
-        frappe.set_route = function (...args) {
-            const prev_route = frappe.router.current_route || [];
-            const pfp_apps = frappe.pfp_apps || window.pfp_apps ;
-            const slugify = str => str.toLowerCase().replace(/\s+/g, '-');
-            let active = document.activeElement;
+    }
+    
+    frappe.set_route = function (...args) {
+        const prev_route = frappe.router.current_route || [];
+        const pfp_apps = frappe.pfp_apps || window.pfp_apps ;
+        const slugify = str => str.toLowerCase().replace(/\s+/g, '-');
+        let active = document.activeElement;
 
-            if  (typeof pfp_apps != 'undefined' &&  args[0] != 'iframe' &&
+        if (!isInIframe) {
+            if  (typeof pfp_apps != 'undefined' && 
                 (( frappe.boot.pfp_settings.csv_view_link == 1 && prev_route[0] === "Form" &&
                     !prev_route[2].startsWith("new-")  && 
                 args && args[0] && typeof args[0] === "string" && args[0].slice(0, 5) === "/app/" &&
@@ -124,7 +131,8 @@ if ( window.innerWidth > 991.98) {
                 ) ||
                 (frappe.boot.pfp_settings.csv_view_list_record == 1 && prev_route[0] === "List" &&
                     args && args[0] && typeof args[0] === "string" && args[0].slice(0, 5) === "/app/" &&
-                    args[0].split("/").length - 1 === 3 ) )
+                    args[0].split("/").length - 1 === 3 ) ||
+                (args && args[0] && typeof args[0] === "string" && args[0].includes("/files/")))
                 ) {
                 
                 let url = !args[2] ? args[0] : `/app/${slugify(args[1])}/${slugify(args[2])}` ;
@@ -165,8 +173,11 @@ if ( window.innerWidth > 991.98) {
             } else {
                 return original_set_route.apply(this, args);
             }
-        };
-    }
+        } else {
+            return original_set_route.apply(this, args);
+        }
+    };
+    
 }
 
 frappe.router.on("change", () => {
@@ -228,6 +239,51 @@ frappe.router.on("change", () => {
 
     // List view not in new record
     if ( vrun && vrun.length > 2 && vrun[0] === "Form" && !vrun[2].startsWith("new") ) {  
+        // Intervene in access to attachments and change the title in internal navigation within the iframe
+        frappe.after_ajax(() => {
+            if (!isInIframe) {
+                // Changes in standard views - Open Attachment in PC and/or MOBILE
+                if ((window.innerWidth > 991.98 && frappe.boot.pfp_settings.csv_view_attach == 1) ||
+                (window.innerWidth <= 991.98 && frappe.boot.pfp_settings.csv_view_attach_mob == 1)) { 
+                    setTimeout(() => {
+                        document.addEventListener('click', function (e) {
+                            const target = e.target.closest('ul.sidebar-menu.form-attachments a span');
+                            if (target) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                e.stopImmediatePropagation();
+
+                                const onclickAttr = target.getAttribute('onclick');
+                                if (!onclickAttr) return;
+
+                                const match = onclickAttr.match(/window\.open\('([^']+)'/);
+                                if (!match) return;
+
+                                const fileUrl = match[1];
+                                console.log("Interceptado (captura global):", fileUrl);
+                                const pfp_apps = frappe.pfp_apps || window.pfp_apps ;
+                                pfp_apps.slide_panel.openWithUrl(fileUrl, target.textContent);
+                            }
+                        }, true);
+                    }, 1000);
+                }
+            } else {
+                setTimeout(() => {
+                    let titleElement = window.top.document.querySelector('#appsCurtainTitle');
+                    if (titleElement) {
+                        let origen = window.self.document.getElementById('navbar-breadcrumbs');
+                        if (origen ) {
+                            let partes = Array.from(origen.children)
+                            .map(el => el.textContent.trim())
+                            .filter(Boolean); 
+
+                            titleElement.textContent = partes.slice(0, -1).join(' - ');
+                        }  
+                    } 
+                }, 1000);
+            }
+        });
+        
 
         // New common functionality - Multiconnection for DocTypes with multiple links to another
         if (frappe.boot.pfp_settings.ncf_multiconnection == 1) {
@@ -355,7 +411,7 @@ frappe.router.on("change", () => {
             callback: function(r) {
                 if (!r.exc && r.message && r.message == 1 ) {
                     frappe.after_ajax(() => {
-                        const frm = cur_frm;
+                        const frm = cur_frm ;
                         if (frm && frm.page) {
                             frm.page.add_action_item(__('Import .eml'), () => {
                                 let dialog = new frappe.ui.Dialog({

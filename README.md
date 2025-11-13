@@ -4,6 +4,8 @@ PibiCo extensions for Frappe can be enabled in the settings.
 
 - This application enables framework improvements related to navigation and presentation, as well as extending the functionality of the main Frappe V15 modules.
 
+- Improves navigation and user experience by enabling a right-hand panel to display or create linked records without changing the current view.
+
 - Allows you to import the typical pibiCo configuration for Spanish clients.
 
 - Completes the Spanish translation of Frappe.

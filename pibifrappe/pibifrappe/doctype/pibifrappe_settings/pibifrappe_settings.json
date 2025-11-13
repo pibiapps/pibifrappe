@@ -13,7 +13,13 @@
   "csv_view_link",
   "csv_create_link",
   "csv_view_list_record",
+  "csv_view_attach",
   "csv_report_view",
+  "column_break_lvzc",
+  "csv_view_link_mob",
+  "csv_create_link_mob",
+  "csv_view_list_record_mob",
+  "csv_view_attach_mob",
   "new_common_functionality_section",
   "ncf_multiconnection",
   "ncf_import_eml",
@@ -476,25 +482,59 @@
    "default": "1",
    "fieldname": "csv_view_link",
    "fieldtype": "Check",
-   "label": "View link in right panel"
+   "label": "PC View link in right panel"
   },
   {
    "default": "1",
    "fieldname": "csv_create_link",
    "fieldtype": "Check",
-   "label": "Create new link in right panel"
+   "label": "PC Create new link in right panel"
   },
   {
    "default": "1",
    "fieldname": "csv_view_list_record",
    "fieldtype": "Check",
-   "label": "View records from the list view in the right panel"
+   "label": "PC View records from the list view in the right panel"
+  },
+  {
+   "fieldname": "column_break_lvzc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_view_link_mob",
+   "fieldtype": "Check",
+   "label": "MOBILE View link in right panel Copy"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_create_link_mob",
+   "fieldtype": "Check",
+   "label": "MOBILE Create new link in right panel"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_view_list_record_mob",
+   "fieldtype": "Check",
+   "label": "MOBILE View records from the list view in the right panel"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_view_attach",
+   "fieldtype": "Check",
+   "label": "PC See attachment in the right panel"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_view_attach_mob",
+   "fieldtype": "Check",
+   "label": "MOBILE See attachment in the right panel"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-11-09 14:02:52.398391",
+ "modified": "2025-11-13 10:30:10.734060",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",
