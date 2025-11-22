@@ -1,0 +1,53 @@
+[
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.code == \"Contact's email in an address\"",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "pibiFrappe Complex Notification",
+  "enabled": 1,
+  "event": "New",
+  "is_standard": 0,
+  "message": "{{ doc.default_message }}\n\n<p style=\"color:blue\">Personalized message using pibiFrappe tools</p>\n{% set data = doc.source_document | pfp_json_loads %}\n<br>\n<h1>Data originating from the complex algorithm of your script: {{ data.address_title }}</h1>",
+  "message_type": "Markdown",
+  "method": null,
+  "modified": "2025-11-22 17:47:24.817537",
+  "module": null,
+  "name": "pibiFrappe Complex Notification Example",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "pibiFrappe Complex Notification Example",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "recipient_email",
+    "receiver_by_role": null
+   },
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "pibiFrappe Complex Notification Example",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "other_recipients",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": null,
+  "sender_email": null,
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "{{ doc.subject }}",
+  "value_changed": null
+ }
+]

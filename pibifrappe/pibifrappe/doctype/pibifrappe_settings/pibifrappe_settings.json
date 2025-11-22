@@ -14,12 +14,15 @@
   "csv_create_link",
   "csv_view_list_record",
   "csv_view_attach",
-  "csv_report_view",
   "column_break_lvzc",
   "csv_view_link_mob",
   "csv_create_link_mob",
   "csv_view_list_record_mob",
   "csv_view_attach_mob",
+  "section_break_serb",
+  "csv_report_view",
+  "csv_main_menu_form",
+  "csv_main_menu_list",
   "new_common_functionality_section",
   "ncf_multiconnection",
   "ncf_import_eml",
@@ -529,12 +532,28 @@
    "fieldname": "csv_view_attach_mob",
    "fieldtype": "Check",
    "label": "MOBILE See attachment in the right panel"
+  },
+  {
+   "fieldname": "section_break_serb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_main_menu_form",
+   "fieldtype": "Check",
+   "label": "Allow access to the main menu in forms"
+  },
+  {
+   "default": "1",
+   "fieldname": "csv_main_menu_list",
+   "fieldtype": "Check",
+   "label": "Allow access to the main menu in lists"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-11-13 10:30:10.734060",
+ "modified": "2025-11-14 14:16:10.516937",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

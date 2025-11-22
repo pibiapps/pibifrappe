@@ -503,7 +503,6 @@ pfp_apps.slide_panel = {
       document.body.style.overflow = 'hidden';
       const iframe = this.iframeElement;
       if (iframe.contentWindow.frappe && iframe.contentWindow.frappe._custom) {
-        console.log("original_set_route cambio");
         // DJF Change URL without reloading Frappe
         iframe.contentWindow.frappe._custom.original_set_route(url);
         iframe.contentWindow.frappe.after_ajax(() => {
@@ -515,7 +514,6 @@ pfp_apps.slide_panel = {
         });
 
       } else {
-        console.log("SRC cambio");
         // DJF First Frappe load in iframe
         iframe.src = url;
       }

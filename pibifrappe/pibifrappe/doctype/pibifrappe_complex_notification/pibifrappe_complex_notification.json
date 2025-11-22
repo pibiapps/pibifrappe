@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-11-22 10:39:19.379203",
+ "description": "This DocType records that an event or incident has occurred, the detection of which requires a complex algorithm.\n\n1. A script with this algorithm must exist to record it.\n\n2. You must also create a record in Notification for this Document Type and set Send Alert On to \"New\" and Condition: \ndoc.code == \"Include the code you are using in your script for that event\"\nYou can directly assign {{ doc.subject }} and {{ doc.default_message }} as the values \u200b\u200bfor those fields in Notification.\n\n",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "code",
+  "recipient_email",
+  "other_recipients",
+  "subject",
+  "default_message",
+  "link_document",
+  "source_document"
+ ],
+ "fields": [
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "recipient_email",
+   "fieldtype": "Data",
+   "label": "Recipient Email",
+   "options": "Email",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "other_recipients",
+   "fieldtype": "Small Text",
+   "label": "Other Recipients",
+   "options": "Email",
+   "permlevel": 1
+  },
+  {
+   "default": "{}",
+   "fieldname": "source_document",
+   "fieldtype": "JSON",
+   "label": "Source document",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "default_message",
+   "fieldtype": "Small Text",
+   "label": "Default Message",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "link_document",
+   "fieldtype": "Data",
+   "label": "Link Document"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-22 11:23:07.925904",
+ "modified_by": "Administrator",
+ "module": "pibiFrappe",
+ "name": "pibiFrappe Complex Notification",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "All",
+   "select": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

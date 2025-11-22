@@ -2,6 +2,9 @@ frappe.provide('frappe._custom');
 const original_set_route = frappe.set_route;
 frappe._custom.original_set_route = original_set_route;
 const isInIframe = window.self !== window.top;
+window.pfp_main_menu = null;
+window.pfp_main_menu_sw = null;
+let ws = null;
 
 // Small screen devices - Horizontal scroll in list view
 if (frappe.boot.pfp_settings.ssd_list_view == 1) {
@@ -237,11 +240,28 @@ frappe.router.on("change", () => {
         }
     }
 
-    // List view not in new record
+    // View Manin Menu List
+    if ( vrun && vrun.length > 2 && (vrun[0] === "List" || vrun[0] === "Report")) {  
+        frappe.after_ajax(() => {
+            if (!isInIframe) {
+                if (frappe.boot.pfp_settings.csv_main_menu_list == 1) {
+                    build_main_menu('list');
+                }
+            }
+        });
+    }
+
+    // Form view not in new record
     if ( vrun && vrun.length > 2 && vrun[0] === "Form" && !vrun[2].startsWith("new") ) {  
+        // View Manin Menu in Form
+        // and 
         // Intervene in access to attachments and change the title in internal navigation within the iframe
         frappe.after_ajax(() => {
             if (!isInIframe) {
+                if (frappe.boot.pfp_settings.csv_main_menu_form == 1) {
+                    build_main_menu('form');
+                }
+
                 // Changes in standard views - Open Attachment in PC and/or MOBILE
                 if ((window.innerWidth > 991.98 && frappe.boot.pfp_settings.csv_view_attach == 1) ||
                 (window.innerWidth <= 991.98 && frappe.boot.pfp_settings.csv_view_attach_mob == 1)) { 
@@ -723,3 +743,80 @@ frappe.router.on("change", () => {
         });
     }
 });
+
+function build_main_menu(context) {
+    
+    if (!window.pfp_main_menu) {
+        // Starting from the current clone, a fictitious wapper is used to build a page 
+        // containing the sidebar of the desktop's main page.
+        const $container = $(cur_page.container);
+        const $ghostWrapper = $container.clone(true, true);
+        ws = new frappe.views.Workspace($ghostWrapper);
+        $($ghostWrapper).bind("show", function () {
+            ws.show();
+        });
+    }
+    const delay = window.pfp_main_menu ? 1000 : 3500;
+
+    // It is necessary to wait until both pages are built before including 
+    // the main menu of the dummy wrapper on the current page.
+    setTimeout(() => { 
+        const lss = document.querySelector(`.${context}-sidebar`);
+        const newSide = document.createElement('div');
+
+        if (!window.pfp_main_menu) {
+            const newSw = document.createElement('div');
+            newSw.classList.add('custom-control');
+            newSw.classList.add('custom-switch');
+            newSw.style.setProperty('margin-top', '0', 'important');
+            newSw.innerHTML = `
+                <input type="checkbox" class="custom-control-input" id="mmSwitch" style="display: none;">
+                <label class="custom-control-label" for="mmSwitch">`+ __("Main Menu") + `</label>
+            `;
+            const newDiv = document.createElement('div');
+            newDiv.id = 'main_menu';
+            newDiv.style.display = 'none';
+            newDiv.appendChild(ws.sidebar[0]);
+            newDiv.querySelectorAll('.drag-handle').forEach(el => {
+                el.style.display = 'none';
+            });
+            newDiv.querySelectorAll('.dropdown-btn').forEach(el => {
+                el.style.display = 'none';
+            });
+            newDiv.querySelectorAll('.standard-sidebar-item').forEach(el => {
+                el.style.padding = '0 0';
+            });
+            newDiv.querySelectorAll('.sidebar-item-control').forEach(el => {
+                el.style.marginLeft = 'auto';
+            });
+            window.pfp_main_menu = newDiv;
+            window.pfp_main_menu_sw = newSw;
+        }
+       
+        newSide.id = 'this_menu';
+        while (lss.firstChild) {
+            newSide.appendChild(lss.firstChild);
+        }
+        
+        lss.prepend(newSide);
+        lss.prepend(window.pfp_main_menu);
+        lss.prepend(window.pfp_main_menu_sw);
+        if (document.getElementById('mmSwitch').checked){
+            window.pfp_main_menu.style.display = 'block';
+            newSide.style.display = 'none'; 
+        } else {
+            window.pfp_main_menu.style.display = 'none'; 
+            newSide.style.display = 'block'; 
+        }
+        
+        document.getElementById('mmSwitch').addEventListener('change', function() {
+            if (this.checked) {
+                window.pfp_main_menu.style.display = 'block';
+                newSide.style.display = 'none'; 
+            } else {
+                window.pfp_main_menu.style.display = 'none'; 
+                newSide.style.display = 'block'; 
+            }
+        });
+    }, delay);
+}

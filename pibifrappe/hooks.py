@@ -67,6 +67,12 @@ app_include_js = [
 # 	"methods": "pibifrappe.utils.jinja_methods",
 # 	"filters": "pibifrappe.utils.jinja_filters"
 # }
+jinja = {
+   "filters": [
+       "pibifrappe.pibifrappe.jinja.pfp_json_loads",
+       "pibifrappe.pibifrappe.jinja.pfp_isodatetime"
+   ]
+} 
 
 # Installation
 # ------------
@@ -244,6 +250,10 @@ fixtures = [
   {
     "dt": "Server Script",
     "filters": [["module", "in", ["pibiFrappe"]]]
+  },
+  {
+    "dt": "Notification",
+    "filters": [["name", "like", ("pibiFrappe%")]]
   }
 ]
 

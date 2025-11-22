@@ -409,3 +409,37 @@ def enqueue_backup_nc_ftp(forced_exec=False):
         forced_exec=forced_exec
     )
     return "Backup queued successfully."
+
+@frappe.whitelist()
+def send_complex_notification(code: str, recipient_email: str, subject: str, message: str, doc={}, user_group="", additional_data={}):
+    for field, value in doc.as_dict().items():
+        additional_data[field] = value
+    json_doc = frappe.render_template("{{ data | tojson }}", {"data": additional_data})
+    
+    usuarios_str = ""
+    if user_group and user_group != "":
+        usuarios_grupo = frappe.get_all(
+            "User Group Member",
+            filters={"parent": user_group},
+            fields=["user"]
+        )
+        
+        if usuarios_grupo: 
+            lista_usuarios_grupo = [u.user for u in usuarios_grupo]
+            usuarios_str = ", ".join(lista_usuarios_grupo)
+        
+    docref = doc.doctype.lower().replace(" ", "-")
+    notification = frappe.get_doc({
+        "doctype": "pibiFrappe Complex Notification",
+        "code": code,
+        "subject": subject,
+        "recipient_email": recipient_email,
+        "other_recipients": usuarios_str,
+        "default_message": message,
+        "link_document": f"/app/{docref}/{doc.name}",
+        "source_document": json_doc
+    })
+    
+    notification.insert(ignore_permissions=True)
+
+    return True
