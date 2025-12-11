@@ -443,3 +443,11 @@ def send_complex_notification(code: str, recipient_email: str, subject: str, mes
     notification.insert(ignore_permissions=True)
 
     return True
+
+@frappe.whitelist()
+def get_json_doc(doc={}, additional_data={}):
+    for field, value in doc.as_dict().items():
+        additional_data[field] = value
+    safe_data = frappe.parse_json(frappe.as_json(additional_data))
+    json_doc = frappe.render_template("{{ data | tojson }}", {"data": safe_data})
+    return json_doc
