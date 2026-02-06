@@ -481,7 +481,7 @@ frappe.router.on("change", () => {
             });
         }
 
-        // New common functionality - Import emails by uploading an eml file
+        // New common functionality - Import emails by uploading .eml or .msg files
         frappe.call({
             method: 'pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.is_included',
             args: {
@@ -489,82 +489,128 @@ frappe.router.on("change", () => {
                 'doctype': vrun[1]
             },
             callback: function(r) {
-                if (!r.exc && r.message && r.message == 1 ) {
+                if (!r.exc && r.message && r.message == 1) {
                     frappe.after_ajax(() => {
-                        const frm = cur_frm ;
+                        const frm = cur_frm;
                         if (frm && frm.page) {
-                            frm.page.add_action_item(__('Import .eml'), () => {
+                            frm.page.add_action_item(__('Import Email'), () => {
                                 let dialog = new frappe.ui.Dialog({
-                                title: __("Import .eml"),
-                                size: 'large',
-                                fields: [
-                                    {
-                                    fieldtype: 'Attach',
-                                    fieldname: 'eml_file',
-                                    label: __("Attach .eml"),
-                                    reqd: 1,
-                                    onchange: function() {
-                                        frappe.call({
-                                        method: 'pibifrappe.pibifrappe.utils.import_eml',
-                                        args: {
-                                            'eml_file': dialog.get_value('eml_file'),
-                                            'doctype': frm.doc.doctype,
-                                            'docname': frm.doc.name
-                                        },
-                                        callback: function(r) {
-                                            if (!r.exc) {
-                                            dialog.set_value('subject', r.message.subject);
-                                            dialog.set_value('from', r.message.from);
-                                            dialog.set_value('to', r.message.to);
-                                            dialog.set_value('cc', r.message.cc);
-                                            dialog.set_value('bcc', r.message.bcc);
-                                            dialog.set_value('date', r.message.date); 
-                                            dialog.set_value('body', r.message.body);
-                                            dialog.set_value('content', r.message.content);
+                                    title: __("Import Email (.eml / .msg)"),
+                                    size: 'large',
+                                    fields: [
+                                        {
+                                            fieldtype: 'Attach',
+                                            fieldname: 'email_file',
+                                            label: __("Attach email file (.eml or .msg)"),
+                                            reqd: 1,
+                                            onchange: function() {
+                                                const fileUrl = dialog.get_value('email_file');
+                                                if (!fileUrl) return;
 
-                                            dialog.get_field('subject').toggle(true);
-                                            dialog.get_field('from').toggle(true);
-                                            dialog.get_field('to').toggle(true);
-                                            dialog.get_field('cc').toggle(true);
-                                            dialog.get_field('bcc').toggle(true);
-                                            dialog.get_field('date').toggle(true);
-                                            dialog.get_field('body').toggle(true);
-                                            dialog.get_field('content').toggle(true);
-                                                    
+                                                const ext = fileUrl.split('.').pop().toLowerCase();
+                                                if (!['eml', 'msg'].includes(ext)) {
+                                                    frappe.msgprint(__("Please upload an .eml or .msg file."));
+                                                    dialog.set_value('email_file', '');
+                                                    return;
+                                                }
+
+                                                // Reset previous state
+                                                dialog.get_field('duplicate_warning').toggle(false);
+                                                dialog.get_field('attachment_info').toggle(false);
+
+                                                frappe.call({
+                                                    method: 'pibifrappe.pibifrappe.utils.import_email_file',
+                                                    args: {
+                                                        'email_file': fileUrl,
+                                                        'doctype': frm.doc.doctype,
+                                                        'docname': frm.doc.name
+                                                    },
+                                                    callback: function(r) {
+                                                        if (!r.exc && r.message) {
+                                                            const data = r.message;
+
+                                                            // Warn if duplicate email
+                                                            if (data.is_duplicate_email) {
+                                                                dialog.get_field('duplicate_warning').$wrapper.html(
+                                                                    '<div class="alert alert-warning" style="margin: 0;">' +
+                                                                    __("This email has already been imported to this record.") +
+                                                                    '</div>'
+                                                                );
+                                                                dialog.get_field('duplicate_warning').toggle(true);
+                                                            }
+
+                                                            // Show attachment info
+                                                            let info = [];
+                                                            if (data.attachments_saved > 0) {
+                                                                info.push(__("{0} attachment(s) saved", [data.attachments_saved]));
+                                                            }
+                                                            if (data.attachments_skipped > 0) {
+                                                                info.push(__("{0} duplicate(s) skipped", [data.attachments_skipped]));
+                                                            }
+                                                            if (info.length) {
+                                                                dialog.get_field('attachment_info').$wrapper.html(
+                                                                    '<div class="text-muted small" style="padding: 4px 0;">' +
+                                                                    info.join(' · ') + '</div>'
+                                                                );
+                                                                dialog.get_field('attachment_info').toggle(true);
+                                                            }
+
+                                                            dialog.set_value('subject', data.subject || '');
+                                                            dialog.set_value('from', data.from || '');
+                                                            dialog.set_value('to', data.to || '');
+                                                            dialog.set_value('cc', data.cc || '');
+                                                            dialog.set_value('bcc', data.bcc || '');
+                                                            dialog.set_value('date', data.date || '');
+                                                            dialog.set_value('body', data.body || '');
+                                                            dialog.set_value('content', data.content || '');
+                                                            dialog.set_value('from_email', data.from_email || '');
+                                                            dialog.set_value('message_id', data.message_id || '');
+                                                            dialog.set_value('in_reply_to', data.in_reply_to || '');
+
+                                                            ['subject', 'from', 'to', 'cc', 'bcc', 'date', 'body'].forEach(f => {
+                                                                dialog.get_field(f).toggle(true);
+                                                            });
+                                                        }
+                                                    }
+                                                });
                                             }
-                                        }
+                                        },
+                                        {fieldtype: 'HTML', fieldname: 'duplicate_warning', hidden: true},
+                                        {fieldtype: 'HTML', fieldname: 'attachment_info', hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'subject', label: __("Subject"), read_only: 1, hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'from', label: __("From"), read_only: 1, hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'to', label: __("To"), read_only: 1, hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'cc', label: __("CC"), read_only: 1, hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'bcc', label: __("BCC"), read_only: 1, hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'date', label: __("Date"), read_only: 1, hidden: true},
+                                        {fieldtype: 'HTML Editor', fieldname: 'body', label: __("Body"), hidden: true},
+                                        {fieldtype: 'Text Editor', fieldname: 'content', label: __("Content"), hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'from_email', hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'message_id', hidden: true},
+                                        {fieldtype: 'Data', fieldname: 'in_reply_to', hidden: true}
+                                    ],
+                                    primary_action_label: __("Import"),
+                                    primary_action(values) {
+                                        values.contact_doctype = frm.doctype;
+                                        values.contact = frm.docname;
+                                        values.contact_owner = frm.doc.owner;
+
+                                        frappe.call({
+                                            method: 'pibifrappe.pibifrappe.utils.create_communication',
+                                            args: {"args": values},
+                                            callback: function(r) {
+                                                if (!r.exc) {
+                                                    dialog.hide();
+                                                    frm.reload_doc();
+                                                    frappe.show_alert({
+                                                        message: __("Email imported successfully"),
+                                                        indicator: 'green'
+                                                    });
+                                                }
+                                            }
                                         });
                                     }
-                                    },
-                                    {fieldtype: 'Data', fieldname: 'subject', label: __("Subject"), hidden: true},
-                                    {fieldtype: 'Data', fieldname: 'from', label: __("From"), hidden: true},
-                                    {fieldtype: 'Data', fieldname: 'to', label: __("To"), hidden: true},
-                                    {fieldtype: 'Data', fieldname: 'cc', label: __("CC"), hidden: true},
-                                    {fieldtype: 'Data', fieldname: 'bcc', label: __("BCC"), hidden: true},
-                                    {fieldtype: 'Data', fieldname: 'date', label: __("Date"), hidden: true},
-                                    {fieldtype: 'HTML Editor', fieldname: 'body', label: __("Body")},
-                                    {fieldtype: 'Text Editor', fieldname: 'content', label: __("Content"), hidden: true}
-                                ],
-                                primary_action_label: __("Import"),
-                                primary_action(values) {
-                                    
-                                    values.contact_doctype = frm.doctype;  // Get the doctype of the parent form
-                                    values.contact = frm.docname;  // Get the docname of the parent form
-                                    values.contact_owner = frm.doc.owner;  // Get the owner of the parent form
-                                        
-                                    frappe.call({
-                                    method: 'pibifrappe.pibifrappe.utils.create_communication',
-                                    args: {"args": values},  // Pass values directly as a dictionary
-                                    callback: function(r) {
-                                        if (!r.exc) {
-                                            dialog.hide();
-                                            frm.reload_doc();
-                                        }
-                                    }
-                                    });
-                                }
                                 });
-
                                 dialog.show();
                             });
                         }
@@ -792,15 +838,49 @@ if (frappe.boot.pfp_settings.look_and_feel == 1) {
 }
 
 // Footer view
+function build_footer_html() {
+    const s = frappe.boot.pfp_settings;
+
+    // If custom HTML footer is enabled and provided, use it
+    if (s.footer_custom && s.html_footer_view && s.html_footer_view !== '') {
+        return s.html_footer_view;
+    }
+
+    // Build from structured fields
+    const entity = s.footer_copyright_entity || '';
+    const showIcon = s.footer_powered_by_icon;
+    const year = new Date().getFullYear();
+    const corpColor = s.color_corporate_light || '#4682b4';
+
+    let html = '<div class="row flex align-center justify-between" style="font-size: 9pt; padding-top: 10px;">';
+    html += '<div class="col-sm-4"></div>';
+
+    if (entity) {
+        html += `<div class="col-sm-4"><p class="centered">&copy; <span style="color: ${corpColor};"><b>${entity}</b>&nbsp;</span> ${year}</p></div>`;
+    } else {
+        html += '<div class="col-sm-4"></div>';
+    }
+
+    if (showIcon) {
+        html += '<div class="col-sm-4"><div style="text-align: right;"><span>Powered by</span> <img src="/assets/pibifrappe/images/pibico_icon.svg" style="max-width: 10% !important;"></div></div>';
+    } else {
+        html += '<div class="col-sm-4"></div>';
+    }
+
+    html += '</div>';
+    return html;
+}
+
 frappe.router.on("change", () => {
     vrun = frappe.get_route();
     if ( vrun && (vrun[0] === "Form" || vrun[0] === "List") ) {
-        frappe.after_ajax(() => { 
+        frappe.after_ajax(() => {
             // Warning: Do not use the CSS of this custom because the footer is in another scope and only assumes classes already defined
-            if (frappe.boot.pfp_settings.html_footer_view && frappe.boot.pfp_settings.html_footer_view != '') {
+            const footerHtml = build_footer_html();
+            if (footerHtml) {
                 const footer = document.querySelector('div.layout-footer.hide');
                 if (footer) {
-                    footer.innerHTML = frappe.boot.pfp_settings.html_footer_view ;
+                    footer.innerHTML = footerHtml;
                     footer.classList.remove('hide');
                 }
             }

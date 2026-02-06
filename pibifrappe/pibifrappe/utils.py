@@ -4,12 +4,14 @@
 import frappe
 import math
 import requests
+import hashlib
 
 from frappe.utils.file_manager import get_file_path, save_file
 from frappe import get_doc, _, msgprint, throw, enqueue
 from email import policy
 from email.parser import BytesParser
 from email.utils import parsedate_to_datetime
+from html import escape as html_escape
 import html2markdown
 import os
 import re
@@ -137,36 +139,78 @@ def haversine(lon1, lat1, lon2, lat2):
     # Distancia en metros entre dos coordenadas
     return R * c
 
-def save_attachment(attachment, doctype, docname):
+def decode_bytes(content):
+    """Decode bytes to string with multi-encoding fallback."""
+    if isinstance(content, str):
+        return content
+    for enc in ('utf-8', 'iso-8859-1', 'windows-1252', 'latin-1'):
+        try:
+            return content.decode(enc)
+        except (UnicodeDecodeError, AttributeError):
+            continue
+    return content.decode('utf-8', errors='replace')
+
+
+def save_attachment_dedup(attachment, doctype, docname):
+    """Save attachment with content-hash deduplication.
+    Returns dict with filename and duplicate flag, or None if no content."""
+    content = attachment.get('content')
+    if not content:
+        return None
+
+    content_hash = hashlib.md5(content).hexdigest()
+
+    existing = frappe.db.get_value("File", {
+        "content_hash": content_hash,
+        "attached_to_doctype": doctype,
+        "attached_to_name": docname
+    }, "name")
+
+    if existing:
+        return {"filename": attachment['filename'], "duplicate": True}
+
     file_doc = frappe.get_doc({
         'doctype': 'File',
         'file_name': attachment['filename'],
         'attached_to_doctype': doctype,
         'attached_to_name': docname,
         'is_private': 1,
-        'content': attachment['content'],
-        'content_type': attachment['content_type']
+        'content': content,
+        'content_type': attachment.get('content_type', 'application/octet-stream')
     })
     file_doc.insert(ignore_permissions=True)
+    return {"filename": attachment['filename'], "duplicate": False}
+
 
 def convert_date(date_str):
-    # Convert the date string into a datetime object
-    dt = parsedate_to_datetime(date_str)
+    """Convert various date string formats to YYYY-MM-DD."""
+    if not date_str:
+        return frappe.utils.today()
 
-    # Format the datetime object into the desired format
-    return dt.strftime('%Y-%m-%d')
+    date_str = str(date_str).strip()
 
-@frappe.whitelist()
-def import_eml(doctype, docname, eml_file):
-    # Extract filename from the eml_file url
-    filename = eml_file.split("/files/")[1]
-    # Get absolute file path
-    file_path = get_file_path(filename)
+    # Try ISO format (MSG dates: "2022-10-01 11:47:09.634718+02:00")
+    try:
+        dt = datetime.datetime.fromisoformat(date_str)
+        return dt.strftime('%Y-%m-%d')
+    except (ValueError, TypeError):
+        pass
 
+    # Try RFC 2822 format (EML dates: "Tue, 20 Jan 2026 07:34:32 +0000")
+    try:
+        dt = parsedate_to_datetime(date_str)
+        return dt.strftime('%Y-%m-%d')
+    except (ValueError, TypeError):
+        pass
+
+    return frappe.utils.today()
+
+
+def parse_eml(file_path):
+    """Parse .eml file and return structured email data."""
     with open(file_path, 'rb') as f:
         msg = BytesParser(policy=policy.default).parse(f)
 
-    # Extract headers
     subject = msg.get('Subject', '')
     from_ = msg.get('From', '')
     to_ = msg.get('To', '')
@@ -174,53 +218,270 @@ def import_eml(doctype, docname, eml_file):
     bcc = msg.get('BCC', '')
     date_ = msg.get('Date', '')
 
-    # Body and attachments
-    attachments = []
-    # Use get_body method to get the most appropriate part of the message
+    raw_mid = msg.get('Message-ID', '')
+    message_id = raw_mid.strip().strip('<>') if raw_mid else ''
+    raw_irt = msg.get('In-Reply-To', '')
+    in_reply_to = raw_irt.strip().strip('<>') if raw_irt else ''
+
+    # Body extraction
+    body = ''
     body_part = msg.get_body(preferencelist=('html', 'plain'))
+    if body_part:
+        if body_part.get_content_type() == 'text/plain':
+            text = body_part.get_content()
+            body = '<pre style="white-space: pre-wrap; font-family: inherit;">{}</pre>'.format(
+                html_escape(text)
+            )
+        else:
+            body = body_part.get_content()
 
-    if body_part.get_content_type() == 'text/plain':
-        # Convert plain text to HTML
-        body = '<p>{}</p>'.format(escape(body_part.get_content()))
-    else:
-        body = body_part.get_content()
+    # Extract attachments (skip inline images)
+    attachments = []
+    if msg.is_multipart():
+        for part in msg.iter_parts():
+            filename = part.get_filename()
+            if not filename:
+                continue
 
-    for part in msg.iter_parts():
-        if part.get_filename():
-            # This part is an attachment
-            attachment = {
-                'filename': part.get_filename(),
-                'content': part.get_payload(decode=True),
-                'content_type': part.get_content_type()
-            }
-            attachments.append(attachment)
-            # Save the attachment as a File document
-            save_attachment(attachment, doctype, docname)
+            content_disposition = str(part.get('Content-Disposition', ''))
+            content_type = part.get_content_type()
 
-    content = html2markdown.convert(body)
+            # Skip inline images (email signatures, embedded images)
+            if 'inline' in content_disposition and content_type.startswith('image/'):
+                continue
+
+            payload = part.get_payload(decode=True)
+            if payload:
+                attachments.append({
+                    'filename': filename,
+                    'content': payload,
+                    'content_type': content_type
+                })
+
+    content = html2markdown.convert(body) if body else ''
+
+    # Extract email address from From header
+    _, from_email = extract_email_address(from_)
+
     return {
         'subject': subject,
         'from': from_,
+        'from_email': from_email,
         'to': to_,
         'cc': cc,
         'bcc': bcc,
         'date': date_,
-        'attachments': attachments,
-        'body': body,  # Now always HTML
-        'content': content
+        'body': body,
+        'content': content,
+        'message_id': message_id,
+        'in_reply_to': in_reply_to,
+        'attachments': attachments
     }
+
+
+def clean_msg_str(value):
+    """Strip null bytes and whitespace from MSG string fields."""
+    if not value:
+        return ''
+    return str(value).replace('\x00', '').strip()
+
+
+def extract_email_address(raw):
+    """Extract email from 'Display Name <email>' format.
+    Returns (display_name, email) tuple."""
+    if not raw:
+        return ('', '')
+    raw = clean_msg_str(raw)
+    match = re.search(r'<([^>]+)>', raw)
+    if match:
+        email = match.group(1).strip()
+        name = raw[:match.start()].strip().strip('"')
+        return (name, email)
+    # Check if the raw string itself looks like an email
+    if '@' in raw:
+        return ('', raw)
+    return (raw, '')
+
+
+def format_sender(raw):
+    """Format sender string for Communication.
+    Returns 'name <email>' if both present, or just what's available."""
+    name, email = extract_email_address(raw)
+    if name and email:
+        return f'{name} <{email}>'
+    if email:
+        return email
+    return name
+
+
+def parse_msg(file_path):
+    """Parse Microsoft Outlook .msg file and return structured email data."""
+    import extract_msg
+
+    with extract_msg.Message(file_path) as msg:
+        subject = clean_msg_str(msg.subject)
+        sender = clean_msg_str(msg.sender)
+        to = clean_msg_str(msg.to)
+        cc = clean_msg_str(msg.cc)
+        bcc = clean_msg_str(getattr(msg, 'bcc', ''))
+        date_str = clean_msg_str(str(msg.date)) if msg.date else ''
+        message_id = clean_msg_str(getattr(msg, 'messageId', '')).strip('<>')
+        in_reply_to = clean_msg_str(getattr(msg, 'inReplyTo', '')).strip('<>')
+
+        # Format sender: extract email from angle brackets if present
+        sender = format_sender(sender)
+
+        # Body: prefer HTML, fallback to plain text, then RTF
+        body = ''
+        html_body = getattr(msg, 'htmlBody', None)
+        if html_body:
+            if isinstance(html_body, bytes):
+                html_body = decode_bytes(html_body)
+            body = html_body
+        elif msg.body:
+            body = '<pre style="white-space: pre-wrap; font-family: inherit;">{}</pre>'.format(
+                html_escape(msg.body)
+            )
+        else:
+            rtf_body = getattr(msg, 'rtfBody', None)
+            if rtf_body:
+                if isinstance(rtf_body, bytes):
+                    rtf_body = decode_bytes(rtf_body)
+                text = re.sub(r'\\[a-z]+\d*\s?', '', rtf_body)
+                text = re.sub(r'[{}]', '', text)
+                body = '<pre style="white-space: pre-wrap; font-family: inherit;">{}</pre>'.format(
+                    html_escape(text)
+                )
+
+        # Extract attachments (skip inline images by content ID heuristic)
+        attachments = []
+        for att in msg.attachments:
+            filename = getattr(att, 'longFilename', None) or getattr(att, 'shortFilename', None)
+            if not filename:
+                continue
+            filename = filename.replace('\x00', '').strip()
+            if not filename:
+                continue
+
+            att_data = getattr(att, 'data', None)
+            if not att_data:
+                continue
+
+            content_type = getattr(att, 'mimetype', None) or 'application/octet-stream'
+
+            # Skip small embedded images likely from email signatures
+            is_inline_image = (
+                content_type.startswith('image/')
+                and filename.lower().startswith('image')
+                and len(att_data) < 50000
+            )
+            if is_inline_image:
+                continue
+
+            attachments.append({
+                'filename': filename,
+                'content': att_data,
+                'content_type': content_type
+            })
+
+        content = html2markdown.convert(body) if body else ''
+
+        # Extract email for 'from_email' field (just the address)
+        _, from_email = extract_email_address(sender)
+
+        return {
+            'subject': subject,
+            'from': sender,
+            'from_email': from_email,
+            'to': to,
+            'cc': cc,
+            'bcc': bcc,
+            'date': date_str,
+            'body': body,
+            'content': content,
+            'message_id': message_id,
+            'in_reply_to': in_reply_to,
+            'attachments': attachments
+        }
+
+
+@frappe.whitelist()
+def import_email_file(doctype, docname, email_file):
+    """Unified email import supporting .eml and .msg formats.
+    Parses headers, body, and attachments with deduplication."""
+    filename = email_file.split("/files/")[1]
+    file_path = get_file_path(filename)
+    ext = os.path.splitext(filename)[1].lower()
+
+    if ext == '.eml':
+        parsed = parse_eml(file_path)
+    elif ext == '.msg':
+        parsed = parse_msg(file_path)
+    else:
+        frappe.throw(_("Unsupported format. Please upload .eml or .msg files."))
+
+    # Check for duplicate email by Message-ID on this record
+    parsed['is_duplicate_email'] = False
+    if parsed.get('message_id'):
+        existing = frappe.db.get_value("Communication", {
+            "message_id": parsed['message_id'],
+            "reference_doctype": doctype,
+            "reference_name": docname
+        }, "name")
+        if existing:
+            parsed['is_duplicate_email'] = True
+            parsed['existing_communication'] = existing
+
+    # Save attachments with hash-based deduplication
+    saved = 0
+    skipped = 0
+    for att in parsed.get('attachments', []):
+        result = save_attachment_dedup(att, doctype, docname)
+        if result:
+            if result.get('duplicate'):
+                skipped += 1
+            else:
+                saved += 1
+
+    parsed['attachments_saved'] = saved
+    parsed['attachments_skipped'] = skipped
+
+    # Remove binary content from JSON response
+    parsed.pop('attachments', None)
+
+    return parsed
+
+
+@frappe.whitelist()
+def import_eml(doctype, docname, eml_file):
+    """Backward-compatible wrapper. Use import_email_file instead."""
+    return import_email_file(doctype, docname, eml_file)
+
 
 @frappe.whitelist()
 def create_communication(args):
+    """Create a Communication document from parsed email data."""
     args = frappe.parse_json(args)
-    # Create a new Communication document instance
-    # You may need to adjust the format depending on how the date is formatted in your data.
     date = convert_date(args.get('date'))
-    
-    communication = get_doc({
+
+    # Use from_email if available; if no valid email, use current user
+    sender_email = args.get('from_email') or ''
+    sender_display = args.get('from') or ''
+    if not sender_email or '@' not in sender_email:
+        sender_email = frappe.session.user
+        # Preserve original sender name if available
+        if sender_display and '@' not in sender_display:
+            sender_full_name = sender_display
+        else:
+            sender_full_name = ''
+    else:
+        sender_full_name = sender_display
+
+    comm_data = {
         'doctype': 'Communication',
         'subject': args.get('subject'),
-        'sender': args.get('from'),
+        'sender': sender_email,
+        'sender_full_name': sender_full_name,
         'recipients': args.get('to'),
         'cc': args.get('cc'),
         'bcc': args.get('bcc'),
@@ -233,10 +494,15 @@ def create_communication(args):
         'communication_type': 'Communication',
         'status': 'Linked',
         'sent_or_received': 'Received'
-    })
+    }
 
-    # Save the communication document
-    
+    # Email threading support
+    if args.get('message_id'):
+        comm_data['message_id'] = args.get('message_id')
+    if args.get('in_reply_to'):
+        comm_data['in_reply_to'] = args.get('in_reply_to')
+
+    communication = get_doc(comm_data)
     communication.insert(ignore_permissions=True)
 
     return communication.as_dict()

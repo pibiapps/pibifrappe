@@ -38,19 +38,19 @@
   "image_darkening",
   "font_family",
   "section_break_cuym",
-  "column_break_tvnm",
-  "bc_red",
-  "bc_green",
-  "bc_blue",
+  "login_bg_color",
   "column_break_uqrk",
-  "tc_red",
-  "tc_green",
-  "tc_blue",
+  "login_title_color",
   "column_break_jfie",
-  "adc_red",
-  "adc_green",
-  "adc_blue",
+  "login_access_color",
   "section_break_yzzp",
+  "login_tagline",
+  "login_copyright_entity",
+  "column_break_disclaimer",
+  "login_terms_url",
+  "login_privacy_url",
+  "section_break_custom_disclaimer",
+  "login_custom_disclaimer",
   "html_disclaimer",
   "look_and_feel_tab",
   "look_and_feel",
@@ -68,6 +68,11 @@
   "color_corporate_light",
   "color_icon",
   "footer_view_section",
+  "footer_copyright_entity",
+  "column_break_footer",
+  "footer_powered_by_icon",
+  "section_break_custom_footer",
+  "footer_custom",
   "html_footer_view",
   "backup_to_nc_tab",
   "comment",
@@ -146,7 +151,7 @@
   {
    "fieldname": "ncf_import_eml",
    "fieldtype": "Table MultiSelect",
-   "label": "Import emails by uploading an eml file",
+   "label": "Import emails by uploading .eml or .msg files",
    "options": "pibiFrappe Document"
   },
   {
@@ -156,44 +161,15 @@
    "label": "Side image of the login"
   },
   {
-   "default": "Is on demand",
-   "description": "<h5>Must be done explicitly because it modifies previous configurations if you created them. <br>Go to the <b>actions menu</b> and execute the loads you need.</h5>",
    "fieldname": "html_settings",
-   "fieldtype": "Data",
+   "fieldtype": "HTML",
    "label": "Loading standard settings",
-   "read_only": 1
+   "options": "<div class=\"alert alert-warning\" style=\"margin-bottom: 0;\"><b>Loading standard settings is on demand.</b><br>Go to the <b>actions menu</b> and execute the loads you need.<br>It modifies previous configurations if you created them.</div>"
   },
   {
    "fieldname": "look_and_feel_login_section",
    "fieldtype": "Section Break",
    "label": "Look and feel login"
-  },
-  {
-   "fieldname": "column_break_tvnm",
-   "fieldtype": "Column Break"
-  },
-  {
-   "default": "204",
-   "fieldname": "bc_red",
-   "fieldtype": "Int",
-   "label": "Background Color - Red"
-  },
-  {
-   "default": "222",
-   "fieldname": "bc_green",
-   "fieldtype": "Int",
-   "label": "Green"
-  },
-  {
-   "default": "236",
-   "fieldname": "bc_blue",
-   "fieldtype": "Int",
-   "label": "Blue"
-  },
-  {
-   "fieldname": "section_break_pnic",
-   "fieldtype": "Section Break",
-   "label": "Additional settings"
   },
   {
    "default": "1",
@@ -215,51 +191,28 @@
   },
   {
    "fieldname": "section_break_cuym",
-   "fieldtype": "Section Break"
+   "fieldtype": "Section Break",
+   "label": "Login Colors"
   },
   {
    "fieldname": "column_break_uqrk",
    "fieldtype": "Column Break"
   },
   {
-   "default": "70",
-   "fieldname": "tc_red",
-   "fieldtype": "Int",
-   "label": "Title Color - Red"
-  },
-  {
-   "default": "130",
-   "fieldname": "tc_green",
-   "fieldtype": "Int",
-   "label": "Green"
-  },
-  {
-   "default": "180",
-   "fieldname": "tc_blue",
-   "fieldtype": "Int",
-   "label": "Blue"
+   "default": "#4682B4",
+   "fieldname": "login_title_color",
+   "fieldtype": "Color",
+   "label": "Title Color"
   },
   {
    "fieldname": "column_break_jfie",
    "fieldtype": "Column Break"
   },
   {
-   "default": "47",
-   "fieldname": "adc_green",
-   "fieldtype": "Int",
-   "label": "Green"
-  },
-  {
-   "default": "45",
-   "fieldname": "adc_blue",
-   "fieldtype": "Int",
-   "label": "Blue"
-  },
-  {
-   "default": "24",
-   "fieldname": "adc_red",
-   "fieldtype": "Int",
-   "label": "Access Data Color - Red"
+   "default": "#182F2D",
+   "fieldname": "login_access_color",
+   "fieldtype": "Color",
+   "label": "Access Data Color"
   },
   {
    "default": "\"Verdana\", \"Tahoma\", \"Segoe UI\", \"Helvetica\", \"Arial\", \"Figtree\"",
@@ -270,20 +223,57 @@
   },
   {
    "fieldname": "section_break_yzzp",
+   "fieldtype": "Section Break",
+   "label": "Login Disclaimer"
+  },
+  {
+   "default": "Smart management",
+   "fieldname": "login_tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "default": "pibiCo",
+   "fieldname": "login_copyright_entity",
+   "fieldtype": "Data",
+   "label": "Copyright Entity"
+  },
+  {
+   "fieldname": "column_break_disclaimer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "login_terms_url",
+   "fieldtype": "Data",
+   "label": "Terms of Use URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "login_privacy_url",
+   "fieldtype": "Data",
+   "label": "Privacy Policy URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "section_break_custom_disclaimer",
    "fieldtype": "Section Break"
   },
   {
-   "default": "<h4 style=\"color: rgb(70,130,180);\">{{ _(\"Smart management\") }} </h4>\n  <div class=\"disclaimer\">\n    <a rel=\"noreferrer\" class=\"cursor-pointer font-normal underline\" target=\"_blank\" href=\"#\"> {{ _(\"Terms of use\") }} </a>\n    <span>|</span>\n    <a rel=\"noreferrer\" class=\"cursor-pointer font-normal underline\" target=\"_blank\" href=\"#\"> {{ _(\"Privacy Policy\") }}</a>\n  </div>\n  <br>\n  <p>\u00a9 pibiCo, 2025</p>",
-   "fieldname": "html_disclaimer",
-   "fieldtype": "HTML Editor",
-   "label": "HTML Disclaimer"
+   "default": "0",
+   "fieldname": "login_custom_disclaimer",
+   "fieldtype": "Check",
+   "label": "Use custom HTML disclaimer"
   },
   {
-   "default": "0.90",
+   "depends_on": "eval: doc.login_custom_disclaimer",
+   "fieldname": "html_disclaimer",
+   "fieldtype": "HTML Editor",
+   "label": "Custom HTML Disclaimer"
+  },
+  {
    "fieldname": "login_page_tab",
    "fieldtype": "Tab Break",
-   "label": "Login page",
-   "read_only": 1
+   "label": "Login page"
   },
   {
    "fieldname": "look_and_feel_tab",
@@ -385,10 +375,36 @@
    "label": "Footer view"
   },
   {
-   "default": "<div class=\"row flex align-center justify-between\" style=\"font-size: 9pt; padding-top: 10px;\">\n    <div class=\"col-sm-4\">\n    </div>\n    <div class=\"col-sm-4\">\n        <p class=\"centered\">&copy; <span style=\"color: #4682b4;\"><b>pibiCo</b>&nbsp;</span>, 2025 </p>\n    </div>\n    <div class=\"col-sm-4\">\n        <div style=\"text-align: right;\">\n            <span>Powered by</span>\n            <img src=\"/assets/pibifrappe/images/pibico_icon.svg\" style=\"max-width: 10% !important;\">\n        </div>\n    </div>\n</div>",
+   "default": "pibiCo",
+   "fieldname": "footer_copyright_entity",
+   "fieldtype": "Data",
+   "label": "Footer Copyright Entity"
+  },
+  {
+   "fieldname": "column_break_footer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "footer_powered_by_icon",
+   "fieldtype": "Check",
+   "label": "Show Powered by icon"
+  },
+  {
+   "fieldname": "section_break_custom_footer",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "footer_custom",
+   "fieldtype": "Check",
+   "label": "Use custom HTML footer"
+  },
+  {
+   "depends_on": "eval: doc.footer_custom",
    "fieldname": "html_footer_view",
    "fieldtype": "HTML Editor",
-   "label": "HTML Footer view"
+   "label": "Custom HTML Footer"
   },
   {
    "fieldname": "backup_to_nc_tab",
@@ -507,7 +523,7 @@
    "default": "1",
    "fieldname": "csv_view_link_mob",
    "fieldtype": "Check",
-   "label": "MOBILE View link in right panel Copy"
+   "label": "MOBILE View link in right panel"
   },
   {
    "default": "1",
@@ -548,6 +564,17 @@
    "fieldname": "csv_main_menu_list",
    "fieldtype": "Check",
    "label": "Allow access to the main menu in lists"
+  },
+  {
+   "fieldname": "section_break_pnic",
+   "fieldtype": "Section Break",
+   "label": "Additional settings"
+  },
+  {
+   "default": "#CCDEEC",
+   "fieldname": "login_bg_color",
+   "fieldtype": "Color",
+   "label": "Background Color"
   }
  ],
  "index_web_pages_for_search": 1,

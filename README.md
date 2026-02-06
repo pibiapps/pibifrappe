@@ -36,6 +36,7 @@ Since recent versions of Frappe no longer support `requirements.txt`, all Python
 |---------|---------|
 | **requests** | HTTP client for Nominatim geocoding API and NextCloud WebDAV backup uploads |
 | **html2markdown** | Converts HTML email bodies to Markdown during EML file import |
+| **extract-msg** | Parses Microsoft Outlook .msg files for email import |
 
 Dependencies are installed automatically via `bench get-app` or `pip install -e .`.
 
