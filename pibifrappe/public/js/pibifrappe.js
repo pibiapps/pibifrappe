@@ -4,7 +4,67 @@ frappe._custom.original_set_route = original_set_route;
 const isInIframe = window.self !== window.top;
 window.pfp_main_menu = null;
 window.pfp_main_menu_sw = null;
+window.pfp_main_menu_ready = false;
 let ws = null;
+
+// Pre-build main menu in background on app init
+if (!isInIframe && frappe.boot.pfp_settings &&
+    (frappe.boot.pfp_settings.csv_main_menu_list == 1 || frappe.boot.pfp_settings.csv_main_menu_form == 1)) {
+    frappe.after_ajax(() => {
+        setTimeout(() => {
+            try {
+                const $container = $(cur_page.container);
+                const $ghostWrapper = $container.clone(true, true);
+                ws = new frappe.views.Workspace($ghostWrapper);
+                $($ghostWrapper).bind("show", function () { ws.show(); });
+
+                // Poll until sidebar is ready, then cache it
+                let prebuildAttempts = 0;
+                function prebuildMenu() {
+                    prebuildAttempts++;
+                    if (ws && ws.sidebar && ws.sidebar[0] && ws.sidebar[0].children.length) {
+                        const newSw = document.createElement('div');
+                        newSw.classList.add('custom-control');
+                        newSw.classList.add('custom-switch');
+                        newSw.style.setProperty('margin-top', '6px', 'important');
+                        newSw.style.setProperty('margin-bottom', '6px', 'important');
+                        newSw.innerHTML = `
+                            <input type="checkbox" class="custom-control-input" id="mmSwitch" style="display: none;">
+                            <label class="custom-control-label" for="mmSwitch">`+ __("Main Menu") + `</label>
+                        `;
+                        window.pfp_main_menu_sw = newSw;
+
+                        const newDiv = document.createElement('div');
+                        newDiv.id = 'main_menu';
+                        newDiv.style.display = 'none';
+                        newDiv.appendChild(ws.sidebar[0]);
+                        newDiv.querySelectorAll('.drag-handle').forEach(el => el.style.display = 'none');
+                        newDiv.querySelectorAll('.dropdown-btn').forEach(el => el.style.display = 'none');
+                        newDiv.querySelectorAll('.standard-sidebar-item').forEach(el => el.style.padding = '0 0');
+                        newDiv.querySelectorAll('.sidebar-item-control').forEach(el => el.style.marginLeft = 'auto');
+                        window.pfp_main_menu = newDiv;
+                        window.pfp_main_menu_ready = true;
+                    } else if (prebuildAttempts < 40) {
+                        setTimeout(prebuildMenu, 200);
+                    }
+                }
+                setTimeout(prebuildMenu, 300);
+            } catch(e) { /* silent */ }
+        }, 500);
+    });
+}
+
+// Fix missing Bootstrap .visible-xs rule in Frappe v15
+// Frappe hides .visible-xs at >=576px but never shows it below 576px
+const visXsFix = document.createElement("style");
+visXsFix.innerHTML = `
+    @media (max-width: 575.98px) {
+        .visible-xs { display: inline !important; }
+    }
+    @media (min-width: 576px) and (max-width: 767.98px) {
+        .page-actions .visible-xs { display: inline !important; }
+    }`;
+document.head.appendChild(visXsFix);
 
 // Small screen devices - Horizontal scroll in list view
 if (frappe.boot.pfp_settings.ssd_list_view == 1) {
@@ -671,6 +731,10 @@ if (frappe.boot.pfp_settings.look_and_feel == 1) {
                 .layout-side-section .overlay-sidebar {
                     background-color:   ${doc.color_menu} !important;
                 }
+                .layout-side-section {
+                    border-top-left-radius: 0 !important;
+                    border-bottom-left-radius: 0 !important;
+                }
             }
             .form-sidebar {
                 padding-top: 10px;
@@ -744,79 +808,83 @@ frappe.router.on("change", () => {
     }
 });
 
+let mmSwitchCounter = 0;
+
 function build_main_menu(context) {
-    
-    if (!window.pfp_main_menu) {
-        // Starting from the current clone, a fictitious wapper is used to build a page 
-        // containing the sidebar of the desktop's main page.
-        const $container = $(cur_page.container);
-        const $ghostWrapper = $container.clone(true, true);
-        ws = new frappe.views.Workspace($ghostWrapper);
-        $($ghostWrapper).bind("show", function () {
-            ws.show();
-        });
-    }
-    const delay = window.pfp_main_menu ? 1000 : 3500;
 
-    // It is necessary to wait until both pages are built before including 
-    // the main menu of the dummy wrapper on the current page.
-    setTimeout(() => { 
-        const lss = document.querySelector(`.${context}-sidebar`);
-        const newSide = document.createElement('div');
+    function inject(lss) {
+        // Already injected on this sidebar
+        if (lss.querySelector('.pfp-mm-switch')) return;
 
-        if (!window.pfp_main_menu) {
-            const newSw = document.createElement('div');
-            newSw.classList.add('custom-control');
-            newSw.classList.add('custom-switch');
-            newSw.style.setProperty('margin-top', '0', 'important');
-            newSw.innerHTML = `
-                <input type="checkbox" class="custom-control-input" id="mmSwitch" style="display: none;">
-                <label class="custom-control-label" for="mmSwitch">`+ __("Main Menu") + `</label>
-            `;
-            const newDiv = document.createElement('div');
-            newDiv.id = 'main_menu';
-            newDiv.style.display = 'none';
-            newDiv.appendChild(ws.sidebar[0]);
-            newDiv.querySelectorAll('.drag-handle').forEach(el => {
-                el.style.display = 'none';
-            });
-            newDiv.querySelectorAll('.dropdown-btn').forEach(el => {
-                el.style.display = 'none';
-            });
-            newDiv.querySelectorAll('.standard-sidebar-item').forEach(el => {
-                el.style.padding = '0 0';
-            });
-            newDiv.querySelectorAll('.sidebar-item-control').forEach(el => {
-                el.style.marginLeft = 'auto';
-            });
-            window.pfp_main_menu = newDiv;
-            window.pfp_main_menu_sw = newSw;
+        // Clone switch and main menu each time (avoids single-node move between sidebars)
+        mmSwitchCounter++;
+        const switchId = 'mmSwitch_' + mmSwitchCounter;
+        const sw = window.pfp_main_menu_sw.cloneNode(true);
+        sw.classList.add('pfp-mm-switch');
+        const swInput = sw.querySelector('#mmSwitch');
+        if (swInput) {
+            swInput.id = switchId;
         }
-       
-        newSide.id = 'this_menu';
+        const swLabel = sw.querySelector('label[for="mmSwitch"]');
+        if (swLabel) {
+            swLabel.setAttribute('for', switchId);
+        }
+
+        const menuClone = window.pfp_main_menu.cloneNode(true);
+        menuClone.style.display = 'none';
+
+        // Wrap current sidebar content
+        const thisMenu = document.createElement('div');
+        thisMenu.id = 'this_menu_' + mmSwitchCounter;
         while (lss.firstChild) {
-            newSide.appendChild(lss.firstChild);
+            thisMenu.appendChild(lss.firstChild);
         }
-        
-        lss.prepend(newSide);
-        lss.prepend(window.pfp_main_menu);
-        lss.prepend(window.pfp_main_menu_sw);
-        if (document.getElementById('mmSwitch').checked){
-            window.pfp_main_menu.style.display = 'block';
-            newSide.style.display = 'none'; 
-        } else {
-            window.pfp_main_menu.style.display = 'none'; 
-            newSide.style.display = 'block'; 
-        }
-        
-        document.getElementById('mmSwitch').addEventListener('change', function() {
-            if (this.checked) {
-                window.pfp_main_menu.style.display = 'block';
-                newSide.style.display = 'none'; 
+
+        lss.prepend(thisMenu);
+        lss.prepend(menuClone);
+        lss.prepend(sw);
+
+        const mmSwitch = sw.querySelector('#' + switchId);
+        function toggle() {
+            if (mmSwitch.checked) {
+                menuClone.style.display = 'block';
+                thisMenu.style.display = 'none';
             } else {
-                window.pfp_main_menu.style.display = 'none'; 
-                newSide.style.display = 'block'; 
+                menuClone.style.display = 'none';
+                thisMenu.style.display = 'block';
+            }
+        }
+        toggle();
+        mmSwitch.addEventListener('change', toggle);
+    }
+
+    function waitAndInject() {
+        if (!window.pfp_main_menu_ready) {
+            // Pre-build not ready yet, poll until it is
+            setTimeout(waitAndInject, 200);
+            return;
+        }
+
+        const lss = document.querySelector(`.${context}-sidebar`);
+
+        if (lss && lss.children.length) {
+            inject(lss);
+            return;
+        }
+
+        // Sidebar not ready: use MutationObserver for instant detection
+        const observer = new MutationObserver(() => {
+            const sidebar = document.querySelector(`.${context}-sidebar`);
+            if (sidebar && sidebar.children.length) {
+                observer.disconnect();
+                inject(sidebar);
             }
         });
-    }, delay);
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        // Safety: disconnect after 15 seconds
+        setTimeout(() => observer.disconnect(), 15000);
+    }
+
+    waitAndInject();
 }

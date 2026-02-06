@@ -28,6 +28,25 @@ In the first tab of the pibiFrappe settings, you can view the catalog of enhance
 - Define SQL queries with access via REST API
 - Load the standard pibiCo configuration for Spain
 
+### Requirements
+
+Since recent versions of Frappe no longer support `requirements.txt`, all Python dependencies are declared in `pyproject.toml`.
+
+| Package | Purpose |
+|---------|---------|
+| **requests** | HTTP client for Nominatim geocoding API and NextCloud WebDAV backup uploads |
+| **html2markdown** | Converts HTML email bodies to Markdown during EML file import |
+
+Dependencies are installed automatically via `bench get-app` or `pip install -e .`.
+
+The following JavaScript libraries are bundled in `public/js/libs/`:
+
+| Library | Purpose |
+|---------|---------|
+| **docx-preview** | Client-side DOCX rendering with headers, footers, and full formatting |
+| **jszip** | ZIP file handling (required by docx-preview) |
+| **sheetjs** | Client-side spreadsheet parsing for XLSX, XLS, and ODS preview |
+
 #### License
 
-mit
+MIT
