@@ -9,6 +9,7 @@ app_license = "mit"
 
 # Includes in <head>
 # ------------------
+import pibifrappe.overrides.customize_form
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/pibifrappe/css/pibifrappe.css"
