@@ -383,16 +383,12 @@ pfp_apps.slide_panel = {
     // Hide overlay
     this.overlayElement.style.opacity = '0';
     this.overlayElement.style.visibility = 'hidden';
-    this.overlayElement.style.pointerEvents = 'none';
 
     // Hide curtain (off-screen)
     this.curtainElement.style.right = '-60%';
     this.curtainElement.style.width = '60%';
     this.curtainElement.style.top = `${gap}px`;
     this.curtainElement.style.bottom = `${gap}px`;
-
-    // Reset body overflow
-    document.body.style.overflow = '';
 
     // Reset maximize state
     this.isMaximized = false;
@@ -438,14 +434,6 @@ pfp_apps.slide_panel = {
         this.pinSourcePage();
       });
       this.pinSourcePageButton.setAttribute('data-listener-attached', 'true');
-    }
-
-    // Overlay click
-    if (!this.overlayElement.hasAttribute('data-listener-attached')) {
-      this.overlayElement.addEventListener('click', () => {
-        this.close();
-      });
-      this.overlayElement.setAttribute('data-listener-attached', 'true');
     }
 
     // Escape key
@@ -506,7 +494,8 @@ pfp_apps.slide_panel = {
     }
     this.overlayElement.style.opacity = '1';
     this.overlayElement.style.visibility = 'visible';
-    this.overlayElement.style.pointerEvents = 'auto';
+    // Keep pointer-events: none so the page behind remains interactive
+    this.overlayElement.style.pointerEvents = 'none';
     this.curtainElement.style.right = `${this.rightGap}px`;
     if (window.innerWidth <= 991.98 && !this.isMaximized) { this.toggleMaximize(); }
 
@@ -537,7 +526,6 @@ pfp_apps.slide_panel = {
         this.iframeElementAttach.onload = () => {
           loaded = true;
           this.set_toptitle(toptitle);
-          document.body.style.overflow = 'hidden';
           this.showIframe('attach');
         }
         this.iframeElementAttach.onerror = () => {
@@ -551,11 +539,13 @@ pfp_apps.slide_panel = {
       }
 
     } else {
-      document.body.style.overflow = 'hidden';
       const iframe = this.iframeElement;
       if (iframe.contentWindow.frappe && iframe.contentWindow.frappe._custom) {
-        // Hide stale content before showing the panel
+        // Instantly hide stale content (bypass transition)
+        iframe.style.transition = 'none';
         iframe.style.opacity = '0';
+        void iframe.offsetWidth; // force reflow
+        iframe.style.transition = 'opacity 0.2s ease';
         this.showIframe('main');
         iframe.contentWindow.frappe._custom.original_set_route(url);
         iframe.contentWindow.frappe.after_ajax(() => {
@@ -605,7 +595,6 @@ pfp_apps.slide_panel = {
     const showInIframe = (htmlContent) => {
       self.iframeElementAttach.onload = () => {
         self.set_toptitle(toptitle);
-        document.body.style.overflow = 'hidden';
         self.showIframe('attach');
       };
       self.iframeElementAttach.srcdoc = htmlContent;
@@ -669,7 +658,6 @@ pfp_apps.slide_panel = {
                 '*'
               );
               self.set_toptitle(toptitle);
-              document.body.style.overflow = 'hidden';
               self.showIframe('attach');
             }
           };
@@ -797,7 +785,6 @@ pfp_apps.slide_panel = {
                 '*'
               );
               self.set_toptitle(toptitle);
-              document.body.style.overflow = 'hidden';
               self.showIframe('attach');
             }
           };
@@ -947,8 +934,6 @@ pfp_apps.slide_panel = {
     // Hide overlay
     this.overlayElement.style.opacity = '0';
     this.overlayElement.style.visibility = 'hidden';
-    this.overlayElement.style.pointerEvents = 'none';
-    document.body.style.overflow = '';
 
     // Restore: 60% width
     if (this.isMaximized) { this.toggleMaximize(); }
@@ -967,9 +952,14 @@ pfp_apps.slide_panel = {
     }
     if (this.iframeElement) {
       this.iframeElement.style.visibility = 'hidden';
+      // Clear stale content so it won't flash on next open
+      this.iframeElement.style.transition = 'none';
+      this.iframeElement.style.opacity = '0';
     }
     if (this.iframeElementAttach) {
       this.iframeElementAttach.style.visibility = 'hidden';
+      this.iframeElementAttach.style.transition = 'none';
+      this.iframeElementAttach.style.opacity = '0';
     }
   },
 
@@ -1004,7 +994,7 @@ pfp_apps.slide_panel = {
   },
 
   isOpen() {
-    return this.curtainElement && this.curtainElement.style.right === '0px';
+    return this.overlayElement && this.overlayElement.style.visibility === 'visible';
   },
 
   openFullPage() {
