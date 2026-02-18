@@ -6,14 +6,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 pibiFrappe is a Frappe v15 extension app by pibiCo that enhances framework navigation, presentation, and functionality. All features are toggle-controlled via the singleton **pibiFrappe Settings** DocType. Key capabilities:
 
-- **Slide Panel**: Right-hand iframe panel to view/create linked records without leaving the current page (configurable for PC and mobile separately)
+- **Slide Panel**: Right-hand iframe panel to view/create linked records without leaving the current page (configurable for PC and mobile separately). Includes rich file previews for DOCX, XLSX, text, code, and Markdown files
 - **Custom Map View**: Extended Leaflet map view with configurable markers, popups, and conditional styling per DocType
 - **Look & Feel**: Custom Frappe Light theme colors, login page branding, and custom footer
 - **Multiconnection**: Define multi-link relationships between DocTypes shown in the form dashboard
 - **Backup**: Automated daily backup to Nextcloud (WebDAV) and/or FTP
 - **Complex Notifications**: Extended notifications supporting cross-DocType conditions
 - **SQL API**: RESTful endpoint for SQL queries (`/api/method/pfp-sql-exe`)
-- **EML Import**: Import `.eml` email files as Communications on any configured DocType
+- **Email Import**: Import `.eml` and `.msg` email files as Communications on any configured DocType, with Message-ID deduplication and attachment hash deduplication
 - **Attachment Descriptions**: Custom `pfp_description` field on File DocType
 - **Jinja Filters**: `pfp_json_loads` (JSON string to object), `pfp_isodatetime` (datetime to ISO format)
 - **Spanish Localization**: CCAA/Province/Municipality/Town data, address adaptation, translation completion
@@ -40,6 +40,24 @@ bench --site vault.pibico.es run-tests --app pibifrappe
 bench restart
 ```
 
+## Dependencies
+
+Python dependencies are declared in `pyproject.toml` (not `requirements.txt`):
+
+| Package | Purpose |
+|---------|---------|
+| **requests** | HTTP client for Nominatim geocoding and NextCloud WebDAV backup uploads |
+| **html2markdown** | Converts HTML email bodies to Markdown during email import |
+| **extract-msg** | Parses Microsoft Outlook .msg files for email import |
+
+Bundled JavaScript libraries in `public/js/libs/`:
+
+| Library | Purpose |
+|---------|---------|
+| **docx-preview** | Client-side DOCX rendering in slide panel attachment viewer |
+| **jszip** | ZIP file handling (required by docx-preview) |
+| **sheetjs (xlsx.full.min.js)** | Client-side spreadsheet parsing for XLSX/XLS/ODS/CSV preview |
+
 ## Architecture
 
 ### Single Module Structure
@@ -48,11 +66,15 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 
 ### Key Entry Points
 
-- **`hooks.py`**: Registers app-include JS (`pibifrappe.js`, `pibifrappe_map_view.js`), Jinja filters, boot session hook, daily scheduler for backups, and fixtures
-- **`pibifrappe/boot.py`**: Injects `pibiFrappe Settings` into `bootinfo.pfp_settings` — all client-side JS reads feature flags from `frappe.boot.pfp_settings`
-- **`public/js/pibifrappe.js`**: Main client-side script (~800 lines). Overrides `frappe.set_route` to intercept navigation for the slide panel, extends `frappe.ui.form.Attachments`, and applies Look & Feel theming. Uses `frappe.router.on("change")` for route-based features
-- **`public/js/pfp_apps/slide_panel.js`**: The slide panel implementation (`pfp_apps.slide_panel` namespace). Creates a curtain overlay with two stacked iframes (main + attachment viewer). Loaded on demand via `frappe.require`
-- **`public/js/pibifrappe_map_view.js`**: Overrides `frappe.views.MapView` to support configurable markers, conditional coloring, and custom popups based on `pibiFrappe Map` DocType configuration
+- **`hooks.py`**: Registers app-include JS (`pibifrappe.js`, `pibifrappe_map_view.js`), Jinja filters, boot session hook, daily scheduler for backups, fixtures, and a custom `fixtures2` list (not a standard Frappe hook — manually loaded via `load_fixtures2()`). Also imports `pibifrappe.overrides.customize_form` at module level
+- **`pibifrappe/boot.py`**: Injects the full `pibiFrappe Settings` document into `bootinfo.pfp_settings` — all client-side JS reads feature flags from `frappe.boot.pfp_settings`
+- **`public/js/pibifrappe.js`**: Main client-side script (~970 lines). Overrides `frappe.set_route` to intercept navigation for the slide panel, extends `frappe.ui.form.Attachments`, and applies Look & Feel theming. Uses `frappe.router.on("change")` for route-based features
+- **`public/js/pfp_apps/slide_panel.js`**: The slide panel implementation (`pfp_apps.slide_panel` namespace). Creates a curtain overlay with two stacked iframes (main + attachment viewer) using a CSS grid stack. Supports rich file previews via `_renderRichPreview()` using postMessage to communicate ArrayBuffers to sandboxed rendering iframes. Loaded on demand via `frappe.require`
+- **`public/js/pibifrappe_map_view.js`**: Overrides `frappe.views.MapView` via class extension (`CustomMapView extends OriginalMapView`) to support configurable markers, conditional coloring, and custom popups based on `pibiFrappe Map` DocType configuration
+
+### Customize Form Override
+
+`overrides/customize_form.py` is imported at the top of `hooks.py` (module-level side effect). When `site_config.json` has both `allow_customize_form_select_options: 1` and `developer_mode: 1`, it extends `ALLOWED_OPTIONS_CHANGE` to also permit "Select" field type changes via Customize Form.
 
 ### DocTypes
 
@@ -67,7 +89,7 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 | **pibiFrappe Query** | Regular | SQL queries accessible via REST API |
 | **pibiFrappe Query Type** | Regular | Query parameter type definitions |
 | **pibiFrappe Route Type** | Regular | Route type definitions |
-| **pibiFrappe Document** | Child | Used in Table MultiSelect for EML import configuration |
+| **pibiFrappe Document** | Child | Used in Table MultiSelect for email import DocType configuration |
 | **pibiFrappe CCAA** | Regular | Spanish Autonomous Communities |
 | **pibiFrappe Province** | Regular | Spanish provinces |
 | **pibiFrappe Municipality** | Regular | Spanish municipalities |
@@ -75,39 +97,64 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 
 ### Dual Fixtures System
 
-- **`fixtures/`**: Standard Frappe fixtures exported via `bench export-fixtures` (Client Scripts, Server Scripts, Notifications, pibiFrappe Settings)
-- **`fixtures2/`**: Spanish localization data (CCAA, provinces, municipalities, towns, system/email/navbar settings). Loaded via `load_fixtures2()` on install and from the Settings actions menu. Separate to avoid overwriting user configuration on every migration
+- **`fixtures/`**: Standard Frappe fixtures exported via `bench export-fixtures` (Client Scripts, Server Scripts, Notifications). Filtered by `module == "pibiFrappe"` or `name like "pibiFrappe%"`
+- **`fixtures2/`**: Spanish localization data and system defaults (CCAA, provinces, municipalities, towns, system/email/navbar settings). Loaded via `load_fixtures2()` on install and from the Settings actions menu. The `fixtures2` key in `hooks.py` is **not a standard Frappe hook** — it's a custom list consumed only by the app's own `load_fixtures2` method. This separation avoids overwriting user configuration on every migration
 
 ### API Endpoints
 
-- **`pibifrappe.api.get_doctypes_with_coordinates`**: Returns DocTypes that have both `latitude` and `longitude` fields
-- **`pibifrappe.pibifrappe.utils.*`**: Geolocation (haversine, Nominatim geocoding), EML import, Communication creation, backup, translation tools, complex notifications
-- **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.is_included`**: Checks if a DocType is included in a Table MultiSelect field in settings
-- **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.load_fixtures2`**: Loads a specific fixture2 file by DocType name
+Whitelisted methods in **`pibifrappe.pibifrappe.utils`**:
+- `import_email_file(doctype, docname, email_file)` — Unified .eml/.msg parser with Message-ID deduplication and attachment content-hash deduplication
+- `import_eml(...)` — Backward-compatible alias for `import_email_file`
+- `create_communication(args)` — Creates Communication document from parsed email data with threading support
+- `haversine(lon1, lat1, lon2, lat2)` — Distance in meters between two coordinates
+- `get_coordinates_from_address(...)` — Nominatim geocoding
+- `enqueue_backup_nc_ftp(forced_exec)` — Enqueues backup job to `long` queue
+- `send_complex_notification(code, recipient_email, subject, message, doc, user_group, additional_data)` — Creates a pibiFrappe Complex Notification with optional User Group recipients
+- `clear_document_cache(doctype)` — Clears all caches for a DocType
+- `file_to_array(file_name)` — Reads a file from `/public/files/` and returns lines as array
+- `get_untranslated_literals(app_name, lang)` / `get_translated_literals(app_name, lang)` — PO file analysis tools
+
+Other whitelisted methods:
+- **`pibifrappe.api.get_doctypes_with_coordinates`**: Returns DocTypes that have both `latitude` and `longitude` fields (used by Map configuration)
+- **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.is_included`**: Checks if a DocType appears in a Table MultiSelect field in settings
+- **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.load_fixtures2`**: Loads a specific fixture2 JSON file by DocType name using `import_file_by_path`
 
 ### Client-Side Architecture
 
 All feature flags are checked against `frappe.boot.pfp_settings` at load time. The main JS file is structured as:
 
-1. **SSD enhancements** (responsive CSS injections based on settings flags)
-2. **Route interception** (`frappe.set_route` override for slide panel)
-3. **Route change handler** (multiconnection dashboard, EML import, main menu, report view expansion)
-4. **Attachment override** (custom `frappe.ui.form.Attachments` class with description support)
-5. **Look & Feel** (CSS variable overrides, icon color mutations)
-6. **Footer** (custom HTML footer injection)
+1. **Main menu pre-build** — Clones workspace sidebar into `window.pfp_main_menu` in background on app init
+2. **SSD enhancements** — Responsive CSS injections based on settings flags (list view horizontal scroll, sidebar behavior)
+3. **Route interception** — `frappe.set_route` override for slide panel (view links, create links, list record view, file attachments)
+4. **Route change handler** — Report view expansion, main menu toggle, multiconnection dashboard, email import action, attachment interception
+5. **Attachment override** — Custom `frappe.ui.form.Attachments` class with `pfp_description` support and description edit dialog
+6. **Look & Feel** — CSS variable overrides for Light theme, SVG icon color mutations
+7. **Footer** — Custom HTML footer injection on Form/List views
+
+### Slide Panel Internals
+
+The slide panel uses two stacked iframes in a CSS grid (`grid-template-areas: "iframe"`) — one for document navigation, one for file preview. Key mechanics:
+
+- **Iframe reuse**: After initial load, subsequent navigations call `iframe.contentWindow.frappe._custom.original_set_route(url)` instead of reloading the full page
+- **Navbar hiding**: Injected CSS + MutationObserver in the iframe to suppress navbar/sidebar
+- **Rich file preview**: DOCX and XLSX rendering use `postMessage` to send ArrayBuffers from parent to a sandboxed srcdoc iframe that loads the rendering library. Text-based files (md, json, py, js, etc.) are fetched and rendered as formatted HTML
+- **Modal z-index**: Dynamic z-index fixes are injected/removed when the panel opens/closes to ensure modals appear above the panel
 
 ### Login Page Override
 
-`www/login.html` + `www/login.py` override the standard Frappe login page. The Python controller reads branding settings (image, colors, font, disclaimer) from pibiFrappe Settings and passes them to the template.
+`www/login.html` + `www/login.py` override the standard Frappe login page. The Python controller (`get_context`) reads branding settings from pibiFrappe Settings (image, blur, colors as RGB components, font family, disclaimer) and passes them to the Jinja template. The disclaimer supports both structured fields (tagline, copyright, terms/privacy URLs) and custom HTML mode.
 
 ### Scheduled Tasks
 
-- **Daily**: `pibifrappe.pibifrappe.utils.enqueue_backup_nc_ftp` — enqueues backup job to `long` queue (uploads to Nextcloud WebDAV and/or FTP)
+- **Daily**: `pibifrappe.pibifrappe.utils.enqueue_backup_nc_ftp` — enqueues backup job to `long` queue (uploads to Nextcloud WebDAV and/or FTP with weekday-rotated filenames)
 
 ## Important Patterns
 
 - **Feature toggling**: Every enhancement is behind a checkbox in pibiFrappe Settings. Always check the relevant flag before adding behavior
-- **PC vs Mobile**: Slide panel and view features have separate toggles for desktop (`>991.98px`) and mobile
+- **PC vs Mobile**: Slide panel and view features have separate toggles for desktop (`>991.98px`) and mobile. The breakpoint `991.98px` is used consistently
 - **iframe isolation**: The slide panel uses an iframe that hides navbar/sidebar via injected CSS and MutationObserver. Navigation within the iframe is kept internal via `frappe.set_route` interception
-- **`frappe._custom.original_set_route`**: The original `frappe.set_route` is preserved here for bypass when needed
+- **`frappe._custom.original_set_route`**: The original `frappe.set_route` is preserved here for bypass when needed (both in parent and iframe contexts)
 - **`pfp_apps` namespace**: The slide panel lives under `frappe.pfp_apps.slide_panel` (provided via `frappe.provide`)
+- **`window.pfp_main_menu` / `window.pfp_main_menu_ready`**: Pre-built workspace sidebar is cached globally and cloned into each sidebar injection to avoid single-node DOM moves
+- **Deduplication**: Email import uses Message-ID to detect duplicate emails and MD5 content hashing to deduplicate attachments per record
+- **`isInIframe` guard**: `window.self !== window.top` is checked at the top of `pibifrappe.js` to prevent slide panel features from activating inside the iframe itself

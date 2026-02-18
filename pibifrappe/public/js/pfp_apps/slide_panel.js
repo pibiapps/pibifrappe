@@ -9,6 +9,7 @@ pfp_apps.slide_panel = {
   overlayElement: null,
   isMaximized: false,
   navbarHeight: 48, // Default fallback
+  rightGap: 18, // Gap from right edge to keep page scrollbar accessible
   activeElement: null, // DJF In source window
   pinSourcePageButton: null, //DJF pin url in source window
   iframeElementAttach: null, //DJF only view file attch
@@ -335,7 +336,7 @@ pfp_apps.slide_panel = {
       pointerEvents: 'none'
     });
 
-    // Curtain styles - gaps on top, bottom, left; flush right; rounded left corners
+    // Curtain styles - gaps on all sides (top, bottom, right); rounded corners
     Object.assign(this.curtainElement.style, {
       position: 'fixed',
       top: `${gap}px`,
@@ -350,6 +351,8 @@ pfp_apps.slide_panel = {
       transition: 'right 0.25s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
       borderTopLeftRadius: '12px',
       borderBottomLeftRadius: '12px',
+      borderTopRightRadius: '12px',
+      borderBottomRightRadius: '12px',
       overflow: 'hidden'
     });
 
@@ -504,7 +507,7 @@ pfp_apps.slide_panel = {
     this.overlayElement.style.opacity = '1';
     this.overlayElement.style.visibility = 'visible';
     this.overlayElement.style.pointerEvents = 'auto';
-    this.curtainElement.style.right = '0';
+    this.curtainElement.style.right = `${this.rightGap}px`;
     if (window.innerWidth <= 991.98 && !this.isMaximized) { this.toggleMaximize(); }
 
     // Inject modal z-index fixes when panel opens
@@ -551,13 +554,17 @@ pfp_apps.slide_panel = {
       document.body.style.overflow = 'hidden';
       const iframe = this.iframeElement;
       if (iframe.contentWindow.frappe && iframe.contentWindow.frappe._custom) {
-        // DJF Change URL without reloading Frappe
-        // Show panel immediately while content loads (perceived speed)
+        // Hide stale content before showing the panel
+        iframe.style.opacity = '0';
         this.showIframe('main');
         iframe.contentWindow.frappe._custom.original_set_route(url);
         iframe.contentWindow.frappe.after_ajax(() => {
           this.set_toptitle(toptitle);
+          // Fade in once new content is ready
+          iframe.style.opacity = '1';
         });
+        // Safety fallback in case after_ajax doesn't fire
+        setTimeout(() => { iframe.style.opacity = '1'; }, 2000);
 
       } else {
         // DJF First Frappe load in iframe
@@ -974,9 +981,9 @@ pfp_apps.slide_panel = {
     const gap = 6;
 
     if (this.isMaximized) {
-      // Maximize: full width minus left gap, flush right
-      this.curtainElement.style.width = `calc(100% - ${gap}px)`;
-      this.curtainElement.style.right = '0';
+      // Maximize: full width minus left gap and right gap
+      this.curtainElement.style.width = `calc(100% - ${gap}px - ${this.rightGap}px)`;
+      this.curtainElement.style.right = `${this.rightGap}px`;
 
       const icon = this.expandButton.querySelector('i');
       if (icon) {
@@ -984,9 +991,9 @@ pfp_apps.slide_panel = {
       }
       this.expandButton.title = 'Restore';
     } else {
-      // Restore: 60% width
+      // Restore: 60% width with right gap
       this.curtainElement.style.width = '60%';
-      this.curtainElement.style.right = '0';
+      this.curtainElement.style.right = `${this.rightGap}px`;
 
       const icon = this.expandButton.querySelector('i');
       if (icon) {
