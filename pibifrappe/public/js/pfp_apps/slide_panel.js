@@ -496,8 +496,9 @@ pfp_apps.slide_panel = {
     this.overlayElement.style.visibility = 'visible';
     // Keep pointer-events: none so the page behind remains interactive
     this.overlayElement.style.pointerEvents = 'none';
-    this.curtainElement.style.right = `${this.rightGap}px`;
-    if (window.innerWidth <= 991.98 && !this.isMaximized) { this.toggleMaximize(); }
+    const isMobile = window.innerWidth <= 991.98;
+    this.curtainElement.style.right = isMobile ? '0px' : `${this.rightGap}px`;
+    if (isMobile && !this.isMaximized) { this.toggleMaximize(); }
 
     // Inject modal z-index fixes when panel opens
     this.injectModalZIndexFixes();
@@ -971,9 +972,11 @@ pfp_apps.slide_panel = {
     const gap = 6;
 
     if (this.isMaximized) {
-      // Maximize: full width minus left gap and right gap
-      this.curtainElement.style.width = `calc(100% - ${gap}px - ${this.rightGap}px)`;
-      this.curtainElement.style.right = `${this.rightGap}px`;
+      // Maximize: full width minus gaps (no right gap on mobile)
+      const isMobile = window.innerWidth <= 991.98;
+      const rGap = isMobile ? 0 : this.rightGap;
+      this.curtainElement.style.width = `calc(100% - ${gap}px - ${rGap}px)`;
+      this.curtainElement.style.right = `${rGap}px`;
 
       const icon = this.expandButton.querySelector('i');
       if (icon) {
