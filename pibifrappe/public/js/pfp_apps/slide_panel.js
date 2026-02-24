@@ -548,14 +548,48 @@ pfp_apps.slide_panel = {
         void iframe.offsetWidth; // force reflow
         iframe.style.transition = 'opacity 0.2s ease';
         this.showIframe('main');
-        iframe.contentWindow.frappe._custom.original_set_route(url);
-        iframe.contentWindow.frappe.after_ajax(() => {
-          this.set_toptitle(toptitle);
-          // Fade in once new content is ready
+
+        // Capture previous form identity before navigating
+        const prevFrm = iframe.contentWindow.cur_frm;
+        const prevName = prevFrm && prevFrm.doc ? prevFrm.doc.name : null;
+        const self = this;
+        let revealed = false;
+
+        const reveal = () => {
+          if (revealed) return;
+          revealed = true;
+          self.set_toptitle(toptitle);
           iframe.style.opacity = '1';
+        };
+
+        iframe.contentWindow.frappe._custom.original_set_route(url);
+
+        // Poll for cur_frm change — the new form is truly rendered
+        let attempts = 0;
+        const checkNewForm = () => {
+          attempts++;
+          try {
+            const newFrm = iframe.contentWindow.cur_frm;
+            if (newFrm && newFrm.doc && newFrm.fields_dict) {
+              if (newFrm.doc.name !== prevName) {
+                reveal();
+                return;
+              }
+            }
+          } catch (e) { /* ignore */ }
+          if (attempts < 30 && !revealed) {
+            setTimeout(checkNewForm, 100);
+          }
+        };
+        setTimeout(checkNewForm, 100);
+
+        // Secondary signal: after_ajax + small DOM settle delay
+        iframe.contentWindow.frappe.after_ajax(() => {
+          setTimeout(reveal, 200);
         });
-        // Safety fallback in case after_ajax doesn't fire
-        setTimeout(() => { iframe.style.opacity = '1'; }, 2000);
+
+        // Safety fallback in case neither signal fires
+        setTimeout(reveal, 3000);
 
       } else {
         // DJF First Frappe load in iframe
