@@ -1,0 +1,26 @@
+[
+ {
+  "content": null,
+  "docstatus": 0,
+  "doctype": "Page",
+  "icon": null,
+  "modified": "2026-03-06 16:31:22.071388",
+  "module": "pibiFrappe",
+  "name": "bpmn",
+  "page_name": "bpmn",
+  "restrict_to_domain": null,
+  "roles": [
+   {
+    "parent": "bpmn",
+    "parentfield": "roles",
+    "parenttype": "Page",
+    "role": "All"
+   }
+  ],
+  "script": null,
+  "standard": "Yes",
+  "style": null,
+  "system_page": 0,
+  "title": "pibiCo BPMN 2.0"
+ }
+]

@@ -255,6 +255,10 @@ fixtures = [
   {
     "dt": "Notification",
     "filters": [["name", "like", ("pibiFrappe%")]]
+  },
+  {
+    "dt": "Page",
+    "filters": [["module", "in", ["pibiFrappe"]]]
   }
 ]
 
