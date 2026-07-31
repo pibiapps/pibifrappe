@@ -9,6 +9,7 @@
   "ssd_list_view",
   "ssd_list_view_button",
   "ssd_sidebar_menu",
+  "ssd_decimal_input",
   "changes_in_standard_views_section",
   "csv_view_link",
   "csv_create_link",
@@ -575,12 +576,18 @@
    "fieldname": "login_bg_color",
    "fieldtype": "Color",
    "label": "Background Color"
+  },
+  {
+   "default": "1",
+   "fieldname": "ssd_decimal_input",
+   "fieldtype": "Check",
+   "label": "Decimal separator adapted to the device keyboard (Float, Currency, Percent)"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-11-14 14:16:10.516937",
+ "modified": "2026-07-31 14:00:14.934373",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",
