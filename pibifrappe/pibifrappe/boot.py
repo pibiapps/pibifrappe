@@ -46,7 +46,22 @@ def boot_session(bootinfo):
 	if settings.ncf_multiconnection:
 		# Sent once at login: forms used to query pibiFrappe Multiconnect on every load,
 		# which fails for users who cannot read that doctype
-		bootinfo["pfp_multiconnect"] = frappe.get_all(
+		# Rows whose source or target the user cannot read are left out, so the form never
+		# shows a link to them nor calls frappe.db.count on them (a permission popup)
+		rows = frappe.get_all(
 			"pibiFrappe Multiconnect",
 			fields=["name", "title", "source_doctype", "target_doctype", "target_field", "equal", "counter", "new_record"],
+			ignore_permissions=True,
 		)
+		readable = {}
+
+		def can_read(doctype):
+			if doctype not in readable:
+				readable[doctype] = bool(
+					doctype and frappe.db.exists("DocType", doctype) and frappe.has_permission(doctype, "read")
+				)
+			return readable[doctype]
+
+		bootinfo["pfp_multiconnect"] = [
+			row for row in rows if can_read(row.source_doctype) and can_read(row.target_doctype)
+		]

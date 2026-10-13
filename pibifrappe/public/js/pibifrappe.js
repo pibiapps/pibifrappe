@@ -413,7 +413,7 @@ frappe.router.on("change", () => {
                             formLinks.classList.remove("hide-control");
                         }
                     }
-                    let pfpmhtml = `<div class="form-link-title"> <span>Multiconexión</span> </div>`;
+                    let pfpmhtml = `<div class="form-link-title"> <span>${__("Multiconnection")}</span> </div>`;
                     newDiv.classList.add("col-md-4");
                     for (let i = 0; i < records.length; i++) {
                         let name = frappe.utils.escape_html(records[i]["name"])
