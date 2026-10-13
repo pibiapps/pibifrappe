@@ -1,10 +1,13 @@
 import frappe
-from datetime import datetime
+from frappe.utils import get_datetime
+
 
 def pfp_json_loads(strjson):
     return frappe.utils.json.loads(strjson)
 
-def pfp_isodatetime(strdatetime):
-    dt = datetime.strptime(strdatetime, "%Y-%m-%d %H:%M:%S.%f")
-    resp = dt.strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    return resp
+
+def pfp_isodatetime(value):
+    """Format a datetime (or a date/datetime string, with or without microseconds) as YYYY-MM-DDTHH:MM:SS.000Z."""
+    if not value:
+        return ""
+    return get_datetime(value).strftime("%Y-%m-%dT%H:%M:%S.000Z")
