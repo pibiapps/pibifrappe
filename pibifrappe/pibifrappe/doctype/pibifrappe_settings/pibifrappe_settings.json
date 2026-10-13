@@ -29,8 +29,6 @@
   "ncf_import_eml",
   "ncf_attach_desc",
   "ncf_sql_api",
-  "section_break_pnic",
-  "html_settings",
   "login_page_tab",
   "look_and_feel_login_section",
   "image_login",
@@ -160,12 +158,6 @@
    "fieldname": "image_login",
    "fieldtype": "Data",
    "label": "Side image of the login"
-  },
-  {
-   "fieldname": "html_settings",
-   "fieldtype": "HTML",
-   "label": "Loading standard settings",
-   "options": "<div class=\"alert alert-warning\" style=\"margin-bottom: 0;\"><b>Loading standard settings is on demand.</b><br>Go to the <b>actions menu</b> and execute the loads you need.<br>It modifies previous configurations if you created them.</div>"
   },
   {
    "fieldname": "look_and_feel_login_section",
@@ -567,11 +559,6 @@
    "label": "Allow access to the main menu in lists"
   },
   {
-   "fieldname": "section_break_pnic",
-   "fieldtype": "Section Break",
-   "label": "Additional settings"
-  },
-  {
    "default": "#CCDEEC",
    "fieldname": "login_bg_color",
    "fieldtype": "Color",
@@ -587,7 +574,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-10-13 19:30:00.000000",
+ "modified": "2026-10-13 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",
