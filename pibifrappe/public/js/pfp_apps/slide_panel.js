@@ -522,6 +522,8 @@ pfp_apps.slide_panel = {
         // Direct iframe preview (PDF, images, etc.)
         // Clear any previous srcdoc so the src attribute takes effect
         this.iframeElementAttach.removeAttribute('srcdoc');
+        // Real files (PDF, images) need the normal origin: the browser PDF viewer refuses sandboxed frames
+        this.iframeElementAttach.removeAttribute('sandbox');
         this.iframeElementAttach.src = url;
         let loaded = false;
         this.iframeElementAttach.onload = () => {
@@ -600,12 +602,19 @@ pfp_apps.slide_panel = {
 
   },
 
+  _setSandboxedDoc(html) {
+    // Previews built from file contents (Markdown, DOCX, XLSX...) may carry scripts: render them
+    // in an opaque origin so they cannot reach the Frappe session or the parent page
+    this.iframeElementAttach.setAttribute('sandbox', 'allow-scripts allow-downloads allow-popups');
+    this.iframeElementAttach.srcdoc = html;
+  },
+
   _renderRichPreview(url, ext, toptitle) {
     const self = this;
     const wrapHtml = (bodyContent, title) => {
       return `<!DOCTYPE html><html><head>
         <meta charset="utf-8">
-        <title>${title || ''}</title>
+        <title>${frappe.utils.escape_html(title || '')}</title>
         <style>
           body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             margin: 0; padding: 3px 28px; color: #333; line-height: 1; background: #fff; }
@@ -632,7 +641,7 @@ pfp_apps.slide_panel = {
         self.set_toptitle(toptitle);
         self.showIframe('attach');
       };
-      self.iframeElementAttach.srcdoc = htmlContent;
+      self._setSandboxedDoc(htmlContent);
     };
 
     if (ext === 'docx') {
@@ -645,7 +654,7 @@ pfp_apps.slide_panel = {
         .then(arrayBuffer => {
           const docxHtml = `<!DOCTYPE html><html><head>
             <meta charset="utf-8">
-            <title>${toptitle || ''}</title>
+            <title>${frappe.utils.escape_html(toptitle || '')}</title>
             <script src="/assets/pibifrappe/js/libs/jszip.min.js"><\/script>
             <script src="/assets/pibifrappe/js/libs/docx-preview.min.js"><\/script>
             <style>
@@ -685,7 +694,7 @@ pfp_apps.slide_panel = {
 
           // Set up the iframe with docx-preview
           const onReady = (e) => {
-            if (e.data && e.data.type === 'docx-iframe-ready') {
+            if (e.source === self.iframeElementAttach.contentWindow && e.data && e.data.type === 'docx-iframe-ready') {
               window.removeEventListener('message', onReady);
               // Transfer the ArrayBuffer to the iframe
               self.iframeElementAttach.contentWindow.postMessage(
@@ -699,7 +708,7 @@ pfp_apps.slide_panel = {
           window.addEventListener('message', onReady);
 
           self.iframeElementAttach.onload = null;
-          self.iframeElementAttach.srcdoc = docxHtml;
+          self._setSandboxedDoc(docxHtml);
 
           // Fallback timeout
           setTimeout(() => {
@@ -718,7 +727,7 @@ pfp_apps.slide_panel = {
         .then(arrayBuffer => {
           const xlsxHtml = `<!DOCTYPE html><html><head>
             <meta charset="utf-8">
-            <title>${toptitle || ''}</title>
+            <title>${frappe.utils.escape_html(toptitle || '')}</title>
             <script src="/assets/pibifrappe/js/libs/xlsx.full.min.js"><\/script>
             <style>
               body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -813,7 +822,7 @@ pfp_apps.slide_panel = {
           </body></html>`;
 
           const onReady = (e) => {
-            if (e.data && e.data.type === 'xlsx-iframe-ready') {
+            if (e.source === self.iframeElementAttach.contentWindow && e.data && e.data.type === 'xlsx-iframe-ready') {
               window.removeEventListener('message', onReady);
               self.iframeElementAttach.contentWindow.postMessage(
                 { type: 'render-xlsx', buffer: Array.from(new Uint8Array(arrayBuffer)) },
@@ -826,7 +835,7 @@ pfp_apps.slide_panel = {
           window.addEventListener('message', onReady);
 
           self.iframeElementAttach.onload = null;
-          self.iframeElementAttach.srcdoc = xlsxHtml;
+          self._setSandboxedDoc(xlsxHtml);
 
           setTimeout(() => { window.removeEventListener('message', onReady); }, 15000);
         })

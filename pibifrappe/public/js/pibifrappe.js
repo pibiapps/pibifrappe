@@ -367,12 +367,11 @@ frappe.router.on("change", () => {
 
         // New common functionality - Multiconnection for DocTypes with multiple links to another
         if (frappe.boot.pfp_settings.ncf_multiconnection == 1) {
-            frappe.db.get_list('pibiFrappe Multiconnect', {
-                filters: {
-                    source_doctype: vrun[1]
-                },
-                fields: ['*'] 
-            }).then(records => {
+            Promise.resolve(
+                (frappe.boot.pfp_multiconnect || [])
+                    .filter(r => r.source_doctype === vrun[1])
+                    .map(r => Object.assign({}, r))
+            ).then(records => {
                 if (records && records.length > 0) {
                     setTimeout(() => {
                     let newDiv = document.querySelector('#pfp_multi');
@@ -417,24 +416,25 @@ frappe.router.on("change", () => {
                     let pfpmhtml = `<div class="form-link-title"> <span>Multiconexión</span> </div>`;
                     newDiv.classList.add("col-md-4");
                     for (let i = 0; i < records.length; i++) {
-                        let name = records[i]["name"]
-                        let title = records[i]["title"]
+                        let name = frappe.utils.escape_html(records[i]["name"])
+                        let title = frappe.utils.escape_html(records[i]["title"])
+                        let docname = encodeURIComponent(vrun[2])
                         let href = "/app/" + records[i]["target_doctype"].toLowerCase().replace(/\s+/g, '-');
                         let hrefadd = href + "/new"
                         href = href + "/view/list?" + records[i]["target_field"] + "=";
                         if (records[i]["equal"] == 1) {
-                            href = href + vrun[2] ;
-                            hrefadd = hrefadd + "?"  + records[i]["target_field"] + "=" + vrun[2] ;
+                            href = href + docname ;
+                            hrefadd = hrefadd + "?"  + records[i]["target_field"] + "=" + docname ;
                             records[i]["filter"] = [records[i]["target_field"], "=", vrun[2]];
                         } else {
-                            href = href + '%5B%22like%22%2C%22%25' + vrun[2] + '%25%22%5D' ;
+                            href = href + '%5B%22like%22%2C%22%25' + docname + '%25%22%5D' ;
                             records[i]["filter"] = [records[i]["target_field"], "like", "%" + vrun[2] + "%"]
                         }
                         records[i]["cid"] = "cont" + records[i]["title"]
                         pfpmhtml = pfpmhtml + `
                         <div class="document-link" data-doctype="${name}">
                             <div class="document-link-badge" data-doctype="${name}"> 
-                                <span class="count hidden" id="${records[i]["cid"]}"></span> 
+                                <span class="count hidden" id="${frappe.utils.escape_html(records[i]["cid"])}"></span> 
                                 <a class="badge-link" href="${href}">${title}</a> 
                             </div> 
                             <span class="open-notification hidden" title="Open ${name}"> </span>`;

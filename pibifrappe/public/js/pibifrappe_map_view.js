@@ -209,7 +209,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         let content = `
             <div class="docm-popup-container">
                 <div class="popup-header">
-                    <div class="popup-title">${props.markerTitle}</div>
+                    <div class="popup-title">${frappe.utils.escape_html(String(props.markerTitle ?? ""))}</div>
                     <span class="log-type-badge" style="background-color: ${logTypeColor};">
                         <i class="fa fa-sign-${logTypeIcon}"></i> ${__(props.markerField)}
                     </span>
@@ -255,7 +255,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                             `;
                         for (let i = 0; i < inf.rows; i++) {
                             content += `
-                                <div class="popup-value" ${vstyle}>${lrecords[i][inf.table_field]}</div>
+                                <div class="popup-value" ${vstyle}>${frappe.utils.escape_html(String(lrecords[i][inf.table_field] ?? ""))}</div>
                                 `;
                         }
                         content += `
@@ -270,13 +270,13 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 if (dato) {
                     if  (field.fieldtype == "Attach Image") {
                         content += `
-                        <img class="sidebar-image" ${vstyle} src="${dato}"></img>
+                        <img class="sidebar-image" ${vstyle} src="${frappe.utils.escape_html(String(dato ?? ""))}"></img>
                         `;
                     } else {
                         content += `
                             <div class="popup-field" ${vstyle}>
                                 <div class="popup-label">${__(vlabel)}</div>
-                                <div class="popup-value" ${vstyle}>${dato}</div>
+                                <div class="popup-value" ${vstyle}>${frappe.utils.escape_html(String(dato ?? ""))}</div>
                             </div>
                         `;
                     }

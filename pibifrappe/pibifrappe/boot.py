@@ -43,3 +43,10 @@ BOOT_FIELDS = (
 def boot_session(bootinfo):
 	settings = frappe.get_cached_doc("pibiFrappe Settings")
 	bootinfo["pfp_settings"] = {field: settings.get(field) for field in BOOT_FIELDS}
+	if settings.ncf_multiconnection:
+		# Sent once at login: forms used to query pibiFrappe Multiconnect on every load,
+		# which fails for users who cannot read that doctype
+		bootinfo["pfp_multiconnect"] = frappe.get_all(
+			"pibiFrappe Multiconnect",
+			fields=["name", "title", "source_doctype", "target_doctype", "target_field", "equal", "counter", "new_record"],
+		)
