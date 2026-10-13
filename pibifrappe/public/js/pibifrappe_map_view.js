@@ -23,18 +23,17 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         L.control.scale().addTo(this.map);
         
         if (this.coords.features && this.coords.features.length) {
-            frappe.db.exists('pibiFrappe Map', this.doctype)
-            .then(exists => {
-                if (exists) {
-                    frappe.db.get_doc('pibiFrappe Map', this.doctype)
-                        .then( docm => {
-                            if (docm && docm.document === this.doctype) {
-                                this.map.setView([docm.latitude, docm.longitude], docm.zoom);
-                                this.renderDocmPoints(docm);
-                                // Fit bounds to show all markers for Employee Checkin
-                                this.fitBoundsToMarkers();
-                            }
-                        });
+            // pibiFrappe Map is System Manager-only config; the server returns it to anyone who can read this doctype
+            frappe.xcall('pibifrappe.api.get_map_config', {
+                doctype: this.doctype
+            }).then(docm => {
+                if (docm) {
+                    if (docm.document === this.doctype) {
+                        this.map.setView([docm.latitude, docm.longitude], docm.zoom);
+                        this.renderDocmPoints(docm);
+                        // Fit bounds to show all markers for Employee Checkin
+                        this.fitBoundsToMarkers();
+                    }
                 } else {
                     // Use default rendering for other doctypes
                     this.renderDefaultPoints();
@@ -186,8 +185,8 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         this.coords.features.forEach((feature) => {
             const popupContent = `
                 <div class="p-3">
-                    <div class="font-bold mb-2">${feature.properties.name}</div>
-                    <a href="/app/${frappe.router.slug(this.doctype)}/${feature.properties.name}">View Details</a>
+                    <div class="font-bold mb-2">${frappe.utils.escape_html(String(feature.properties.name))}</div>
+                    <a href="/app/${frappe.router.slug(this.doctype)}/${encodeURIComponent(feature.properties.name)}">${__("View Details")}</a>
                 </div>
             `;
             
@@ -247,13 +246,13 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 
                 let record = await frappe.db.get_doc(docm.document, props.name);
                 if (record) {
-                    let lrecords = applyFilters(record[inf.field], inf.filters);
+                    let lrecords = applyFilters(record[inf.field], inf.table_filters);
                     if (lrecords && lrecords.length > 0) {
                         content += `
                         <div class="popup-field" ${vstyle}>
                             <div class="popup-label">${__(vlabel)}</div>
                             `;
-                        for (let i = 0; i < inf.rows; i++) {
+                        for (let i = 0; i < Math.min(inf.rows || 0, lrecords.length); i++) {
                             content += `
                                 <div class="popup-value" ${vstyle}>${frappe.utils.escape_html(String(lrecords[i][inf.table_field] ?? ""))}</div>
                                 `;
@@ -291,7 +290,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 </div>
                 
                 <div class="popup-links">
-                    <a href="/app/${props.doctype}/${props.name}" target="_blank" class="primary-link">
+                    <a href="/app/${frappe.router.slug(docm.document)}/${encodeURIComponent(props.name)}" target="_blank" class="primary-link">
                         <i class="fa fa-external-link"></i> ${__('View Record')}
                     </a>
         `;
