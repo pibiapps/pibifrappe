@@ -56,4 +56,5 @@ override_whitelisted_methods = {
 fixtures = [
 	{"dt": "Client Script", "filters": [["module", "in", ["pibiFrappe"]]]},
 	{"dt": "Notification", "filters": [["name", "like", "pibiFrappe%"]]},
+	{"dt": "Email Template", "filters": [["name", "like", "pibiFrappe%"]]},
 ]
