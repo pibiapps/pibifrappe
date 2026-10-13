@@ -6,3 +6,4 @@
 # Patches added in this section will be executed after doctypes are migrated
 pibifrappe.patches.v15_0.load_reference_data
 pibifrappe.patches.v15_0.address_image_to_pfp_image
+pibifrappe.patches.v15_0.remove_address_client_script
