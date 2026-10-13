@@ -20,7 +20,10 @@ from frappe.utils.password import get_decrypted_password
 from frappe.utils.backups import scheduled_backup
 import datetime
 import time
-from ftplib import FTP
+from ftplib import FTP_TLS, error_perm
+
+NETWORK_TIMEOUT = 60  # seconds to connect or wait for an answer
+UPLOAD_TIMEOUT = 3600  # seconds between bytes while streaming a backup file
 
 
 @frappe.whitelist()
@@ -468,16 +471,13 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
         force=forced_exec
     )
 
-    if backup:
-        backup_files = [ backup.backup_path_db ]
-        if backup.backup_path_files:
-            backup_files.append(backup.backup_path_files)
-        if backup.backup_path_private_files:
-            backup_files.append(backup.backup_path_private_files)
-        if backup.backup_path_conf:
-            backup_files.append(backup.backup_path_conf)
-    else: 
+    if not backup:
         raise Exception("No backup files were found.")
+    # site_config holds the database password and the encryption key: it is never sent off
+    # the server. Keep the encryption key safe separately; restoring needs it.
+    backup_files = [backup.backup_path_db]
+    if not ignore_files:
+        backup_files += [p for p in (backup.backup_path_files, backup.backup_path_private_files) if p]
     
     remove_versions = frappe.db.get_single_value("pibiFrappe Settings", "remove_versions")
     day_abbr = datetime.datetime.now().strftime("%a")
@@ -507,6 +507,7 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
                     remote_url,
                     headers={"Destination": temp_url},
                     auth=auth,
+                    timeout=NETWORK_TIMEOUT,
                 )
 
             with open(file_path, "rb") as f:
@@ -514,13 +515,14 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
                     remote_url,
                     data=f,
                     auth=auth,
+                    timeout=(NETWORK_TIMEOUT, UPLOAD_TIMEOUT),
                 )
 
             if r.status_code not in (200, 201, 204):
                 raise Exception(f"Error uploading {file_name}: {r.status_code} {r.text}")
             else:
                 if remove_versions == 1 and r_move.status_code in (200, 201, 204):
-                    r_delete = requests.delete(temp_url, auth=auth)
+                    requests.delete(temp_url, auth=auth, timeout=NETWORK_TIMEOUT)
     
     # Upload each file to host via FTP
     if ftp_host:
@@ -528,9 +530,10 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
         ftp_pass = get_decrypted_password("pibiFrappe Settings", "pibiFrappe Settings","ftp_password")
         ftp_path  = frappe.db.get_single_value("pibiFrappe Settings", "ftp_path")
 
-        # Conectarse 
-        ftp = FTP(ftp_host)
+        # FTPS only: credentials and backups must not travel in clear text
+        ftp = FTP_TLS(ftp_host, timeout=NETWORK_TIMEOUT)
         ftp.login(user=ftp_user, passwd=ftp_pass)
+        ftp.prot_p()
         ftp.cwd(ftp_path)
 
         for file_path in backup_files:
@@ -556,23 +559,36 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
                         ftp.delete(old_name)
                         
             except error_perm as e:
-                print(f"Permission denied or error in {file_path}: {e}")
+                frappe.log_error(title="pibiFrappe backup FTP", message=f"Permission denied for {file_name}: {e}")
             except Exception as e:
-                print(f"Error processing {file_path}: {e}")
+                frappe.log_error(title="pibiFrappe backup FTP", message=f"Error uploading {file_name}: {e}")
 
         # Cerrar la conexión al terminar
         ftp.quit()
 
+def daily_backup():
+    """Scheduler entry: the daily off-site copy (a recent local backup is reused)."""
+    queue_backup(forced_exec=False)
+
+
 @frappe.whitelist()
 def enqueue_backup_nc_ftp(forced_exec=False):
+    """Backup button of pibiFrappe Settings."""
+    frappe.only_for("System Manager")
+    queue_backup(forced_exec=forced_exec)
+    return _("Backup queued successfully.")
+
+
+def queue_backup(forced_exec=False):
     frappe.enqueue(
         "pibifrappe.pibifrappe.utils.backup_and_upload_to_nc_ftp",
         queue="long",
-        timeout=3600000,
-        job_name=f"Backup NextCloud FTP",
-        forced_exec=forced_exec
+        timeout=2 * 3600,
+        job_name="Backup NextCloud FTP",
+        job_id=f"pibifrappe-backup-{frappe.local.site}",
+        deduplicate=True,
+        forced_exec=forced_exec,
     )
-    return "Backup queued successfully."
 
 @frappe.whitelist()
 def send_complex_notification(code: str, recipient_email: str, subject: str, message: str, doc={}, user_group="", additional_data={}):

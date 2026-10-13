@@ -165,7 +165,7 @@ boot_session = "pibifrappe.pibifrappe.boot.boot_session"
 # }
 
 scheduler_events = {
-    "daily": ["pibifrappe.pibifrappe.utils.enqueue_backup_nc_ftp"]
+    "daily": ["pibifrappe.pibifrappe.utils.daily_backup"]
 }
 
 # Testing

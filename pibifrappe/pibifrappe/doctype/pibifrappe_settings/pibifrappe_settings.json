@@ -587,7 +587,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-07-31 14:00:14.934373",
+ "modified": "2026-10-13 19:30:00.000000",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",
@@ -607,7 +607,7 @@
    "email": 1,
    "print": 1,
    "read": 1,
-   "role": "All",
+   "role": "Desk User",
    "share": 1
   }
  ],
