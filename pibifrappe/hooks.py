@@ -259,14 +259,3 @@ fixtures = [
   }
 ]
 
-fixtures2 = [  { "dt": "System Settings" },
-  { "dt": "Website Settings" },
-  { "dt": "Navbar Settings" },
-  { "dt": "Email Domain" },
-  { "dt": "Email Template" },
-  { "dt": "pibiFrappe Route Type" },
-  { "dt": "pibiFrappe CCAA" },
-  { "dt": "pibiFrappe Province" },
-  { "dt": "pibiFrappe Municipality" },
-  { "dt": "pibiFrappe Town" }
-]
