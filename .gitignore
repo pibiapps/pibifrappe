@@ -8,3 +8,5 @@ __pycache__
 !CLAUDE.md
 !.claude/
 !.playwright-mcp
+# esbuild output (bench build)
+pibifrappe/public/dist/

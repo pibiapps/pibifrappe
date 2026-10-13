@@ -970,3 +970,13 @@ function build_main_menu(context) {
 
     waitAndInject();
 }
+
+// This file is bundled by esbuild (pibifrappe.bundle.js), which wraps it in a
+// module scope. Expose the functions that must stay reachable as globals
+// (inline onclick="get_file_descc(...)" handlers and external callers).
+Object.assign(window, {
+    get_file_desc,
+    get_file_descc,
+    build_footer_html,
+    build_main_menu,
+});
