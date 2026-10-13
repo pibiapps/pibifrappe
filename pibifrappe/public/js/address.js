@@ -212,14 +212,14 @@ pibifrappe.address.buildLine1 = function (frm) {
 };
 
 pibifrappe.address.fillStandard = function (frm) {
-    // Read the town record instead of splitting its name on '-': town and
-    // municipality names often contain hyphens themselves (HUÉRCAL-OVERA)
+    // Read the town record: its name is "{INE code}-{town}" and its municipality link
+    // is the INE code, so the readable names come from town and municipality_name
     if (!frm.doc.pfp_town) return;
-    frappe.db.get_value('pibiFrappe Town', frm.doc.pfp_town, ["town", "municipality", "province", "ccaa"]).then((r) => {
+    frappe.db.get_value('pibiFrappe Town', frm.doc.pfp_town, ["town", "municipality_name", "province", "ccaa"]).then((r) => {
         const t = r && r.message;
         if (!t) return;
         const town = (t.town || "").trim();
-        const municipality = (t.municipality || "").trim();
+        const municipality = (t.municipality_name || "").trim();
         let city = town;
         if (municipality && !town.startsWith(municipality)) {
             frm.set_value('address_line2', town);

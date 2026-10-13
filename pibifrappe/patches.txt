@@ -9,3 +9,4 @@ pibifrappe.patches.v15_0.address_image_to_pfp_image
 pibifrappe.patches.v15_0.remove_address_client_script
 pibifrappe.patches.v15_0.remove_sql_server_script
 pibifrappe.patches.v15_0.remove_dev_server_scripts
+pibifrappe.patches.v15_0.rename_municipality_town_by_ine

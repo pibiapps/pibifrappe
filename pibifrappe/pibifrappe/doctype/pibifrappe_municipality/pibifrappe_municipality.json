@@ -2,17 +2,28 @@
  "actions": [],
  "allow_import": 1,
  "allow_rename": 1,
- "autoname": "field:municipality",
+ "autoname": "field:ine_code",
  "creation": "2025-10-17 12:08:10.572635",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "ine_code",
   "code",
   "municipality",
   "province",
   "ccaa"
  ],
  "fields": [
+  {
+   "description": "5-digit INE municipality code (also the record name)",
+   "fieldname": "ine_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "INE Code",
+   "length": 5,
+   "reqd": 1,
+   "unique": 1
+  },
   {
    "fieldname": "code",
    "fieldtype": "Data",
@@ -23,8 +34,10 @@
   {
    "fieldname": "municipality",
    "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Municipality",
-   "unique": 1
+   "reqd": 1
   },
   {
    "fieldname": "province",
@@ -45,7 +58,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-10-18 09:50:17.167647",
+ "modified": "2026-10-13 13:32:52.536222",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Municipality",
@@ -74,8 +87,10 @@
    "share": 1
   }
  ],
- "search_fields": "province,ccaa,code",
+ "search_fields": "municipality,province,ccaa",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "municipality"
 }

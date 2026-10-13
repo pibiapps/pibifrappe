@@ -2,7 +2,7 @@
  "actions": [],
  "allow_import": 1,
  "allow_rename": 1,
- "autoname": "format:{town}-{municipality}",
+ "autoname": "format:{municipality}-{town}",
  "creation": "2025-10-17 13:23:24.946680",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -10,8 +10,10 @@
   "code",
   "town",
   "municipality",
+  "municipality_name",
   "province",
-  "ccaa"
+  "ccaa",
+  "title"
  ],
  "fields": [
   {
@@ -22,7 +24,9 @@
   {
    "fieldname": "town",
    "fieldtype": "Data",
-   "label": "Town"
+   "in_list_view": 1,
+   "label": "Town",
+   "reqd": 1
   },
   {
    "fieldname": "municipality",
@@ -30,7 +34,16 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Municipality",
-   "options": "pibiFrappe Municipality"
+   "options": "pibiFrappe Municipality",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "municipality.municipality",
+   "fieldname": "municipality_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Municipality Name",
+   "read_only": 1
   },
   {
    "fetch_from": "municipality.province",
@@ -47,11 +60,18 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "CCAA"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Title",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-10-20 08:38:05.623120",
+ "modified": "2026-10-13 13:32:52.536222",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Town",
@@ -80,8 +100,10 @@
    "share": 1
   }
  ],
- "search_fields": "province,ccaa",
+ "search_fields": "town,municipality_name,province",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title"
 }
