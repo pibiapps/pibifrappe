@@ -3,9 +3,11 @@
 
 
 import datetime
+import re
 
 import frappe
 from frappe import render_template
+from frappe.utils import escape_html, flt
 from frappe.www.login import get_context as frappe_login_context
 
 
@@ -17,27 +19,47 @@ def hex_to_rgb(hex_color):
     return tuple(int(hex_color[i:i+2], 16) for i in (0, 2, 4))
 
 
+HEX_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
+SAFE_URL = re.compile(r"^(https://|/(?!/))[^\s\"'<>()\\]*$")
+
+
+def safe_url(value):
+    """https:// or site-relative URL, otherwise None (the login page is public)."""
+    value = (value or "").strip().strip("'\"")
+    return value if value and SAFE_URL.match(value) else None
+
+
+def safe_color(value, default):
+    return value if value and HEX_COLOR.match(value) else default
+
+
+def safe_css_text(value, default=""):
+    """Plain CSS value (a font-family list): no characters that could close the rule or the <style>."""
+    return re.sub(r"[<>{};\\]", "", value or "") or default
+
+
 def build_disclaimer_html(context):
     """Build disclaimer HTML from structured fields."""
     settings = frappe.get_doc("pibiFrappe Settings")
 
-    # If custom HTML is enabled and provided, use it (with Jinja rendering)
+    # Custom HTML: written by a System Manager (the only role that can edit Settings) and
+    # rendered with Frappe's sandboxed Jinja, so {{ _("...") }} keeps working
     if settings.login_custom_disclaimer and settings.html_disclaimer:
         return render_template(settings.html_disclaimer, context)
 
-    # Build from structured fields
-    title_color = settings.login_title_color or "#4682B4"
-    tagline = settings.login_tagline or ""
-    entity = settings.login_copyright_entity or ""
-    terms_url = settings.login_terms_url or ""
-    privacy_url = settings.login_privacy_url or ""
+    # Build from structured fields: the login page is public, so escape and validate them
+    title_color = safe_color(settings.login_title_color, "#4682B4")
+    tagline = escape_html(settings.login_tagline or "")
+    entity = escape_html(settings.login_copyright_entity or "")
+    terms_url = escape_html(safe_url(settings.login_terms_url) or "")
+    privacy_url = escape_html(safe_url(settings.login_privacy_url) or "")
     year = datetime.datetime.now().year
 
     parts = []
 
     if tagline:
         parts.append(
-            f'<h4 style="color: {title_color};">{frappe._(tagline)}</h4>'
+            f'<h4 style="color: {title_color};">{escape_html(frappe._(settings.login_tagline))}</h4>'
         )
 
     links = []
@@ -72,15 +94,17 @@ def get_context(context):
         return context
 
     # Modify or expand context
-    context.imagelogin = frappe.db.get_single_value('pibiFrappe Settings', 'image_login')
-    context.blurimage = frappe.db.get_single_value('pibiFrappe Settings', 'blur_image')
-    context.imagedarkening = frappe.db.get_single_value('pibiFrappe Settings', 'image_darkening')
-    context.fontfamily = frappe.db.get_single_value('pibiFrappe Settings', 'font_family')
+    # These go into CSS inside <style>: validate them, the login page is public
+    image = safe_url(frappe.db.get_single_value('pibiFrappe Settings', 'image_login'))
+    context.imagelogin = f'"{image}"' if image else "none"
+    context.blurimage = 1 if frappe.db.get_single_value('pibiFrappe Settings', 'blur_image') else 0
+    context.imagedarkening = min(max(flt(frappe.db.get_single_value('pibiFrappe Settings', 'image_darkening')), 0), 1)
+    context.fontfamily = safe_css_text(frappe.db.get_single_value('pibiFrappe Settings', 'font_family'), "sans-serif")
 
     # Convert hex colors to RGB components for CSS rgb() usage
-    bg_hex = frappe.db.get_single_value('pibiFrappe Settings', 'login_bg_color') or "#CCDEEC"
-    title_hex = frappe.db.get_single_value('pibiFrappe Settings', 'login_title_color') or "#4682B4"
-    access_hex = frappe.db.get_single_value('pibiFrappe Settings', 'login_access_color') or "#182F2D"
+    bg_hex = safe_color(frappe.db.get_single_value('pibiFrappe Settings', 'login_bg_color'), "#CCDEEC")
+    title_hex = safe_color(frappe.db.get_single_value('pibiFrappe Settings', 'login_title_color'), "#4682B4")
+    access_hex = safe_color(frappe.db.get_single_value('pibiFrappe Settings', 'login_access_color'), "#182F2D")
 
     bg_r, bg_g, bg_b = hex_to_rgb(bg_hex)
     tc_r, tc_g, tc_b = hex_to_rgb(title_hex)
