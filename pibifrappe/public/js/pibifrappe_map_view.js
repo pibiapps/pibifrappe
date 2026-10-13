@@ -8,41 +8,32 @@ const OriginalMapView = frappe.views.MapView;
 
 // Override the MapView class
 frappe.views.MapView = class CustomMapView extends OriginalMapView {
-    async render_map_view() {
-        // Call the parent render_map_view to set up the map
-        this.map_id = frappe.dom.get_unique_id();
-        this.$result.html(`<div id="${this.map_id}" class="map-view-container"></div>`);
-        L.Icon.Default.imagePath = frappe.utils.map_defaults.image_path;
-        this.map = L.map(this.map_id).setView(
-            [43.5453, -5.6615],
-            frappe.utils.map_defaults.zoom
-        );
-        L.tileLayer(frappe.utils.map_defaults.tiles, frappe.utils.map_defaults.options).addTo(
-            this.map
-        );
-        L.control.scale().addTo(this.map);
-        
-        if (this.coords.features && this.coords.features.length) {
-            // pibiFrappe Map is System Manager-only config; the server returns it to anyone who can read this doctype
-            frappe.xcall('pibifrappe.api.get_map_config', {
-                doctype: this.doctype
-            }).then(docm => {
-                if (docm) {
-                    if (docm.document === this.doctype) {
-                        this.map.setView([docm.latitude, docm.longitude], docm.zoom);
-                        this.renderDocmPoints(docm);
-                        // Fit bounds to show all markers for Employee Checkin
-                        this.fitBoundsToMarkers();
-                    }
-                } else {
-                    // Use default rendering for other doctypes
-                    this.renderDefaultPoints();
-                    // Pan to the last coordinate for other doctypes
-                    let lastCoords = this.coords.features[0].geometry.coordinates.reverse();
-                    this.map.panTo(lastCoords, 8);
-                }
-            });
+    // Frappe v15 MapView: setup_view() builds the map once and render() calls
+    // render_map_data() after get_coords() on every refresh. The old
+    // render_map_view() hook is no longer called.
+    render_map_data() {
+        if (this.markerLayer) {
+            this.map.removeLayer(this.markerLayer);
+            this.markerLayer = null;
         }
+        if (!(this.coords && this.coords.features && this.coords.features.length)) {
+            return;
+        }
+        const token = (this._pfp_render_token = (this._pfp_render_token || 0) + 1);
+        // pibiFrappe Map is System Manager-only config; the server returns it to anyone who can read this doctype
+        frappe.xcall('pibifrappe.api.get_map_config', {
+            doctype: this.doctype
+        }).then(async (docm) => {
+            if (token !== this._pfp_render_token) return;
+            if (docm && docm.document === this.doctype) {
+                this.map.setView([docm.latitude, docm.longitude], docm.zoom);
+                this.markerLayer = L.featureGroup().addTo(this.map);
+                await this.renderDocmPoints(docm);
+                this.fitBoundsToMarkers();
+            } else {
+                super.render_map_data();
+            }
+        });
     }
 
     async renderDocmPoints(docm) {
@@ -173,27 +164,11 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                     maxWidth: "70vw",
                     className: 'docm-popup'
                 })
-                .addTo(this.map);
+                .addTo(this.markerLayer || this.map);
             
             // Store marker for bounds calculation
             this.docmMarkers.push(marker);
         }
-    }
-
-    renderDefaultPoints() {
-        // Default rendering for other doctypes
-        this.coords.features.forEach((feature) => {
-            const popupContent = `
-                <div class="p-3">
-                    <div class="font-bold mb-2">${frappe.utils.escape_html(String(feature.properties.name))}</div>
-                    <a href="/app/${frappe.router.slug(this.doctype)}/${encodeURIComponent(feature.properties.name)}">${__("View Details")}</a>
-                </div>
-            `;
-            
-            L.geoJSON(feature)
-                .bindPopup(popupContent)
-                .addTo(this.map);
-        });
     }
 
     async getDocmPopupContent(props, docm) {
