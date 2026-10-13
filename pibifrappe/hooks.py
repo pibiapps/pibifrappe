@@ -173,9 +173,10 @@ scheduler_events = {
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "pibifrappe.event.get_events"
-# }
+override_whitelisted_methods = {
+	# Old URL of the Server Script «pFP SQL EXE»
+	"pfp-sql-exe": "pibifrappe.pibifrappe.sql_api.execute",
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
