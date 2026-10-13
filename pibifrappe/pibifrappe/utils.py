@@ -478,7 +478,12 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
     try:
         return _backup_and_upload_to_nc_ftp(forced_exec=forced_exec)
     except Exception:
-        report_backup_failure(frappe.get_traceback())
+        # The worker (execute_job) rolls the job's transaction back when it raises: start from a
+        # clean transaction so report_backup_failure commits the Error Log before re-raising,
+        # otherwise the log would vanish and the notification would point at a missing record.
+        traceback = frappe.get_traceback()
+        frappe.db.rollback()
+        report_backup_failure(traceback)
         raise
 
 
@@ -491,13 +496,18 @@ def ftp_tls_enabled():
 
 
 def report_backup_failure(message):
-    """Error Log plus a notification (bell, and e-mail per the user's settings) to System Managers."""
+    """Error Log plus a notification (bell, and e-mail per the user's settings) to System Managers.
+
+    Commits the current transaction: the Error Log must exist before the notification job that
+    links to it is queued, and must survive a later rollback of the backup job.
+    """
     from frappe.desk.doctype.notification_log.notification_log import (
         enqueue_create_notification,
     )
     from frappe.utils.user import get_users_with_role
 
     error_log = frappe.log_error(title="pibiFrappe backup failed", message=message)
+    frappe.db.commit()
     # Administrator is not listed by get_users_with_role: it gets the alert when nobody else would.
     # Notification Logs are addressed by e-mail.
     users = get_users_with_role("System Manager") or ["Administrator"]
