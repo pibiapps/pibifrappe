@@ -6,7 +6,6 @@ import math
 import requests
 import hashlib
 
-from frappe.utils.file_manager import get_file_path, save_file
 from frappe import get_doc, _, msgprint, throw, enqueue
 from email import policy
 from email.parser import BytesParser
@@ -77,7 +76,7 @@ def save_attachment_dedup(attachment, doctype, docname):
         'content': content,
         'content_type': attachment.get('content_type', 'application/octet-stream')
     })
-    file_doc.insert(ignore_permissions=True)
+    file_doc.insert()
     return {"filename": attachment['filename'], "duplicate": False}
 
 
@@ -308,9 +307,12 @@ def parse_msg(file_path):
 def import_email_file(doctype, docname, email_file):
     """Unified email import supporting .eml and .msg formats.
     Parses headers, body, and attachments with deduplication."""
-    filename = email_file.split("/files/")[1]
-    file_path = get_file_path(filename)
-    ext = os.path.splitext(filename)[1].lower()
+    frappe.has_permission(doctype, "write", docname, throw=True)
+    # Look the upload up by its full URL: a bare file name may match another document's file
+    file_doc = frappe.get_doc("File", {"file_url": email_file})
+    file_doc.check_permission("read")
+    file_path = file_doc.get_full_path()
+    ext = os.path.splitext(file_doc.file_name or "")[1].lower()
 
     if ext == '.eml':
         parsed = parse_eml(file_path)
@@ -352,15 +354,10 @@ def import_email_file(doctype, docname, email_file):
 
 
 @frappe.whitelist()
-def import_eml(doctype, docname, eml_file):
-    """Backward-compatible wrapper. Use import_email_file instead."""
-    return import_email_file(doctype, docname, eml_file)
-
-
-@frappe.whitelist()
 def create_communication(args):
     """Create a Communication document from parsed email data."""
     args = frappe.parse_json(args)
+    frappe.has_permission(args.get('contact_doctype'), "write", args.get('contact'), throw=True)
     date = convert_date(args.get('date'))
 
     # Use from_email if available; if no valid email, use current user
@@ -402,6 +399,8 @@ def create_communication(args):
         comm_data['in_reply_to'] = args.get('in_reply_to')
 
     communication = get_doc(comm_data)
+    # The user can write to the referenced document (checked above); a Communication
+    # needs no permission of its own to be linked to it
     communication.insert(ignore_permissions=True)
 
     return communication.as_dict()
