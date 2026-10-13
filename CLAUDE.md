@@ -99,7 +99,7 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 ### API Endpoints
 
 Whitelisted methods in **`pibifrappe.pibifrappe.utils`**:
-- `import_email_file(doctype, docname, email_file)` — Unified .eml/.msg parser with Message-ID deduplication and attachment content-hash deduplication. Requires write permission on the target document and read permission on the uploaded file
+- `import_email_file(doctype, docname, file_name, email_file=None)` — Unified .eml/.msg parser with Message-ID deduplication and attachment content-hash deduplication. `file_name` is the uploaded File's name (several Files can share a URL with pibidrive dedup; the URL alone is accepted only when exactly one File has it); the bytes are read with `File.get_content()`, so external storage works. Requires write permission on the target document and read permission on that File
 - `create_communication(args)` — Creates Communication document from parsed email data with threading support. Requires write permission on the referenced document
 - `haversine(lon1, lat1, lon2, lat2)` — Distance in meters between two coordinates (pure maths, any logged-in user)
 - `get_coordinates_from_address(...)` — Nominatim geocoding

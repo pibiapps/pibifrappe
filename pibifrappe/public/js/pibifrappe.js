@@ -525,6 +525,8 @@ frappe.router.on("change", () => {
                                                 frappe.call({
                                                     method: 'pibifrappe.pibifrappe.utils.import_email_file',
                                                     args: {
+                                                        // The File's name: several Files can share a URL (pibidrive dedup)
+                                                        'file_name': dialog.fields_dict.email_file.pfp_file_name || null,
                                                         'email_file': fileUrl,
                                                         'doctype': frm.doc.doctype,
                                                         'docname': frm.doc.name
@@ -615,6 +617,13 @@ frappe.router.on("change", () => {
                                         });
                                     }
                                 });
+                                // Keep the uploaded File's name next to its URL (the Attach control only stores the URL)
+                                const email_control = dialog.fields_dict.email_file;
+                                const on_upload_complete = email_control.on_upload_complete.bind(email_control);
+                                email_control.on_upload_complete = (attachment) => {
+                                    email_control.pfp_file_name = attachment && attachment.name;
+                                    return on_upload_complete(attachment);
+                                };
                                 dialog.show();
                             });
                         }

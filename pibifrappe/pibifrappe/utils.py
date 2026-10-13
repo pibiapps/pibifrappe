@@ -6,6 +6,7 @@ import hashlib
 import math
 import os
 import re
+import tempfile
 import time
 from email import policy
 from email.parser import BytesParser
@@ -109,10 +110,9 @@ def convert_date(date_str):
     return frappe.utils.today()
 
 
-def parse_eml(file_path):
-    """Parse .eml file and return structured email data."""
-    with open(file_path, 'rb') as f:
-        msg = BytesParser(policy=policy.default).parse(f)
+def parse_eml(content):
+    """Parse the bytes of an .eml file and return structured email data."""
+    msg = BytesParser(policy=policy.default).parsebytes(content)
 
     subject = msg.get('Subject', '')
     from_ = msg.get('From', '')
@@ -217,10 +217,19 @@ def format_sender(raw):
     return name
 
 
-def parse_msg(file_path):
-    """Parse Microsoft Outlook .msg file and return structured email data."""
+def parse_msg(content):
+    """Parse the bytes of a Microsoft Outlook .msg file and return structured email data."""
     import extract_msg
 
+    # extract_msg wants a path: the File may live on external storage, so write its bytes
+    # to a temporary file that is removed once parsed
+    with tempfile.NamedTemporaryFile(suffix=".msg") as tmp:
+        tmp.write(content)
+        tmp.flush()
+        return _parse_msg_file(extract_msg, tmp.name)
+
+
+def _parse_msg_file(extract_msg, file_path):
     with extract_msg.Message(file_path) as msg:
         subject = clean_msg_str(msg.subject)
         sender = clean_msg_str(msg.sender)
@@ -309,22 +318,31 @@ def parse_msg(file_path):
 
 
 @frappe.whitelist()
-def import_email_file(doctype, docname, email_file):
+def import_email_file(doctype, docname, file_name=None, email_file=None):
     """Unified email import supporting .eml and .msg formats.
-    Parses headers, body, and attachments with deduplication."""
-    frappe.has_permission(doctype, "write", docname, throw=True)
-    # Look the upload up by its full URL: a bare file name may match another document's file
-    file_doc = frappe.get_doc("File", {"file_url": email_file})
-    file_doc.check_permission("read")
-    file_path = file_doc.get_full_path()
-    ext = os.path.splitext(file_doc.file_name or "")[1].lower()
+    Parses headers, body, and attachments with deduplication.
 
-    if ext == '.eml':
-        parsed = parse_eml(file_path)
-    elif ext == '.msg':
-        parsed = parse_msg(file_path)
-    else:
+    file_name is the name of the uploaded File. Several Files can share one file_url
+    (pibidrive deduplicates content), so the URL (email_file, kept for old callers) is only
+    accepted when exactly one File has it."""
+    frappe.has_permission(doctype, "write", docname, throw=True)
+    if not file_name:
+        matches = frappe.get_all("File", filters={"file_url": email_file}, pluck="name", limit=2) if email_file else []
+        if len(matches) != 1:
+            frappe.throw(_("Upload the email file again: it could not be identified."))
+        file_name = matches[0]
+    file_doc = frappe.get_doc("File", file_name)
+    file_doc.check_permission("read")
+    ext = os.path.splitext(file_doc.file_name or file_doc.file_url or "")[1].lower()
+
+    if ext not in (".eml", ".msg"):
         frappe.throw(_("Unsupported format. Please upload .eml or .msg files."))
+
+    # get_content() reads through the File (local disk or external storage); it decodes text
+    content = file_doc.get_content()
+    if isinstance(content, str):
+        content = content.encode()
+    parsed = parse_eml(content) if ext == ".eml" else parse_msg(content)
 
     # Check for duplicate email by Message-ID on this record
     parsed['is_duplicate_email'] = False
