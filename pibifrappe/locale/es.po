@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pibiFrappe VERSION\n"
 "Report-Msgid-Bugs-To: pibico.sl@gmail.com\n"
-"POT-Creation-Date: 2026-10-13 10:39+0000\n"
-"PO-Revision-Date: 2025-10-31 14:16-0945\n"
+"POT-Creation-Date: 2026-10-13 13:20-0215\n"
+"PO-Revision-Date: 2025-10-31 14:16-1015\n"
 "Last-Translator: pibico.sl@gmail.com\n"
 "Language-Team: pibico.sl@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -34,14 +34,8 @@ msgstr "<="
 
 #. Content of the 'comment' (HTML) field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid ""
-"<p>It will perform a daily backup that is stored on Nextcloud.<br>Backups"
-" from the last 7 days will be kept for the database, and only the backup "
-"from the last day will be kept for the files.</p><p></p>"
-msgstr ""
-"<p>Hará una copia de seguridad diaria que se guarda en Nextcloud.<br>De "
-"la base de datos se conservan las copias de los últimos 7 días y, de los "
-"archivos, solo la del último día.</p><p></p>"
+msgid "<p>It will perform a daily backup that is stored on Nextcloud.<br>Backups from the last 7 days will be kept for the database, and only the backup from the last day will be kept for the files.</p><p></p>"
+msgstr "<p>Hará una copia de seguridad diaria que se guarda en Nextcloud.<br>De la base de datos se conservan las copias de los últimos 7 días y, de los archivos, solo la del último día.</p><p></p>"
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
@@ -52,6 +46,10 @@ msgstr ">"
 #: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid ">="
 msgstr ">="
+
+#: pibifrappe/public/js/address.js:143
+msgid "A record already exists for: {0}"
+msgstr "Ya existe un registro para: {0}"
 
 #. Label of a Data field in DocType 'pibiFrappe Route Type'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
@@ -90,11 +88,11 @@ msgstr "Permitir el acceso al menú principal en los formularios"
 msgid "Allow access to the main menu in lists"
 msgstr "Permitir el acceso al menú principal en las listas"
 
-#: pibifrappe/public/js/pibifrappe.js:713
+#: pibifrappe/public/js/pibifrappe.js:708
 msgid "Are you sure you want to delete the attachment?"
 msgstr "¿Seguro que quieres eliminar el archivo adjunto?"
 
-#: pibifrappe/public/js/pibifrappe.js:504
+#: pibifrappe/public/js/pibifrappe.js:499
 msgid "Attach email file (.eml or .msg)"
 msgstr "Adjuntar archivo de correo (.eml o .msg)"
 
@@ -103,7 +101,7 @@ msgstr "Adjuntar archivo de correo (.eml o .msg)"
 msgid "Attachment description"
 msgstr "Descripción del archivo adjunto"
 
-#: pibifrappe/public/js/pibifrappe.js:584
+#: pibifrappe/public/js/pibifrappe.js:579
 msgid "BCC"
 msgstr "CCO"
 
@@ -111,11 +109,6 @@ msgstr "CCO"
 #: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
 msgid "BPMN"
 msgstr "BPMN"
-
-#: pibifrappe/templates/pfp_login.html:267
-#: pibifrappe/templates/pfp_login.html:298
-msgid "Back to Login"
-msgstr "Volver a Iniciar sesión"
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -132,7 +125,7 @@ msgstr ""
 msgid "Backup copy to Nextcloud and/or to a server via FTP"
 msgstr "Copia de seguridad en Nextcloud o en un servidor por FTP (o en ambos)"
 
-#: pibifrappe/pibifrappe/utils.py:579
+#: pibifrappe/pibifrappe/utils.py:585
 msgid "Backup queued successfully."
 msgstr "La copia de seguridad se ha puesto en cola."
 
@@ -141,11 +134,11 @@ msgstr "La copia de seguridad se ha puesto en cola."
 msgid "Blur the transition to the image"
 msgstr "Desenfocar la transición a la imagen"
 
-#: pibifrappe/public/js/pibifrappe.js:586
+#: pibifrappe/public/js/pibifrappe.js:581
 msgid "Body"
 msgstr "Cuerpo"
 
-#: pibifrappe/public/js/pibifrappe.js:583
+#: pibifrappe/public/js/pibifrappe.js:578
 msgid "CC"
 msgstr "CC"
 
@@ -255,7 +248,7 @@ msgstr "Colores para el tema Frappé claro"
 msgid "Condition"
 msgstr "Condición"
 
-#: pibifrappe/public/js/pibifrappe.js:587
+#: pibifrappe/public/js/pibifrappe.js:582
 msgid "Content"
 msgstr "Contenido"
 
@@ -268,10 +261,6 @@ msgstr "Titular del copyright"
 #: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "Counter"
 msgstr "Contador"
-
-#: pibifrappe/templates/pfp_login.html:228
-msgid "Create a {0} Account"
-msgstr "Crear una cuenta {0}"
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -293,18 +282,14 @@ msgstr "Pie de página en HTML personalizado"
 msgid "Custom login page"
 msgstr "Página de inicio de sesión personalizada"
 
-#: pibifrappe/public/js/pibifrappe.js:585
+#: pibifrappe/public/js/pibifrappe.js:580
 msgid "Date"
 msgstr "Fecha"
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid ""
-"Decimal separator adapted to the device keyboard (Float, Currency, "
-"Percent)"
-msgstr ""
-"Separador decimal adaptado al teclado del dispositivo (Float, Currency, "
-"Percent)"
+msgid "Decimal separator adapted to the device keyboard (Float, Currency, Percent)"
+msgstr "Separador decimal adaptado al teclado del dispositivo (Float, Currency, Percent)"
 
 #. Label of a Small Text field in DocType 'pibiFrappe Complex Notification'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
@@ -318,18 +303,13 @@ msgstr "Grado de oscurecimiento de la imagen en el teléfono móvil"
 
 #. Label of a Data field in DocType 'pibiFrappe Query'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
-#: pibifrappe/public/js/pibifrappe.js:631
+#: pibifrappe/public/js/pibifrappe.js:626
 msgid "Description"
 msgstr "Descripción"
 
-#: pibifrappe/public/js/pibifrappe.js:648
+#: pibifrappe/public/js/pibifrappe.js:643
 msgid "Description updated successfully"
 msgstr "Descripción actualizada correctamente"
-
-#. Name of a role
-#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Desk User"
-msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Step BPMN'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
@@ -341,6 +321,10 @@ msgstr ""
 msgid "DocType map view"
 msgstr "Vista de mapa de tipo de documento"
 
+#: pibifrappe/pibifrappe/utils.py:418
+msgid "DocType {0} not found"
+msgstr "No se encuentra el DocType {0}"
+
 #. Label of a Link field in DocType 'pibiFrappe Document'
 #. Label of a Link field in DocType 'pibiFrappe Map'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_document/pibifrappe_document.json
@@ -348,21 +332,11 @@ msgstr "Vista de mapa de tipo de documento"
 msgid "Document"
 msgstr "Documento"
 
-#: pibifrappe/templates/pfp_login.html:205
-#: pibifrappe/templates/pfp_login.html:221
-msgid "Don't have an account?"
-msgstr "¿No tiene una cuenta?"
+#: pibifrappe/public/js/address.js:200
+msgid "ESC."
+msgstr "ESC."
 
-#: pibifrappe/templates/pfp_login.html:7
-msgid "Email"
-msgstr "Correo electrónico"
-
-#: pibifrappe/templates/pfp_login.html:250
-#: pibifrappe/templates/pfp_login.html:282
-msgid "Email Address"
-msgstr "Dirección de correo electrónico"
-
-#: pibifrappe/public/js/pibifrappe.js:606
+#: pibifrappe/public/js/pibifrappe.js:601
 msgid "Email imported successfully"
 msgstr "Correo importado correctamente"
 
@@ -379,12 +353,8 @@ msgstr "Igual a"
 #. Description of the 'Font Family' (Data) field in DocType 'pibiFrappe
 #. Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid ""
-"Ex.: \"Verdana\", \"Tahoma\", \"Segoe UI\", \"Helvetica\", \"Arial\", "
-"\"Figtree\""
-msgstr ""
-"Ej.: \"Verdana\", \"Tahoma\", \"Segoe UI\", \"Helvetica\", \"Arial\", "
-"\"Figtree\""
+msgid "Ex.: \"Verdana\", \"Tahoma\", \"Segoe UI\", \"Helvetica\", \"Arial\", \"Figtree\""
+msgstr "Ej.: \"Verdana\", \"Tahoma\", \"Segoe UI\", \"Helvetica\", \"Arial\", \"Figtree\""
 
 #. Label of a Data field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -411,15 +381,15 @@ msgstr "Usuario FTP"
 msgid "Field"
 msgstr "Campo"
 
+#: pibifrappe/public/js/address.js:135
+msgid "Fill all fields for automatic location"
+msgstr "Rellene todos los campos para la localización automática"
+
 #. Description of the 'Remove previous versions' (Check) field in DocType
 #. 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid ""
-"First load and then delete the previous version. <br>You need to add the "
-"size of the largest file to your storage space."
-msgstr ""
-"Primero sube la copia y después borra la versión anterior. <br>Necesitas "
-"en el almacenamiento espacio libre para el archivo más grande."
+msgid "First load and then delete the previous version. <br>You need to add the size of the largest file to your storage space."
+msgstr "Primero sube la copia y después borra la versión anterior. <br>Necesitas en el almacenamiento espacio libre para el archivo más grande."
 
 #. Label of a Data field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -436,20 +406,11 @@ msgstr "Titular del copyright en el pie"
 msgid "Footer view"
 msgstr "Vista de pie de página"
 
-#: pibifrappe/templates/pfp_login.html:35
-msgid "Forgot Password?"
-msgstr "¿Olvidó su contraseña?"
-
-#: pibifrappe/templates/pfp_login.html:145
-#: pibifrappe/templates/pfp_login.html:228
-msgid "Frappe"
-msgstr "Frappe"
-
-#: pibifrappe/public/js/pibifrappe.js:581
+#: pibifrappe/public/js/pibifrappe.js:576
 msgid "From"
 msgstr "Desde"
 
-#: pibifrappe/public/js/pibifrappe.js:663
+#: pibifrappe/public/js/pibifrappe.js:658
 msgid "Go to File Form"
 msgstr "Registro del archivo"
 
@@ -457,10 +418,6 @@ msgstr "Registro del archivo"
 #: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
 msgid "HTML Help"
 msgstr "Ayuda HTML"
-
-#: pibifrappe/templates/pfp_login.html:236
-msgid "Home"
-msgstr "Inicio"
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -472,15 +429,15 @@ msgstr "Desplazamiento horizontal en la vista de lista"
 msgid "Illustration"
 msgstr "Ilustración"
 
-#: pibifrappe/public/js/pibifrappe.js:592
+#: pibifrappe/public/js/pibifrappe.js:587
 msgid "Import"
 msgstr "Importar"
 
-#: pibifrappe/public/js/pibifrappe.js:496
+#: pibifrappe/public/js/pibifrappe.js:491
 msgid "Import Email"
 msgstr "Importar correo"
 
-#: pibifrappe/public/js/pibifrappe.js:498
+#: pibifrappe/public/js/pibifrappe.js:493
 msgid "Import Email (.eml / .msg)"
 msgstr "Importar correo (.eml / .msg)"
 
@@ -509,14 +466,14 @@ msgstr "Info"
 msgid "Information to display"
 msgstr "Información a mostrar"
 
+#: pibifrappe/public/js/address.js:85
+msgid "Invalid GeoJSON format."
+msgstr "Formato GeoJSON no válido."
+
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Is"
 msgstr "Es"
-
-#: pibifrappe/templates/pfp_login.html:157
-msgid "Javascript is disabled on your browser"
-msgstr "JavaScript está deshabilitado en su navegador"
 
 #. Label of a Data field in DocType 'pibiFrappe Map Info'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
@@ -543,10 +500,6 @@ msgstr "Documento enlazado"
 msgid "List view button visible"
 msgstr "Botón de vista de lista visible"
 
-#: pibifrappe/templates/pfp_login.html:42
-msgid "Login"
-msgstr "Iniciar sesión"
-
 #. Label of a Section Break field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Login Colors"
@@ -557,27 +510,10 @@ msgstr "Colores del inicio de sesión"
 msgid "Login Disclaimer"
 msgstr "Aviso legal del inicio de sesión"
 
-#: pibifrappe/templates/pfp_login.html:183
-msgid "Login With {0}"
-msgstr "Iniciar sesión con {0}"
-
 #. Label of a Tab Break field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Login page"
 msgstr "Página de inicio de sesión"
-
-#: pibifrappe/templates/pfp_login.html:145
-msgid "Login to"
-msgstr "Acceso a"
-
-#: pibifrappe/templates/pfp_login.html:192
-#: pibifrappe/templates/pfp_login.html:276
-msgid "Login with Email Link"
-msgstr "Iniciar sesión con enlace de correo electrónico"
-
-#: pibifrappe/templates/pfp_login.html:46
-msgid "Login with LDAP"
-msgstr "Iniciar sesión con LDAP"
 
 #. Label of a Float field in DocType 'pibiFrappe Map'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
@@ -633,10 +569,18 @@ msgstr "Cambio de marcador"
 msgid "Marker field"
 msgstr "Campo de marcador"
 
+#: pibifrappe/public/js/address.js:77
+msgid "Marker moved to coordinates [lng, lat]: "
+msgstr "Marcador movido a las coordenadas [lng, lat]: "
+
 #. Label of a Table field in DocType 'pibiFrappe Map'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Markers"
 msgstr "Marcadores"
+
+#: pibifrappe/public/js/pibifrappe.js:411
+msgid "Multiconnection"
+msgstr "Multiconexión"
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -688,14 +632,14 @@ msgstr "No se parece a"
 #. Description of the 'Custom login page' (Check) field in DocType 'pibiFrappe
 #. Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid ""
-"Off: the standard Frappe login page. On: the login page with the image, "
-"colours and disclaimer below."
-msgstr ""
-"Apagado: la página de inicio de sesión estándar de Frappe. Encendido: la "
-"página con la imagen, los colores y el aviso legal de abajo."
+msgid "Off: the standard Frappe login page. On: the login page with the image, colours and disclaimer below."
+msgstr "Apagado: la página de inicio de sesión estándar de Frappe. Encendido: la página con la imagen, los colores y el aviso legal de abajo."
 
-#: pibifrappe/public/js/pibifrappe.js:656
+#: pibifrappe/pibifrappe/sql_api.py:70
+msgid "Only a single SELECT statement can run through the SQL API"
+msgstr "La API SQL solo ejecuta una única sentencia SELECT"
+
+#: pibifrappe/public/js/pibifrappe.js:651
 msgid "Open file"
 msgstr "Abrir archivo"
 
@@ -734,11 +678,7 @@ msgstr "PC Ver el enlace en el panel derecho"
 msgid "PC View records from the list view in the right panel"
 msgstr "PC Ver los registros de la lista en el panel derecho"
 
-#: pibifrappe/templates/pfp_login.html:21
-msgid "Password"
-msgstr "Contraseña"
-
-#: pibifrappe/public/js/pibifrappe.js:512
+#: pibifrappe/public/js/pibifrappe.js:507
 msgid "Please upload an .eml or .msg file."
 msgstr "Sube un archivo .eml o .msg."
 
@@ -783,10 +723,6 @@ msgstr "Borrar las versiones anteriores"
 msgid "Report view use the entire vertical space"
 msgstr "La vista del informe ocupa todo el espacio vertical"
 
-#: pibifrappe/templates/pfp_login.html:265
-msgid "Reset Password"
-msgstr "Restablecer contraseña"
-
 #. Label of a Data field in DocType 'pibiFrappe Route Type'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
 msgid "Route Type"
@@ -807,17 +743,9 @@ msgstr "API SQL RESTful ( /api/method/pfp-sql-exe )"
 msgid "SVG BPMN"
 msgstr "SVG BPMN"
 
-#: pibifrappe/public/js/pibifrappe.js:638
+#: pibifrappe/public/js/pibifrappe.js:633
 msgid "Save description"
 msgstr "Guardar Descripción"
-
-#: pibifrappe/templates/pfp_login.html:296
-msgid "Send login link"
-msgstr "Enviar enlace de inicio de sesión."
-
-#: pibifrappe/templates/pfp_login.html:30
-msgid "Show"
-msgstr "Mostrar"
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -828,19 +756,6 @@ msgstr "Mostrar el icono «Powered by»"
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Side image of the login"
 msgstr "Imagen lateral del inicio de sesión"
-
-#: pibifrappe/templates/pfp_login.html:206
-#: pibifrappe/templates/pfp_login.html:222
-msgid "Sign up"
-msgstr "Registrarse"
-
-#: pibifrappe/templates/pfp_login.html:234
-msgid "Signup Disabled"
-msgstr "Registro deshabilitado"
-
-#: pibifrappe/templates/pfp_login.html:235
-msgid "Signups have been disabled for this website."
-msgstr "Los registros están deshabilitados para este sitio web."
 
 #. Label of a Section Break field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -884,7 +799,7 @@ msgstr "Hoja de estilo"
 
 #. Label of a Data field in DocType 'pibiFrappe Complex Notification'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
-#: pibifrappe/public/js/pibifrappe.js:580
+#: pibifrappe/public/js/pibifrappe.js:575
 msgid "Subject"
 msgstr "Asunto"
 
@@ -943,32 +858,25 @@ msgstr "URL de las condiciones de uso"
 #. Description of a DocType
 #: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
 msgid ""
-"This DocType records that an event or incident has occurred, the "
-"detection of which requires a complex algorithm.\n"
+"This DocType records that an event or incident has occurred, the detection of which requires a complex algorithm.\n"
 "\n"
 "1. A script with this algorithm must exist to record it.\n"
 "\n"
-"2. You must also create a record in Notification for this Document Type "
-"and set Send Alert On to \"New\" and Condition: \n"
-"doc.code == \"Include the code you are using in your script for that "
-"event\"\n"
-"You can directly assign {{ doc.subject }} and {{ doc.default_message }} "
-"as the values ​​for those fields in Notification.\n"
+"2. You must also create a record in Notification for this Document Type and set Send Alert On to \"New\" and Condition: \n"
+"doc.code == \"Include the code you are using in your script for that event\"\n"
+"You can directly assign {{ doc.subject }} and {{ doc.default_message }} as the values ​​for those fields in Notification.\n"
 "\n"
 msgstr ""
-"Este DocType registra que ha ocurrido un evento o incidente cuya "
-"detección requiere un algoritmo complejo.\n"
+"Este DocType registra que ha ocurrido un evento o incidente cuya detección requiere un algoritmo complejo.\n"
 "\n"
 "1. Debe existir un script con ese algoritmo que lo registre.\n"
 "\n"
-"2. También hay que crear un registro en Notification para este tipo de "
-"documento con «Send Alert On» en «New» y la condición: \n"
+"2. También hay que crear un registro en Notification para este tipo de documento con «Send Alert On» en «New» y la condición: \n"
 "doc.code == \"Incluye el código que usas en tu script para ese evento\"\n"
-"Puedes asignar directamente {{ doc.subject }} y {{ doc.default_message }}"
-" como valores de esos campos en Notification.\n"
+"Puedes asignar directamente {{ doc.subject }} y {{ doc.default_message }} como valores de esos campos en Notification.\n"
 "\n"
 
-#: pibifrappe/public/js/pibifrappe.js:536
+#: pibifrappe/public/js/pibifrappe.js:531
 msgid "This email has already been imported to this record."
 msgstr "Este correo ya se había importado en este registro."
 
@@ -989,13 +897,9 @@ msgstr "Color del título"
 msgid "Title field"
 msgstr "Campo de título"
 
-#: pibifrappe/public/js/pibifrappe.js:582
+#: pibifrappe/public/js/pibifrappe.js:577
 msgid "To"
 msgstr "Para"
-
-#: pibifrappe/templates/pfp_login.html:159
-msgid "To enable it follow the instructions in the following link: {0}"
-msgstr "Para habilitarlo, siga las instrucciones del siguiente enlace: {0}"
 
 #. Description of the 'Include files' (Check) field in DocType 'pibiFrappe
 #. Settings'
@@ -1020,7 +924,7 @@ msgstr "Abreviatura de dos caracteres"
 msgid "Type"
 msgstr "Tipo"
 
-#: pibifrappe/pibifrappe/utils.py:325
+#: pibifrappe/pibifrappe/utils.py:327
 msgid "Unsupported format. Please upload .eml or .msg files."
 msgstr "Formato no admitido. Sube archivos .eml o .msg."
 
@@ -1039,7 +943,7 @@ msgstr "Usar un pie de página en HTML personalizado"
 msgid "Value"
 msgstr "Valor"
 
-#: pibifrappe/public/js/pibifrappe_map_view.js:289
+#: pibifrappe/public/js/pibifrappe_map_view.js:269
 msgid "View Record"
 msgstr "Ver registro"
 
@@ -1051,19 +955,17 @@ msgstr "WebDAV NextCloud"
 #. Description of the 'Origin and destination value equal' (Check) field in
 #. DocType 'pibiFrappe Multiconnect'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
-msgid ""
-"When it is not equal, it is searched for as a value contained in the "
-"destination string"
+msgid "When it is not equal, it is searched for as a value contained in the destination string"
 msgstr "Si no es igual, se busca como un valor contenido en la cadena de destino"
-
-#: pibifrappe/templates/pfp_login.html:159
-msgid "You need to enable JavaScript for your app to work."
-msgstr "Necesitas habilitar JavaScript para que tu aplicación funcione."
 
 #. Label of a Int field in DocType 'pibiFrappe Map'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Zoom"
 msgstr "Zoom"
+
+#: pibifrappe/pibifrappe/utils.py:603
+msgid "doc must be a document"
+msgstr "doc debe ser un documento"
 
 #. Description of the 'WebDAV NextCloud' (Small Text) field in DocType
 #. 'pibiFrappe Settings'
@@ -1071,13 +973,13 @@ msgstr "Zoom"
 msgid "https://nube.pibi.net:5555/remote.php/dav/files/my_user/my_backup_folder"
 msgstr ""
 
-#: pibifrappe/templates/pfp_login.html:10
-msgid "jane@example.com"
-msgstr "juan@ejemplo.com"
+#: pibifrappe/pibifrappe/sql_api.py:63
+msgid "params must be JSON"
+msgstr "params debe ser JSON"
 
-#: pibifrappe/templates/pfp_login.html:173
-msgid "or"
-msgstr "o"
+#: pibifrappe/pibifrappe/sql_api.py:65
+msgid "params must be a JSON object or list"
+msgstr "params debe ser un objeto o una lista JSON"
 
 #. Name of a DocType
 #: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
@@ -1159,11 +1061,11 @@ msgstr "pibiFrappe Step BPMN"
 msgid "pibiFrappe Town"
 msgstr "pibiFrappe Población"
 
-#: pibifrappe/public/js/pibifrappe.js:545
+#: pibifrappe/public/js/pibifrappe.js:540
 msgid "{0} attachment(s) saved"
 msgstr "{0} adjunto(s) guardado(s)"
 
-#: pibifrappe/public/js/pibifrappe.js:548
+#: pibifrappe/public/js/pibifrappe.js:543
 msgid "{0} duplicate(s) skipped"
 msgstr "{0} duplicado(s) omitido(s)"
 
