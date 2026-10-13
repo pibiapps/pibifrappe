@@ -5,7 +5,8 @@ frappe.provide("pibifrappe.address");
 
 frappe.ui.form.on('Address', {
 	refresh(frm) {
-		// your code here
+		// The town as saved: fillStandard compares address_line2 with it when the town changes
+		frm.pfp_last_town = frm.doc.pfp_town;
 		frm.$wrapper.find('button[data-fieldname="pfp_fetch_map"]').removeClass('btn-xs btn-default').addClass('btn-info btn-sm');
 		pibifrappe.address.activateFetch(frm);
 		// refresh runs on every save/reload: rebind instead of stacking handlers
@@ -215,7 +216,14 @@ pibifrappe.address.fillStandard = function (frm) {
     // Read the town record: its name is "{INE code}-{town}" and its municipality link
     // is the INE code, so the readable names come from town and municipality_name
     if (!frm.doc.pfp_town) return;
-    frappe.db.get_value('pibiFrappe Town', frm.doc.pfp_town, ["town", "municipality_name", "province", "ccaa"]).then((r) => {
+    const fields = ["town", "municipality_name", "province", "ccaa"];
+    // The previous town (as loaded, or the last one chosen): its name may sit in address_line2
+    const previous = frm.pfp_last_town !== frm.doc.pfp_town ? frm.pfp_last_town : null;
+    frm.pfp_last_town = frm.doc.pfp_town;
+    Promise.all([
+        frappe.db.get_value('pibiFrappe Town', frm.doc.pfp_town, fields),
+        previous ? frappe.db.get_value('pibiFrappe Town', previous, fields) : Promise.resolve(null),
+    ]).then(([r, prev_r]) => {
         const t = r && r.message;
         if (!t) return;
         const town = (t.town || "").trim();
@@ -224,6 +232,10 @@ pibifrappe.address.fillStandard = function (frm) {
         if (municipality && !town.startsWith(municipality)) {
             frm.set_value('address_line2', town);
             city = municipality;
+        } else if (frm.doc.address_line2 && pibifrappe.address.line2FromTown(prev_r && prev_r.message) === frm.doc.address_line2.trim()) {
+            // The previous town had put its name in address_line2: it no longer applies.
+            // Anything else in address_line2 was typed by the user and stays.
+            frm.set_value('address_line2', '');
         }
         frm.set_value('city', city);
         if (t.province) {
@@ -233,6 +245,14 @@ pibifrappe.address.fillStandard = function (frm) {
             frm.set_value('county', t.ccaa);
         }
     });
+};
+
+// What fillStandard writes to address_line2 for a town record (null when it writes nothing)
+pibifrappe.address.line2FromTown = function (t) {
+    if (!t) return null;
+    const town = (t.town || "").trim();
+    const municipality = (t.municipality_name || "").trim();
+    return municipality && !town.startsWith(municipality) ? town : null;
 };
 
 pibifrappe.address.pasteLatLon = function (e, frm) {
