@@ -29,7 +29,9 @@ UPLOAD_TIMEOUT = 3600  # seconds between bytes while streaming a backup file
 
 @frappe.whitelist()
 def haversine(lon1, lat1, lon2, lat2):
-    R = 6371000  
+    # Pure maths, no data access; arguments arrive as text over HTTP
+    lon1, lat1, lon2, lat2 = (float(v) for v in (lon1, lat1, lon2, lat2))
+    R = 6371000
     phi1 = math.radians(lat1)
     phi2 = math.radians(lat2)
     dphi = math.radians(lat2 - lat1)
@@ -411,6 +413,10 @@ def create_communication(args):
 
 @frappe.whitelist()
 def clear_document_cache(doctype):
+    # Deletes cache keys named after the argument: System Manager only, and only for real doctypes
+    frappe.only_for("System Manager")
+    if not doctype or not frappe.db.exists("DocType", doctype):
+        frappe.throw(_("DocType {0} not found").format(doctype))
     frappe.clear_document_cache(doctype)
     frappe.cache().delete_value(f"report:{doctype}")
     frappe.cache().delete_value(f"doctype:{doctype}")
