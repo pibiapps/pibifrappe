@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pibiFrappe VERSION\n"
 "Report-Msgid-Bugs-To: pibico.sl@gmail.com\n"
-"POT-Creation-Date: 2026-10-13 13:20-0215\n"
-"PO-Revision-Date: 2025-10-31 14:16-1015\n"
+"POT-Creation-Date: 2026-10-13 13:40-0215\n"
+"PO-Revision-Date: 2025-10-31 14:16-1145\n"
 "Last-Translator: pibico.sl@gmail.com\n"
 "Language-Team: pibico.sl@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -21,6 +21,12 @@ msgstr ""
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid " (between 0 and 1)"
 msgstr "(entre 0 y 1)"
+
+#. Description of the 'INE Code' (Data) field in DocType 'pibiFrappe
+#. Municipality'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+msgid "5-digit INE municipality code (also the record name)"
+msgstr "Código INE del municipio, 5 dígitos (también es el nombre del registro)"
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
@@ -424,6 +430,11 @@ msgstr "Ayuda HTML"
 msgid "Horizontal scroll in list view"
 msgstr "Desplazamiento horizontal en la vista de lista"
 
+#. Label of a Data field in DocType 'pibiFrappe Municipality'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+msgid "INE Code"
+msgstr "Código INE"
+
 #. Label of a Small Text field in DocType 'pibiFrappe Query'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
 msgid "Illustration"
@@ -593,6 +604,11 @@ msgstr "Multiconexión para tipos de documento con múltiples enlaces a otros"
 #: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "Municipality"
 msgstr "Municipio"
+
+#. Label of a Data field in DocType 'pibiFrappe Town'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+msgid "Municipality Name"
+msgstr "Nombre del municipio"
 
 #. Label of a Password field in DocType 'pibiFrappe Settings'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
@@ -882,8 +898,10 @@ msgstr "Este correo ya se había importado en este registro."
 
 #. Label of a Data field in DocType 'pibiFrappe BPMN'
 #. Label of a Data field in DocType 'pibiFrappe Multiconnect'
+#. Label of a Data field in DocType 'pibiFrappe Town'
 #: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
 #: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "Title"
 msgstr "Título"
 
@@ -963,9 +981,9 @@ msgstr "Si no es igual, se busca como un valor contenido en la cadena de destino
 msgid "Zoom"
 msgstr "Zoom"
 
-#: pibifrappe/pibifrappe/utils.py:603
-msgid "doc must be a document"
-msgstr "doc debe ser un documento"
+#: pibifrappe/pibifrappe/utils.py:607
+msgid "doc must be a document or a dict"
+msgstr "doc debe ser un documento o un diccionario"
 
 #. Description of the 'WebDAV NextCloud' (Small Text) field in DocType
 #. 'pibiFrappe Settings'
