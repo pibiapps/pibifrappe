@@ -1,27 +1,26 @@
 # Copyright (c) 2025, pibiCo and contributors
 # For license information, please see license.txt
 
-import frappe
-import math
-import requests
+import datetime
 import hashlib
-
-from frappe import get_doc, _, msgprint, throw, enqueue
-from frappe.model.document import Document
+import math
+import os
+import re
+import time
 from email import policy
 from email.parser import BytesParser
 from email.utils import parsedate_to_datetime
-from html import escape as html_escape
-import html2markdown
-import os
-import re
-
-from requests.auth import HTTPBasicAuth
-from frappe.utils.password import get_decrypted_password
-from frappe.utils.backups import scheduled_backup
-import datetime
-import time
 from ftplib import FTP_TLS, error_perm
+from html import escape as html_escape
+
+import frappe
+import html2markdown
+import requests
+from frappe import _, enqueue, get_doc, msgprint, throw
+from frappe.model.document import Document
+from frappe.utils.backups import scheduled_backup
+from frappe.utils.password import get_decrypted_password
+from requests.auth import HTTPBasicAuth
 
 NETWORK_TIMEOUT = 60  # seconds to connect or wait for an answer
 UPLOAD_TIMEOUT = 3600  # seconds between bytes while streaming a backup file
@@ -459,20 +458,20 @@ def get_coordinates_from_address(address=None, city=None, province=None, country
 def backup_and_upload_to_nc_ftp(forced_exec=False):
     """
     Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV.
-    For streaming large files, install: 
+    For streaming large files, install:
         bench pip install requests_toolbelt
     """
     nextcloud_url = frappe.db.get_single_value("pibiFrappe Settings", "webdav")
     ftp_host = frappe.db.get_single_value("pibiFrappe Settings", "ftp_host")
     if (not nextcloud_url or nextcloud_url == "") and (not ftp_host or ftp_host == ""):
         return "Backup not configured in Nextcloud"
-    
+
     include_files = frappe.db.get_single_value("pibiFrappe Settings", "include_files")
     ignore_files = (include_files == 0)
-    
+
     backup = scheduled_backup(
-        ignore_files=ignore_files,  
-        backup_path_db=None,  
+        ignore_files=ignore_files,
+        backup_path_db=None,
         backup_path_files=None,
         backup_path_private_files=None,
         force=forced_exec
@@ -485,11 +484,11 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
     backup_files = [backup.backup_path_db]
     if not ignore_files:
         backup_files += [p for p in (backup.backup_path_files, backup.backup_path_private_files) if p]
-    
+
     remove_versions = frappe.db.get_single_value("pibiFrappe Settings", "remove_versions")
     day_abbr = datetime.datetime.now().strftime("%a")
 
-    if nextcloud_url: 
+    if nextcloud_url:
         username  = frappe.db.get_single_value("pibiFrappe Settings", "nc_user")
         password = get_decrypted_password("pibiFrappe Settings", "pibiFrappe Settings","nc_password")
 
@@ -498,7 +497,7 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
         auth = HTTPBasicAuth(username, password)
 
         for file_path in backup_files:
-            # We've uploaded a new name. 
+            # We've uploaded a new name.
             # We'll keep the same name for file backups and use a different one each week for the database.
             file_name = os.path.basename(file_path)
             if "-files" in file_name:
@@ -507,7 +506,7 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
                 new_filename = re.sub(r"^[^-]+-", f"{day_abbr}-", file_name)
             remote_url = webdav_base + new_filename
 
-            if remove_versions == 1: 
+            if remove_versions == 1:
                 temp_url = remote_url + ".old"
                 r_move = requests.request(
                     "MOVE",
@@ -530,7 +529,7 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
             else:
                 if remove_versions == 1 and r_move.status_code in (200, 201, 204):
                     requests.delete(temp_url, auth=auth, timeout=NETWORK_TIMEOUT)
-    
+
     # Upload each file to host via FTP
     if ftp_host:
         ftp_user  = frappe.db.get_single_value("pibiFrappe Settings", "ftp_user")
@@ -544,7 +543,7 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
         ftp.cwd(ftp_path)
 
         for file_path in backup_files:
-            # We've uploaded a new name. 
+            # We've uploaded a new name.
             # We'll keep the same name for file backups and use a different one each week for the database.
             file_name = os.path.basename(file_path)
             if "-files" in file_name:
@@ -553,7 +552,7 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
                 new_filename = re.sub(r"^[^-]+-", f"{day_abbr}-", file_name)
 
             try:
-                    lexists = ftp.nlst() 
+                    lexists = ftp.nlst()
                     old_name = new_filename  + ".old"
                     if new_filename  in lexists:
                         ftp.rename(new_filename, old_name)
@@ -561,10 +560,10 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
                     with open(file_path, 'rb') as f:
                         ftp.storbinary(f'STOR {new_filename}', f)
 
-                    lexists = ftp.nlst() 
+                    lexists = ftp.nlst()
                     if  new_filename in lexists and old_name in lexists:
                         ftp.delete(old_name)
-                        
+
             except error_perm as e:
                 frappe.log_error(title="pibiFrappe backup FTP", message=f"Permission denied for {file_name}: {e}")
             except Exception as e:
@@ -613,7 +612,7 @@ def _doc_with_additional_data(doc, additional_data):
 def send_complex_notification(code: str, recipient_email: str, subject: str, message: str, doc=None, user_group="", additional_data=None):
     additional_data = _doc_with_additional_data(doc, additional_data)
     json_doc = frappe.render_template("{{ data | tojson }}", {"data": additional_data})
-    
+
     usuarios_str = ""
     if user_group and user_group != "":
         usuarios_grupo = frappe.get_all(
@@ -621,11 +620,11 @@ def send_complex_notification(code: str, recipient_email: str, subject: str, mes
             filters={"parent": user_group},
             fields=["user"]
         )
-        
-        if usuarios_grupo: 
+
+        if usuarios_grupo:
             lista_usuarios_grupo = [u.user for u in usuarios_grupo]
             usuarios_str = ", ".join(lista_usuarios_grupo)
-        
+
     docref = doc.doctype.lower().replace(" ", "-")
     notification = frappe.get_doc({
         "doctype": "pibiFrappe Complex Notification",
@@ -637,7 +636,7 @@ def send_complex_notification(code: str, recipient_email: str, subject: str, mes
         "link_document": f"/app/{docref}/{doc.name}",
         "source_document": json_doc
     })
-    
+
     notification.insert(ignore_permissions=True)
 
     return True

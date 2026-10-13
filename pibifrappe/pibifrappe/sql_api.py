@@ -6,7 +6,7 @@
 /api/method/pfp-sql-exe?code=<query code>&params={"module": "Contacts"}
 (alias of pibifrappe.pibifrappe.sql_api.execute, see override_whitelisted_methods)
 
-- Off unless pibiFrappe Settings › ncf_sql_api is on.
+- Off unless pibiFrappe Settings > ncf_sql_api is on.
 - The query is fetched with frappe.get_list, so the caller needs read on
   pibiFrappe Query; User Permissions on pibiFrappe Query Type (the query's
   type) narrow which queries each user may run.
