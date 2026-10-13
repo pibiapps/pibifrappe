@@ -158,7 +158,7 @@ if (window.innerWidth <= 991.98 ) {
 // Changes in standard views - Open Link in PC and/or MOBILE
 if ( (window.innerWidth > 991.98 && (frappe.boot.pfp_settings.csv_view_link == 1 || frappe.boot.pfp_settings.csv_create_link == 1 || 
         frappe.boot.pfp_settings.csv_view_list_record == 1 )) || 
-    (window.innerWidth <= 991.98 && (frappe.boot.pfp_settings.csv_view_link_mom == 1 || frappe.boot.pfp_settings.csv_create_link_mob == 1 || 
+    (window.innerWidth <= 991.98 && (frappe.boot.pfp_settings.csv_view_link_mob == 1 || frappe.boot.pfp_settings.csv_create_link_mob == 1 || 
         frappe.boot.pfp_settings.csv_view_list_record_mob == 1 
     )) ) {
 
