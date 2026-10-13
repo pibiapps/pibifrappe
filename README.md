@@ -6,9 +6,9 @@ PibiCo extensions for Frappe can be enabled in the settings.
 
 - Improves navigation and user experience by enabling a right-hand panel to display or create linked records without changing the current view.
 
-- Allows you to import the typical pibiCo configuration for Spanish clients.
+- Ships Spanish reference data (autonomous communities, provinces, municipalities, towns, route types), loaded on install.
 
-- Completes the Spanish translation of Frappe.
+- Translates its own strings to Spanish (`locale/es.po`); Frappe's own translations are left alone.
 
 - Adapts addresses for use in Spain.
 
@@ -22,11 +22,21 @@ PibiCo extensions for Frappe can be enabled in the settings.
 
 - Incorporates new Jinja filters (e.g. pfp_json_loads, which transforms a JSON string field into an object with data).
 
-In the first tab of the pibiFrappe settings, you can view the catalog of enhancements, which are enabled by default upon installation. From the actions menu, you can:
+In the first tab of the pibiFrappe settings, you can view the catalog of enhancements. Every enhancement is off after installation: a new install changes nothing until a feature is switched on, one at a time. pibiFrappe Settings can only be read and edited by System Managers. From the actions menu, you can:
 - Define multi-connections between DocTypes
 - Customize the map view of DocTypes with geolocation
-- Define SQL queries with access via REST API
-- Load the standard pibiCo configuration for Spain
+- Define read-only SQL queries exposed through `/api/method/pfp-sql-exe` (off by default, a single SELECT per query, access through read permission and User Permissions on the query type)
+
+### Installation
+
+```bash
+bench get-app <repository> --branch v15
+bench --site <site> install-app pibifrappe
+bench build --app pibifrappe
+bench --site <site> clear-cache
+```
+
+On a site that already had pibifrappe, `bench --site <site> migrate` runs the v15 patches: reference data, the Address `image` field moved to `pfp_image`, and removal of the old Address Client Script, `pFP SQL EXE` Server Script and translation helper Server Scripts.
 
 ### Requirements
 

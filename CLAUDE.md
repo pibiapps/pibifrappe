@@ -12,7 +12,7 @@ pibiFrappe is a Frappe v15 extension app by pibiCo that enhances framework navig
 - **Multiconnection**: Define multi-link relationships between DocTypes shown in the form dashboard
 - **Backup**: Automated daily backup to Nextcloud (WebDAV) and/or FTP
 - **Complex Notifications**: Extended notifications supporting cross-DocType conditions
-- **SQL API**: RESTful endpoint for SQL queries (`/api/method/pfp-sql-exe`)
+- **SQL API**: read-only endpoint over the pibiFrappe Query catalog (`/api/method/pfp-sql-exe`, alias of `pibifrappe.pibifrappe.sql_api.execute`): off unless `ncf_sql_api`, one SELECT per query, rolled back, every call logged on the query
 - **Email Import**: Import `.eml` and `.msg` email files as Communications on any configured DocType, with Message-ID deduplication and attachment hash deduplication
 - **Attachment Descriptions**: Custom `pfp_description` field on File DocType
 - **Jinja Filters**: `pfp_json_loads` (JSON string to object), `pfp_isodatetime` (datetime to ISO format)
@@ -66,11 +66,11 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 
 ### Key Entry Points
 
-- **`hooks.py`**: Registers app-include JS (`pibifrappe.js`, `pibifrappe_map_view.js`, `pfp_decimal_input.js`), Jinja filters, boot session hook, daily scheduler for backups and fixtures
-- **`pibifrappe/boot.py`**: Injects into `bootinfo.pfp_settings` only the interface switches, colours and footer listed in `BOOT_FIELDS` (never backup endpoints or logins), and the Multiconnect configuration into `bootinfo.pfp_multiconnect` when that feature is on. Client-side JS reads feature flags from `frappe.boot.pfp_settings`
+- **`hooks.py`**: `app_include_js = "pibifrappe.bundle.js"` (esbuild bundle of `pibifrappe.js`, `pibifrappe_map_view.js`, `pfp_decimal_input.js`, served with a content hash; functions used from outside are put on `window` at the end of `pibifrappe.js`), `doctype_js` for Address (`public/js/address.js`, helpers under `pibifrappe.address.*`), Jinja filters, boot session hook, daily backup scheduler, the `pfp-sql-exe` alias and fixtures (Client Scripts and Notifications only)
+- **`pibifrappe/boot.py`**: Injects into `bootinfo.pfp_settings` only the interface switches, colours and footer listed in `BOOT_FIELDS` (never backup endpoints or logins), and the Multiconnect configuration into `bootinfo.pfp_multiconnect` when that feature is on, leaving out rows whose source or target the user cannot read. Client-side JS reads feature flags from `frappe.boot.pfp_settings`: pibiFrappe Settings is readable by System Manager only (backup fields at permlevel 1), so client code must never call `frappe.db.get_single_value` on it
 - **`public/js/pibifrappe.js`**: Main client-side script (~970 lines). Overrides `frappe.set_route` to intercept navigation for the slide panel, extends `frappe.ui.form.Attachments`, and applies Look & Feel theming. Uses `frappe.router.on("change")` for route-based features
 - **`public/js/pfp_apps/slide_panel.js`**: The slide panel implementation (`pfp_apps.slide_panel` namespace). Creates a curtain overlay with two stacked iframes (main + attachment viewer) using a CSS grid stack. Supports rich file previews via `_renderRichPreview()` using postMessage to communicate ArrayBuffers to sandboxed rendering iframes. Loaded on demand via `frappe.require`
-- **`public/js/pibifrappe_map_view.js`**: Overrides `frappe.views.MapView` via class extension (`CustomMapView extends OriginalMapView`) to support configurable markers, conditional coloring, and custom popups based on `pibiFrappe Map` DocType configuration
+- **`public/js/pibifrappe_map_view.js`**: Overrides `frappe.views.MapView` via class extension (`CustomMapView extends OriginalMapView`), hooking `render_map_data()` (the method Frappe v15 calls after `get_coords()`). The `pibiFrappe Map` config comes from `pibifrappe.api.get_map_config(doctype)` (System Manager-only doctype, served to anyone who can read the mapped doctype, cached and cleared on save/trash/rename; `table_filters` parsed server-side)
 
 ### DocTypes
 
@@ -93,7 +93,7 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 
 ### Fixtures and reference data
 
-- **`fixtures/`**: Standard Frappe fixtures exported via `bench export-fixtures` (Client Scripts, Server Scripts, Notifications). Filtered by `module == "pibiFrappe"` or `name like "pibiFrappe%"`
+- **`fixtures/`**: Standard Frappe fixtures exported via `bench export-fixtures` (Client Scripts with `module == "pibiFrappe"`, Notifications named `pibiFrappe%`). Server Scripts are not exported. Fixtures never delete: removing a record from them needs a patch (see `patches/v15_0/`)
 - **`data/`**: Spanish reference data (route types, CCAA, provinces, municipalities, towns). Loaded by `pibifrappe.reference_data.load_reference_data()` from `after_install` and the patch `v15_0.load_reference_data`: it only inserts missing rows with `frappe.db.bulk_insert`, never deletes or overwrites, and is not callable from the web. Site settings (System, Website, Navbar Settings, Email Domain, Email Template) are not shipped: they belong to each site
 
 ### API Endpoints
@@ -101,14 +101,17 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 Whitelisted methods in **`pibifrappe.pibifrappe.utils`**:
 - `import_email_file(doctype, docname, email_file)` — Unified .eml/.msg parser with Message-ID deduplication and attachment content-hash deduplication. Requires write permission on the target document and read permission on the uploaded file
 - `create_communication(args)` — Creates Communication document from parsed email data with threading support. Requires write permission on the referenced document
-- `haversine(lon1, lat1, lon2, lat2)` — Distance in meters between two coordinates
+- `haversine(lon1, lat1, lon2, lat2)` — Distance in meters between two coordinates (pure maths, any logged-in user)
 - `get_coordinates_from_address(...)` — Nominatim geocoding
 - `enqueue_backup_nc_ftp(forced_exec)` — Enqueues backup job to `long` queue (System Manager only; a queued backup is not queued twice)
-- `send_complex_notification(code, recipient_email, subject, message, doc, user_group, additional_data)` — Creates a pibiFrappe Complex Notification with optional User Group recipients
-- `clear_document_cache(doctype)` — Clears all caches for a DocType
+- `send_complex_notification(code, recipient_email, subject, message, doc, user_group, additional_data)` — Creates a pibiFrappe Complex Notification with optional User Group recipients. For Server Scripts: `doc` must be a Document (HTTP calls are refused)
+- `get_json_doc(doc, additional_data)` — JSON of a Document merged over a copy of `additional_data` (Server Scripts)
+- `clear_document_cache(doctype)` — Clears all caches for a DocType (System Manager only)
 
 Other whitelisted methods:
 - **`pibifrappe.api.get_doctypes_with_coordinates`**: Returns DocTypes that have both `latitude` and `longitude` fields (used by Map configuration)
+- **`pibifrappe.api.get_map_config(doctype)`**: pibiFrappe Map config for the map view (see above)
+- **`pibifrappe.pibifrappe.sql_api.execute(code, params)`** (`/api/method/pfp-sql-exe`): read-only SQL API (see above)
 - **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.is_included`**: Checks if a DocType appears in a Table MultiSelect field in settings
 
 ### Client-Side Architecture
@@ -118,7 +121,7 @@ All feature flags are checked against `frappe.boot.pfp_settings` at load time. T
 1. **Main menu pre-build** — Clones workspace sidebar into `window.pfp_main_menu` in background on app init
 2. **SSD enhancements** — Responsive CSS injections based on settings flags (list view horizontal scroll, sidebar behavior)
 3. **Route interception** — `frappe.set_route` override for slide panel (view links, create links, list record view, file attachments)
-4. **Route change handler** — Report view expansion, main menu toggle, multiconnection dashboard, email import action, attachment interception
+4. **Route change handler** — Report view expansion, main menu toggle, multiconnection dashboard, email import action. The attachment click interception is a single capture listener registered once at load
 5. **Attachment override** — Custom `frappe.ui.form.Attachments` class with `pfp_description` support and description edit dialog
 6. **Look & Feel** — CSS variable overrides for Light theme, SVG icon color mutations
 7. **Footer** — Custom HTML footer injection on Form/List views
@@ -134,7 +137,7 @@ The slide panel uses two stacked iframes in a CSS grid (`grid-template-areas: "i
 
 ### Login Page Override
 
-`www/login.html` only chooses the template: with **Custom login page** (`login_custom_page`) off it extends Frappe's own `frappe/www/login.html`; with it on it extends `templates/pfp_login.html`. `www/login.py` (`get_context`) always builds Frappe's context and, only when the switch is on, adds the branding from pibiFrappe Settings (image, blur, colors as RGB components, font family, disclaimer). The disclaimer supports both structured fields (tagline, copyright, terms/privacy URLs) and custom HTML mode.
+`www/login.html` only chooses the template: with **Custom login page** (`login_custom_page`) off it extends Frappe's own `frappe/www/login.html`; with it on it extends `templates/pfp_login.html`. `www/login.py` (`get_context`) always builds Frappe's context and, only when the switch is on, adds the branding from pibiFrappe Settings (image, blur, colors as RGB components, font family, disclaimer). `templates/pfp_login.html` extends Frappe's login and only adds styles and wraps `page_content` (image panel, disclaimer). Settings values that reach the public page are escaped/validated (colours `#RRGGBB`, URLs https:// or relative, CSS-safe font). The disclaimer supports both structured fields (tagline, copyright, terms/privacy URLs) and custom HTML mode (System Manager-authored, rendered with Frappe's sandboxed Jinja).
 
 ### Scheduled Tasks
 
