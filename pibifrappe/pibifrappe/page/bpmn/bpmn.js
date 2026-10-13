@@ -27,7 +27,7 @@ frappe.pages['bpmn'].on_page_load = function(wrapper) {
                 disabled: 0
             },
         }); 
-		color_base = await frappe.db.get_single_value("pibiFrappe Settings", "color_base");
+		color_base = (frappe.boot.pfp_settings || {}).color_base;
 		if (!color_base) color_base = "red";
 		
 		title = doc.title;
