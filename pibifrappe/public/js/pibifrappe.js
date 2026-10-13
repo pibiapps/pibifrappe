@@ -243,6 +243,17 @@ if ( (window.innerWidth > 991.98 && (frappe.boot.pfp_settings.csv_view_link == 1
     
 }
 
+// Only http(s) URLs (absolute or relative to the site) are opened: a File URL is user data
+function pfp_safe_file_url(url) {
+    if (!url) return null;
+    try {
+        const parsed = new URL(url, window.location.origin);
+        return ["http:", "https:"].includes(parsed.protocol) ? url : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 // Changes in standard views - Open attachments of the form sidebar in the slide panel (PC and/or MOBILE).
 // Registered once: it used to be added again on every route change to a form.
 function pfp_attachment_click(e) {
@@ -252,13 +263,11 @@ function pfp_attachment_click(e) {
         : frappe.boot.pfp_settings.csv_view_attach_mob == 1;
     if (!enabled) return;
 
-    const target = e.target.closest('ul.sidebar-menu.form-attachments a span');
+    const target = e.target.closest('ul.sidebar-menu.form-attachments .pfp-attachment-open[data-url]');
     if (!target) return;
 
-    const onclickAttr = target.getAttribute('onclick');
-    if (!onclickAttr) return;
-    const match = onclickAttr.match(/window\.open\('([^']+)'/);
-    if (!match) return;
+    const url = pfp_safe_file_url(target.dataset.url);
+    if (!url) return;
 
     const pfp_apps = frappe.pfp_apps || window.pfp_apps;
     if (!pfp_apps || !pfp_apps.slide_panel) return;
@@ -266,7 +275,7 @@ function pfp_attachment_click(e) {
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
-    pfp_apps.slide_panel.openWithUrl(match[1], target.textContent);
+    pfp_apps.slide_panel.openWithUrl(url, target.textContent);
 }
 if (frappe.boot.pfp_settings.csv_view_attach == 1 || frappe.boot.pfp_settings.csv_view_attach_mob == 1) {
     document.addEventListener('click', pfp_attachment_click, true);
@@ -619,7 +628,8 @@ frappe.router.on("change", () => {
 // New common functionality - Attachment description
 function get_file_desc(record_file) {
     let d = new frappe.ui.Dialog({
-        title: record_file["file_name"],
+        // Dialog titles are rendered as HTML: the file name is user data
+        title: frappe.utils.escape_html(record_file["file_name"] || ""),
         fields: [
             {
                 fieldname: 'pfp_description',
@@ -650,7 +660,8 @@ function get_file_desc(record_file) {
 
     d.set_secondary_action_label(__('Open file'));
     d.set_secondary_action(() => {
-        window.open(record_file["file_url"], '_blank');
+        const url = pfp_safe_file_url(record_file["file_url"]);
+        if (url) window.open(url, '_blank', 'noopener');
     });
     d.show();
 
@@ -658,7 +669,7 @@ function get_file_desc(record_file) {
     const thirdButton = $('<button class="btn btn-sm btn-secondary">' + __('Go to File Form')+ '</button>')
         .on('click', () => {
             d.hide();
-            frappe.set_route(`/app/file/${record_file.name}`);
+            frappe.set_route("Form", "File", record_file.name);
         });
 
     footer.prepend(thirdButton);
@@ -670,6 +681,7 @@ function get_file_descc(fileid) {
         if (records && records.length > 0) {
             records[0]['span'] = document.getElementById(fileid);
             records[0]['a'] = document.getElementById(fileid + "_a");
+            if (!records[0]['span'] || !records[0]['a']) return;
             get_file_desc(records[0]);
         }
     });
@@ -695,11 +707,15 @@ if (frappe.boot.pfp_settings.ncf_attach_desc == 1) {
                 }).then(records => {
                     if (records && records.length > 0) {
                         var file_desc = records[0].pfp_description ? records[0].pfp_description : file_name;
+                        // pfp_description is editable by anyone with write on the File and the
+                        // file name/URL come from the upload: everything is escaped, and the URL
+                        // travels in a data attribute (no inline JS), opened by pfp_attachment_open
+                        const esc = frappe.utils.escape_html;
                         let file_label = `
-                            <a title="${frappe.utils.escape_html(file_desc)}" id="${fileid}_a"
+                            <a title="${esc(file_desc)}" id="${esc(fileid)}_a"
                                 class="ellipsis" style="max-width: calc(100% - 43px);"
-                            >   
-                                <span onclick="window.open('${file_url}', '_blank')" id="${fileid}" style="font-size: 80%;" >${file_desc}</span>
+                            >
+                                <span class="pfp-attachment-open" data-url="${esc(file_url)}" id="${esc(fileid)}" style="font-size: 80%;">${esc(file_desc)}</span>
                             </a>`;
 
                         let remove_action = null;
@@ -721,7 +737,7 @@ if (frappe.boot.pfp_settings.ncf_attach_desc == 1) {
                         }
 
                         //const icon = `<a href="/app/file/${fileid}">
-                        const icon = `<a onclick="get_file_descc('${fileid}')" >
+                        const icon = `<a class="pfp-attachment-desc" data-file="${esc(fileid)}">
                                 ${frappe.utils.icon(attachment.is_private ? "es-line-lock" : "es-line-unlock", "sm ml-0")}
                             </a>`;
 
@@ -733,6 +749,25 @@ if (frappe.boot.pfp_settings.ncf_attach_desc == 1) {
             }
         }
     }
+}
+
+// Attachment sidebar (ncf_attach_desc): one delegated listener instead of inline onclick
+// handlers. The slide panel (pfp_attachment_click, capture phase) takes the click first when
+// it is enabled; otherwise the file opens in a new tab.
+if (frappe.boot.pfp_settings.ncf_attach_desc == 1) {
+    document.addEventListener('click', (e) => {
+        const open = e.target.closest('ul.sidebar-menu.form-attachments .pfp-attachment-open[data-url]');
+        if (open) {
+            const url = pfp_safe_file_url(open.dataset.url);
+            if (url) window.open(url, '_blank', 'noopener');
+            return;
+        }
+        const desc = e.target.closest('ul.sidebar-menu.form-attachments .pfp-attachment-desc[data-file]');
+        if (desc) {
+            e.preventDefault();
+            get_file_descc(desc.dataset.file);
+        }
+    });
 }
 
 // Look and Feel
@@ -968,7 +1003,7 @@ function build_main_menu(context) {
 
 // This file is bundled by esbuild (pibifrappe.bundle.js), which wraps it in a
 // module scope. Expose the functions that must stay reachable as globals
-// (inline onclick="get_file_descc(...)" handlers and external callers).
+// (external callers).
 Object.assign(window, {
     get_file_desc,
     get_file_descc,
