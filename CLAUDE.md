@@ -112,7 +112,7 @@ Other whitelisted methods:
 - **`pibifrappe.api.get_doctypes_with_coordinates`**: Returns DocTypes that have both `latitude` and `longitude` fields (used by Map configuration)
 - **`pibifrappe.api.get_map_config(doctype)`**: pibiFrappe Map config for the map view (see above)
 - **`pibifrappe.pibifrappe.sql_api.execute(code, params)`** (`/api/method/pfp-sql-exe`): read-only SQL API (see above)
-- **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.is_included`**: Checks if a DocType appears in a Table MultiSelect field in settings
+- **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.is_included(docfield, doctype)`**: Checks if a DocType appears in a Table MultiSelect field in settings. Only the fields in `IS_INCLUDED_DOCFIELDS` (today `ncf_import_eml`) are answered, any other raises PermissionError; add a field there when the desk needs it
 
 ### Client-Side Architecture
 
