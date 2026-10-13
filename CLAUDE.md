@@ -88,13 +88,13 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 | **pibiFrappe Document** | Child | Used in Table MultiSelect for email import DocType configuration |
 | **pibiFrappe CCAA** | Regular | Spanish Autonomous Communities |
 | **pibiFrappe Province** | Regular | Spanish provinces |
-| **pibiFrappe Municipality** | Regular | Spanish municipalities |
-| **pibiFrappe Town** | Regular | Spanish towns |
+| **pibiFrappe Municipality** | Regular | Spanish municipalities, named by the 5-digit INE code (`ine_code`); the name is not unique (homonyms), the Link shows `municipality` as title |
+| **pibiFrappe Town** | Regular | Spanish towns, named `{INE code}-{town}`; `municipality` links the INE code, `municipality_name`/`province`/`ccaa`/`title` ("TOWN - MUNICIPALITY (PROVINCE)", shown in Link fields) are kept by the controller |
 
 ### Fixtures and reference data
 
 - **`fixtures/`**: Standard Frappe fixtures exported via `bench export-fixtures` (Client Scripts with `module == "pibiFrappe"`, Notifications named `pibiFrappe%`). Server Scripts are not exported. Fixtures never delete: removing a record from them needs a patch (see `patches/v15_0/`)
-- **`data/`**: Spanish reference data (route types, CCAA, provinces, municipalities, towns). Loaded by `pibifrappe.reference_data.load_reference_data()` from `after_install` and the patch `v15_0.load_reference_data`: it only inserts missing rows with `frappe.db.bulk_insert`, never deletes or overwrites, and is not callable from the web. Site settings (System, Website, Navbar Settings, Email Domain, Email Template) are not shipped: they belong to each site
+- **`data/`**: Spanish reference data (route types, CCAA, provinces, municipalities, towns). Loaded by `pibifrappe.reference_data.load_reference_data()` from `after_install` and the patch `v15_0.load_reference_data`: it inserts missing rows with `frappe.db.bulk_insert` and, with `update_existing=True` (used by the H6 patch), corrects shipped fields of existing rows with `bulk_update`; it never deletes and is not callable from the web. Patch `v15_0.rename_municipality_town_by_ine` moved existing sites to the INE naming, rewriting every Link and Dynamic Link (log in `sites/<site>/logs/pibifrappe.log`). Site settings (System, Website, Navbar Settings, Email Domain, Email Template) are not shipped: they belong to each site
 
 ### API Endpoints
 
