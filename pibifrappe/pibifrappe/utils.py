@@ -7,6 +7,7 @@ import requests
 import hashlib
 
 from frappe import get_doc, _, msgprint, throw, enqueue
+from frappe.model.document import Document
 from email import policy
 from email.parser import BytesParser
 from email.utils import parsedate_to_datetime
@@ -590,10 +591,21 @@ def queue_backup(forced_exec=False):
         forced_exec=forced_exec,
     )
 
+def _doc_with_additional_data(doc, additional_data):
+    """Merge doc's fields over a copy of additional_data (the caller's dict is left untouched)."""
+    if not isinstance(doc, Document):
+        # Meant for Server Scripts (frappe.call with the doc object); an HTTP call can only send text
+        frappe.throw(_("doc must be a document"))
+    if isinstance(additional_data, str):
+        additional_data = frappe.parse_json(additional_data)
+    data = dict(additional_data or {})
+    data.update(doc.as_dict())
+    return data
+
+
 @frappe.whitelist()
-def send_complex_notification(code: str, recipient_email: str, subject: str, message: str, doc={}, user_group="", additional_data={}):
-    for field, value in doc.as_dict().items():
-        additional_data[field] = value
+def send_complex_notification(code: str, recipient_email: str, subject: str, message: str, doc=None, user_group="", additional_data=None):
+    additional_data = _doc_with_additional_data(doc, additional_data)
     json_doc = frappe.render_template("{{ data | tojson }}", {"data": additional_data})
     
     usuarios_str = ""
@@ -625,9 +637,8 @@ def send_complex_notification(code: str, recipient_email: str, subject: str, mes
     return True
 
 @frappe.whitelist()
-def get_json_doc(doc={}, additional_data={}):
-    for field, value in doc.as_dict().items():
-        additional_data[field] = value
+def get_json_doc(doc=None, additional_data=None):
+    additional_data = _doc_with_additional_data(doc, additional_data)
     safe_data = frappe.parse_json(frappe.as_json(additional_data))
     json_doc = frappe.render_template("{{ data | tojson }}", {"data": safe_data})
     return json_doc
