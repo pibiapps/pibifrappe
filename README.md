@@ -25,7 +25,7 @@ PibiCo extensions for Frappe can be enabled in the settings.
 In the first tab of the pibiFrappe settings, you can view the catalog of enhancements. Every enhancement is off after installation: a new install changes nothing until a feature is switched on, one at a time. pibiFrappe Settings can only be read and edited by System Managers. From the actions menu, you can:
 - Define multi-connections between DocTypes
 - Customize the map view of DocTypes with geolocation
-- Define read-only SQL queries exposed through `/api/method/pfp-sql-exe` (off by default, a single SELECT per query, access through read permission and User Permissions on the query type)
+- Define read-only SQL queries exposed through `/api/method/pfp-sql-exe` (off by default, a single SELECT per query, no locking reads, SLEEP/BENCHMARK or lock functions, 30 s time limit on MariaDB; access through read permission and User Permissions on the query type: pibiFrappe Query is readable by System Manager only, so integration users need a role with read on it given explicitly)
 
 ### Installation
 

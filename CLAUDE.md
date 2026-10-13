@@ -12,7 +12,7 @@ pibiFrappe is a Frappe v15 extension app by pibiCo that enhances framework navig
 - **Multiconnection**: Define multi-link relationships between DocTypes shown in the form dashboard
 - **Backup**: Automated daily backup to Nextcloud (WebDAV) and/or FTP
 - **Complex Notifications**: Extended notifications supporting cross-DocType conditions
-- **SQL API**: read-only endpoint over the pibiFrappe Query catalog (`/api/method/pfp-sql-exe`, alias of `pibifrappe.pibifrappe.sql_api.execute`): off unless `ncf_sql_api`, one SELECT per query, rolled back, every call logged on the query
+- **SQL API**: read-only endpoint over the pibiFrappe Query catalog (`/api/method/pfp-sql-exe`, alias of `pibifrappe.pibifrappe.sql_api.execute`): off unless `ncf_sql_api`, one SELECT per query, rolled back, every call logged on the query. Locking reads (`FOR UPDATE`, `LOCK IN SHARE MODE`), `INTO OUTFILE/DUMPFILE`, `SLEEP`, `BENCHMARK`, the named-lock functions, `LOAD_FILE` and `/*! */` comments are refused, and on MariaDB each query runs under `SET STATEMENT max_statement_time=30 FOR ...`. pibiFrappe Query is readable by System Manager only, so only System Managers can call it: an integration user needs a role with read on pibiFrappe Query given explicitly (none is shipped)
 - **Email Import**: Import `.eml` and `.msg` email files as Communications on any configured DocType, with Message-ID deduplication and attachment hash deduplication
 - **Attachment Descriptions**: Custom `pfp_description` field on File DocType
 - **Jinja Filters**: `pfp_json_loads` (JSON string to object), `pfp_isodatetime` (datetime to ISO format)

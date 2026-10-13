@@ -11,7 +11,14 @@
   pibiFrappe Query; User Permissions on pibiFrappe Query Type (the query's
   type) narrow which queries each user may run.
 - Only a single SELECT (or WITH ... SELECT) statement runs, and the
-  transaction is rolled back afterwards.
+  transaction is rolled back afterwards. Locking reads (FOR UPDATE, LOCK IN
+  SHARE MODE), SELECT ... INTO OUTFILE/DUMPFILE, SLEEP, BENCHMARK, the named
+  lock functions, LOAD_FILE and executable comments (/*! ... */) are refused,
+  and on MariaDB the query is cut after SQL_API_MAX_SECONDS
+  (SET STATEMENT max_statement_time=... FOR ...).
+- pibiFrappe Query is readable by System Manager only, so in practice only
+  System Managers can call it; an integration user needs a role with read on
+  pibiFrappe Query given explicitly.
 - Every call is logged as an Info comment on the query (escaped).
 """
 
@@ -20,6 +27,50 @@ import json
 import frappe
 import sqlparse
 from frappe.utils import escape_html
+
+SQL_API_MAX_SECONDS = 30
+
+# Functions that stall the server or touch locks/files: refused as identifiers anywhere
+BLOCKED_FUNCTIONS = frozenset(
+	{
+		"SLEEP",
+		"BENCHMARK",
+		"GET_LOCK",
+		"RELEASE_LOCK",
+		"RELEASE_ALL_LOCKS",
+		"IS_FREE_LOCK",
+		"IS_USED_LOCK",
+		"LOAD_FILE",
+	}
+)
+# Keyword sequences (locking reads, writing files)
+BLOCKED_PHRASES = ("FOR UPDATE", "LOCK IN SHARE MODE", "INTO OUTFILE", "INTO DUMPFILE")
+
+
+def _blocked_reason(query):
+	"""Why the query is refused, or None. String literals and comments are ignored, except
+	MariaDB executable comments (/*! ... */, /*M! ... */), which are refused outright."""
+	if "/*!" in query or "/*M!" in query.upper():
+		return "/*! */"
+	words = []
+	for token in sqlparse.parse(query)[0].flatten() if query.strip() else []:
+		if token.is_whitespace or token.ttype in sqlparse.tokens.Comment or token.ttype in sqlparse.tokens.Literal:
+			continue
+		word = " ".join(token.value.upper().split())
+		if word in BLOCKED_FUNCTIONS:
+			return word
+		words.append(word)
+	text = f" {' '.join(words)} "
+	for phrase in BLOCKED_PHRASES:
+		if f" {phrase} " in text:
+			return phrase
+	return None
+
+
+def _with_time_limit(query):
+	if frappe.db.db_type == "mariadb":
+		return f"SET STATEMENT max_statement_time={SQL_API_MAX_SECONDS} FOR {query.strip().rstrip(';')}"
+	return query
 
 
 def _is_single_select(query):
@@ -68,9 +119,13 @@ def execute(code=None, params=None):
 	if not _is_single_select(query):
 		_log(code, params, error=True)
 		frappe.throw(frappe._("Only a single SELECT statement can run through the SQL API"))
+	blocked = _blocked_reason(query)
+	if blocked:
+		_log(code, params, error=True)
+		frappe.throw(frappe._("{0} is not allowed in the SQL API").format(blocked))
 
 	try:
-		data = frappe.db.sql(query, values=values, as_dict=True)
+		data = frappe.db.sql(_with_time_limit(query), values=values, as_dict=True)
 	finally:
 		frappe.db.rollback()
 
