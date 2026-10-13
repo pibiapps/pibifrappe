@@ -13,7 +13,9 @@
 - Only a single SELECT (or WITH ... SELECT) statement runs, and the
   transaction is rolled back afterwards. Locking reads (FOR UPDATE, LOCK IN
   SHARE MODE), SELECT ... INTO OUTFILE/DUMPFILE, SLEEP, BENCHMARK, the named
-  lock functions, LOAD_FILE and executable comments (/*! ... */) are refused,
+  lock functions, the replication waits (MASTER_POS_WAIT, MASTER_GTID_WAIT...),
+  LOAD_FILE and executable comments (/*! ... */) are refused, also when the
+  function name is quoted (`SLEEP`(1)) or schema-qualified,
   and on MariaDB the query is cut after SQL_API_MAX_SECONDS
   (SET STATEMENT max_statement_time=... FOR ...).
 - pibiFrappe Query is readable by System Manager only, so in practice only
@@ -30,7 +32,8 @@ from frappe.utils import escape_html
 
 SQL_API_MAX_SECONDS = 30
 
-# Functions that stall the server or touch locks/files: refused as identifiers anywhere
+# Functions that stall the server or touch locks/files/replication waits: refused as identifiers
+# anywhere, also backtick-quoted (`SLEEP`(1)) or schema-qualified (`db`.`sleep`), case-insensitive
 BLOCKED_FUNCTIONS = frozenset(
 	{
 		"SLEEP",
@@ -41,25 +44,50 @@ BLOCKED_FUNCTIONS = frozenset(
 		"IS_FREE_LOCK",
 		"IS_USED_LOCK",
 		"LOAD_FILE",
+		"MASTER_POS_WAIT",
+		"MASTER_GTID_WAIT",
+		"SOURCE_POS_WAIT",
+		"WAIT_FOR_EXECUTED_GTID_SET",
+		"WAIT_UNTIL_SQL_THREAD_AFTER_GTIDS",
 	}
 )
 # Keyword sequences (locking reads, writing files)
 BLOCKED_PHRASES = ("FOR UPDATE", "LOCK IN SHARE MODE", "INTO OUTFILE", "INTO DUMPFILE")
 
 
+def _identifier(value):
+	"""A token's identifier, unquoted and upper-cased: `Sleep` -> SLEEP, "sleep" -> SLEEP."""
+	value = value.strip()
+	if len(value) >= 2 and value[0] == value[-1] and value[0] in '`"':
+		value = value[1:-1].replace(value[0] * 2, value[0])
+	return " ".join(value.upper().split())
+
+
 def _blocked_reason(query):
 	"""Why the query is refused, or None. String literals and comments are ignored, except
-	MariaDB executable comments (/*! ... */, /*M! ... */), which are refused outright."""
+	MariaDB executable comments (/*! ... */, /*M! ... */), which are refused outright, and a
+	double-quoted name called as a function ("SLEEP"(1), an identifier under ANSI_QUOTES)."""
 	if "/*!" in query or "/*M!" in query.upper():
 		return "/*! */"
+	tokens = [
+		token
+		for token in (sqlparse.parse(query)[0].flatten() if query.strip() else [])
+		if not token.is_whitespace and token.ttype not in sqlparse.tokens.Comment
+	]
 	words = []
-	for token in sqlparse.parse(query)[0].flatten() if query.strip() else []:
-		if token.is_whitespace or token.ttype in sqlparse.tokens.Comment or token.ttype in sqlparse.tokens.Literal:
+	for i, token in enumerate(tokens):
+		if token.ttype in sqlparse.tokens.Literal:
+			called = i + 1 < len(tokens) and tokens[i + 1].value == "("
+			if token.ttype in sqlparse.tokens.String.Symbol and called:
+				name = _identifier(token.value)
+				if name in BLOCKED_FUNCTIONS:
+					return name
 			continue
-		word = " ".join(token.value.upper().split())
-		if word in BLOCKED_FUNCTIONS:
-			return word
-		words.append(word)
+		name = _identifier(token.value)
+		if name in BLOCKED_FUNCTIONS:
+			return name
+		# phrases are matched on the raw keywords: a quoted alias `for update` is not one
+		words.append(" ".join(token.value.upper().split()))
 	text = f" {' '.join(words)} "
 	for phrase in BLOCKED_PHRASES:
 		if f" {phrase} " in text:
