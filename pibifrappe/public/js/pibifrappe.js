@@ -287,15 +287,6 @@ frappe.router.on("change", () => {
                 });
                 
                 window.__dt_observer = observer;
-                
-                // It doesn't always work on the first charge; you need to reload it.
-                setTimeout(() => {
-                    const sdiv = document.querySelector('div.dt-scrollable');
-
-                    if (sdiv && sdiv.scrollHeight > sdiv.clientHeight) {
-                        frappe.ui.toolbar.clear_cache();
-                    }
-                }, 1000);
             }
         }
     }
