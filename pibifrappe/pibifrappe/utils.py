@@ -11,7 +11,7 @@ import time
 from email import policy
 from email.parser import BytesParser
 from email.utils import parsedate_to_datetime
-from ftplib import FTP_TLS, error_perm
+from ftplib import FTP, FTP_TLS, error_perm
 from html import escape as html_escape
 
 import frappe
@@ -474,6 +474,48 @@ def get_coordinates_from_address(address=None, city=None, province=None, country
 
 
 def backup_and_upload_to_nc_ftp(forced_exec=False):
+    """Backup job: a failure is logged and System Managers are notified, never silent."""
+    try:
+        return _backup_and_upload_to_nc_ftp(forced_exec=forced_exec)
+    except Exception:
+        report_backup_failure(frappe.get_traceback())
+        raise
+
+
+def ftp_tls_enabled():
+    """ftp_tls defaults to on: a site whose Settings predate the field (no stored value) keeps FTPS."""
+    stored = frappe.db.get_value(
+        "Singles", {"doctype": "pibiFrappe Settings", "field": "ftp_tls"}, "value", order_by=None
+    )
+    return stored is None or frappe.utils.cint(stored) == 1
+
+
+def report_backup_failure(message):
+    """Error Log plus a notification (bell, and e-mail per the user's settings) to System Managers."""
+    from frappe.desk.doctype.notification_log.notification_log import (
+        enqueue_create_notification,
+    )
+    from frappe.utils.user import get_users_with_role
+
+    error_log = frappe.log_error(title="pibiFrappe backup failed", message=message)
+    # Administrator is not listed by get_users_with_role: it gets the alert when nobody else would.
+    # Notification Logs are addressed by e-mail.
+    users = get_users_with_role("System Manager") or ["Administrator"]
+    emails = frappe.get_all("User", filters={"name": ["in", users], "enabled": 1}, pluck="email")
+    enqueue_create_notification(
+        [email for email in emails if email],
+        {
+            "type": "Alert",
+            "document_type": "Error Log",
+            "document_name": error_log.name,
+            "subject": _("pibiFrappe: the off-site backup of {0} failed").format(frappe.local.site),
+            "email_content": _("See the Error Log {0} for the details.").format(error_log.name),
+        },
+    )
+    return error_log
+
+
+def _backup_and_upload_to_nc_ftp(forced_exec=False):
     """
     Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV.
     For streaming large files, install:
@@ -554,11 +596,17 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
         ftp_pass = get_decrypted_password("pibiFrappe Settings", "pibiFrappe Settings","ftp_password")
         ftp_path  = frappe.db.get_single_value("pibiFrappe Settings", "ftp_path")
 
-        # FTPS only: credentials and backups must not travel in clear text
-        ftp = FTP_TLS(ftp_host, timeout=NETWORK_TIMEOUT)
-        ftp.login(user=ftp_user, passwd=ftp_pass)
-        ftp.prot_p()
+        # FTPS (explicit TLS) unless the Settings say plain FTP (ftp_tls off): with plain FTP the
+        # credentials and backups travel in clear text, so it has to be chosen knowingly
+        if ftp_tls_enabled():
+            ftp = FTP_TLS(ftp_host, timeout=NETWORK_TIMEOUT)
+            ftp.login(user=ftp_user, passwd=ftp_pass)
+            ftp.prot_p()
+        else:
+            ftp = FTP(ftp_host, timeout=NETWORK_TIMEOUT)
+            ftp.login(user=ftp_user, passwd=ftp_pass)
         ftp.cwd(ftp_path)
+        ftp_errors = []
 
         for file_path in backup_files:
             # We've uploaded a new name.
@@ -583,12 +631,15 @@ def backup_and_upload_to_nc_ftp(forced_exec=False):
                         ftp.delete(old_name)
 
             except error_perm as e:
-                frappe.log_error(title="pibiFrappe backup FTP", message=f"Permission denied for {file_name}: {e}")
+                ftp_errors.append(f"Permission denied for {file_name}: {e}")
             except Exception as e:
-                frappe.log_error(title="pibiFrappe backup FTP", message=f"Error uploading {file_name}: {e}")
+                ftp_errors.append(f"Error uploading {file_name}: {e}")
 
         # Cerrar la conexión al terminar
         ftp.quit()
+        if ftp_errors:
+            # The other files went up: report without failing the job
+            report_backup_failure(f"FTP upload to {ftp_host}:\n" + "\n".join(ftp_errors))
 
 def daily_backup():
     """Scheduler entry: the daily off-site copy (a recent local backup is reused)."""

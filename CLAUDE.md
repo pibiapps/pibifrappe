@@ -141,7 +141,7 @@ The slide panel uses two stacked iframes in a CSS grid (`grid-template-areas: "i
 
 ### Scheduled Tasks
 
-- **Daily**: `pibifrappe.pibifrappe.utils.daily_backup` — enqueues the backup job to the `long` queue (uploads the database, and the files if enabled, to Nextcloud WebDAV and/or FTPS with weekday-rotated filenames). `site_config.json` is never uploaded: keep the site encryption key safe separately, restores need it
+- **Daily**: `pibifrappe.pibifrappe.utils.daily_backup` — enqueues the backup job to the `long` queue (uploads the database, and the files if enabled, to Nextcloud WebDAV and/or FTP with weekday-rotated filenames). FTP is FTPS (explicit TLS) unless **Use FTPS** (`ftp_tls`, Backup tab, default on; patch `set_ftp_tls_default` sets it on existing sites) is unchecked, which allows plain FTP knowingly. A failure is never silent: `report_backup_failure` writes an Error Log and notifies every System Manager (Notification Log, e-mailed per their settings); a failing FTP file is reported without stopping the others. `site_config.json` is never uploaded: keep the site encryption key safe separately, restores need it
 
 ## Important Patterns
 

@@ -16,7 +16,7 @@ PibiCo extensions for Frappe can be enabled in the settings.
 
 - Allows you to configure a custom look and feel for the client in the light template.
 
-- Enables backups to Nextcloud and/or a remote terminal via FTP. It doesn't need to be the same Nextcloud server with which the file management is integrated.
+- Enables backups to Nextcloud and/or a remote terminal via FTP (FTPS by default). It doesn't need to be the same Nextcloud server with which the file management is integrated.
 
 - Extends Frappe's Notification functionality, allowing complex conditions that require information from more than one DocType.
 
@@ -37,6 +37,10 @@ bench --site <site> clear-cache
 ```
 
 On a site that already had pibifrappe, `bench --site <site> migrate` runs the v15 patches: reference data, the Address `image` field moved to `pfp_image`, and removal of the old Address Client Script, `pFP SQL EXE` Server Script and translation helper Server Scripts.
+
+### Changelog
+
+- **Backup over FTP**: uploads use FTPS (explicit TLS) by default. A server that only offers plain FTP no longer receives backups until **Use FTPS (explicit TLS)** is unchecked in pibiFrappe Settings > Backup (credentials and backups then travel unencrypted). Any backup failure is logged in Error Log and notified to System Managers.
 
 ### Requirements
 

@@ -83,6 +83,7 @@
   "remove_versions",
   "column_break_thvg",
   "ftp_host",
+  "ftp_tls",
   "ftp_path",
   "ftp_user",
   "ftp_password",
@@ -485,6 +486,15 @@
    "permlevel": 1
   },
   {
+   "default": "1",
+   "depends_on": "eval: doc.ftp_host",
+   "description": "Uncheck only for a server that offers plain FTP: the password and the backups then travel unencrypted.",
+   "fieldname": "ftp_tls",
+   "fieldtype": "Check",
+   "label": "Use FTPS (explicit TLS)",
+   "permlevel": 1
+  },
+  {
    "depends_on": "eval: doc.ftp_host",
    "fieldname": "ftp_path",
    "fieldtype": "Data",
@@ -597,7 +607,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-10-13 12:55:28.045414",
+ "modified": "2026-10-13 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

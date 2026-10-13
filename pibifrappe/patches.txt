@@ -12,3 +12,4 @@ pibifrappe.patches.v15_0.remove_dev_server_scripts
 pibifrappe.patches.v15_0.rename_municipality_town_by_ine
 pibifrappe.patches.v15_0.disable_example_notification
 pibifrappe.patches.v15_0.drop_file_field_order
+pibifrappe.patches.v15_0.set_ftp_tls_default
