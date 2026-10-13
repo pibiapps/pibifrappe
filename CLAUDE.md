@@ -66,8 +66,8 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 
 ### Key Entry Points
 
-- **`hooks.py`**: Registers app-include JS (`pibifrappe.js`, `pibifrappe_map_view.js`), Jinja filters, boot session hook, daily scheduler for backups, fixtures, and a custom `fixtures2` list (not a standard Frappe hook — manually loaded via `load_fixtures2()`). Also imports `pibifrappe.overrides.customize_form` at module level
-- **`pibifrappe/boot.py`**: Injects the full `pibiFrappe Settings` document into `bootinfo.pfp_settings` — all client-side JS reads feature flags from `frappe.boot.pfp_settings`
+- **`hooks.py`**: Registers app-include JS (`pibifrappe.js`, `pibifrappe_map_view.js`), Jinja filters, boot session hook, daily scheduler for backups and fixtures. Also imports `pibifrappe.overrides.customize_form` at module level
+- **`pibifrappe/boot.py`**: Injects into `bootinfo.pfp_settings` only the interface switches, colours and footer listed in `BOOT_FIELDS` (never backup endpoints or logins), and the Multiconnect configuration into `bootinfo.pfp_multiconnect` when that feature is on. Client-side JS reads feature flags from `frappe.boot.pfp_settings`
 - **`public/js/pibifrappe.js`**: Main client-side script (~970 lines). Overrides `frappe.set_route` to intercept navigation for the slide panel, extends `frappe.ui.form.Attachments`, and applies Look & Feel theming. Uses `frappe.router.on("change")` for route-based features
 - **`public/js/pfp_apps/slide_panel.js`**: The slide panel implementation (`pfp_apps.slide_panel` namespace). Creates a curtain overlay with two stacked iframes (main + attachment viewer) using a CSS grid stack. Supports rich file previews via `_renderRichPreview()` using postMessage to communicate ArrayBuffers to sandboxed rendering iframes. Loaded on demand via `frappe.require`
 - **`public/js/pibifrappe_map_view.js`**: Overrides `frappe.views.MapView` via class extension (`CustomMapView extends OriginalMapView`) to support configurable markers, conditional coloring, and custom popups based on `pibiFrappe Map` DocType configuration
@@ -95,29 +95,25 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 | **pibiFrappe Municipality** | Regular | Spanish municipalities |
 | **pibiFrappe Town** | Regular | Spanish towns |
 
-### Dual Fixtures System
+### Fixtures and reference data
 
 - **`fixtures/`**: Standard Frappe fixtures exported via `bench export-fixtures` (Client Scripts, Server Scripts, Notifications). Filtered by `module == "pibiFrappe"` or `name like "pibiFrappe%"`
-- **`fixtures2/`**: Spanish localization data and system defaults (CCAA, provinces, municipalities, towns, system/email/navbar settings). Loaded via `load_fixtures2()` on install and from the Settings actions menu. The `fixtures2` key in `hooks.py` is **not a standard Frappe hook** — it's a custom list consumed only by the app's own `load_fixtures2` method. This separation avoids overwriting user configuration on every migration
+- **`data/`**: Spanish reference data (route types, CCAA, provinces, municipalities, towns). Loaded by `pibifrappe.reference_data.load_reference_data()` from `after_install` and the patch `v15_0.load_reference_data`: it only inserts missing rows with `frappe.db.bulk_insert`, never deletes or overwrites, and is not callable from the web. Site settings (System, Website, Navbar Settings, Email Domain, Email Template) are not shipped: they belong to each site
 
 ### API Endpoints
 
 Whitelisted methods in **`pibifrappe.pibifrappe.utils`**:
-- `import_email_file(doctype, docname, email_file)` — Unified .eml/.msg parser with Message-ID deduplication and attachment content-hash deduplication
-- `import_eml(...)` — Backward-compatible alias for `import_email_file`
-- `create_communication(args)` — Creates Communication document from parsed email data with threading support
+- `import_email_file(doctype, docname, email_file)` — Unified .eml/.msg parser with Message-ID deduplication and attachment content-hash deduplication. Requires write permission on the target document and read permission on the uploaded file
+- `create_communication(args)` — Creates Communication document from parsed email data with threading support. Requires write permission on the referenced document
 - `haversine(lon1, lat1, lon2, lat2)` — Distance in meters between two coordinates
 - `get_coordinates_from_address(...)` — Nominatim geocoding
-- `enqueue_backup_nc_ftp(forced_exec)` — Enqueues backup job to `long` queue
+- `enqueue_backup_nc_ftp(forced_exec)` — Enqueues backup job to `long` queue (System Manager only; a queued backup is not queued twice)
 - `send_complex_notification(code, recipient_email, subject, message, doc, user_group, additional_data)` — Creates a pibiFrappe Complex Notification with optional User Group recipients
 - `clear_document_cache(doctype)` — Clears all caches for a DocType
-- `file_to_array(file_name)` — Reads a file from `/public/files/` and returns lines as array
-- `get_untranslated_literals(app_name, lang)` / `get_translated_literals(app_name, lang)` — PO file analysis tools
 
 Other whitelisted methods:
 - **`pibifrappe.api.get_doctypes_with_coordinates`**: Returns DocTypes that have both `latitude` and `longitude` fields (used by Map configuration)
 - **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.is_included`**: Checks if a DocType appears in a Table MultiSelect field in settings
-- **`pibifrappe.pibifrappe.doctype.pibifrappe_settings.pibifrappe_settings.load_fixtures2`**: Loads a specific fixture2 JSON file by DocType name using `import_file_by_path`
 
 ### Client-Side Architecture
 
@@ -137,7 +133,7 @@ The slide panel uses two stacked iframes in a CSS grid (`grid-template-areas: "i
 
 - **Iframe reuse**: After initial load, subsequent navigations call `iframe.contentWindow.frappe._custom.original_set_route(url)` instead of reloading the full page
 - **Navbar hiding**: Injected CSS + MutationObserver in the iframe to suppress navbar/sidebar
-- **Rich file preview**: DOCX and XLSX rendering use `postMessage` to send ArrayBuffers from parent to a sandboxed srcdoc iframe that loads the rendering library. Text-based files (md, json, py, js, etc.) are fetched and rendered as formatted HTML
+- **Rich file preview**: previews built from file contents (DOCX, XLSX, Markdown, text) render through `_setSandboxedDoc()` in an iframe with `sandbox="allow-scripts allow-downloads allow-popups"` (no same origin); DOCX and XLSX receive the ArrayBuffer by `postMessage`, and the parent only accepts the ready message from its own frame. Real files (PDF, images) load by URL without sandbox, because browsers refuse PDFs in sandboxed frames
 - **Modal z-index**: Dynamic z-index fixes are injected/removed when the panel opens/closes to ensure modals appear above the panel
 
 ### Login Page Override
@@ -146,7 +142,7 @@ The slide panel uses two stacked iframes in a CSS grid (`grid-template-areas: "i
 
 ### Scheduled Tasks
 
-- **Daily**: `pibifrappe.pibifrappe.utils.enqueue_backup_nc_ftp` — enqueues backup job to `long` queue (uploads to Nextcloud WebDAV and/or FTP with weekday-rotated filenames)
+- **Daily**: `pibifrappe.pibifrappe.utils.daily_backup` — enqueues the backup job to the `long` queue (uploads the database, and the files if enabled, to Nextcloud WebDAV and/or FTPS with weekday-rotated filenames). `site_config.json` is never uploaded: keep the site encryption key safe separately, restores need it
 
 ## Important Patterns
 
