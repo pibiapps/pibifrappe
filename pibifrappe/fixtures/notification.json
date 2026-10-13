@@ -8,7 +8,7 @@
   "docstatus": 0,
   "doctype": "Notification",
   "document_type": "pibiFrappe Complex Notification",
-  "enabled": 1,
+  "enabled": 0,
   "event": "New",
   "is_standard": 0,
   "message": "{{ doc.default_message }}\n\n<p style=\"color:blue\">Personalized message using pibiFrappe tools</p>\n{% set data = doc.source_document | pfp_json_loads %}\n<br>\n<h1>Data originating from the complex algorithm of your script: {{ data.address_title }}</h1>",

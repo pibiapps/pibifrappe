@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pibiFrappe VERSION\n"
 "Report-Msgid-Bugs-To: pibico.sl@gmail.com\n"
-"POT-Creation-Date: 2026-10-13 10:37+0000\n"
-"PO-Revision-Date: 2025-10-31 14:16-0745\n"
+"POT-Creation-Date: 2026-10-13 10:39+0000\n"
+"PO-Revision-Date: 2025-10-31 14:16-0945\n"
 "Last-Translator: pibico.sl@gmail.com\n"
 "Language-Team: pibico.sl@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -112,7 +112,8 @@ msgstr "CCO"
 msgid "BPMN"
 msgstr "BPMN"
 
-#: pibifrappe/www/login.html:267 pibifrappe/www/login.html:298
+#: pibifrappe/templates/pfp_login.html:267
+#: pibifrappe/templates/pfp_login.html:298
 msgid "Back to Login"
 msgstr "Volver a Iniciar sesión"
 
@@ -268,7 +269,7 @@ msgstr "Titular del copyright"
 msgid "Counter"
 msgstr "Contador"
 
-#: pibifrappe/www/login.html:228
+#: pibifrappe/templates/pfp_login.html:228
 msgid "Create a {0} Account"
 msgstr "Crear una cuenta {0}"
 
@@ -286,6 +287,11 @@ msgstr "Aviso legal en HTML personalizado"
 #: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Custom HTML Footer"
 msgstr "Pie de página en HTML personalizado"
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Custom login page"
+msgstr "Página de inicio de sesión personalizada"
 
 #: pibifrappe/public/js/pibifrappe.js:585
 msgid "Date"
@@ -342,15 +348,17 @@ msgstr "Vista de mapa de tipo de documento"
 msgid "Document"
 msgstr "Documento"
 
-#: pibifrappe/www/login.html:205 pibifrappe/www/login.html:221
+#: pibifrappe/templates/pfp_login.html:205
+#: pibifrappe/templates/pfp_login.html:221
 msgid "Don't have an account?"
 msgstr "¿No tiene una cuenta?"
 
-#: pibifrappe/www/login.html:7
+#: pibifrappe/templates/pfp_login.html:7
 msgid "Email"
 msgstr "Correo electrónico"
 
-#: pibifrappe/www/login.html:250 pibifrappe/www/login.html:282
+#: pibifrappe/templates/pfp_login.html:250
+#: pibifrappe/templates/pfp_login.html:282
 msgid "Email Address"
 msgstr "Dirección de correo electrónico"
 
@@ -428,11 +436,12 @@ msgstr "Titular del copyright en el pie"
 msgid "Footer view"
 msgstr "Vista de pie de página"
 
-#: pibifrappe/www/login.html:35
+#: pibifrappe/templates/pfp_login.html:35
 msgid "Forgot Password?"
 msgstr "¿Olvidó su contraseña?"
 
-#: pibifrappe/www/login.html:145 pibifrappe/www/login.html:228
+#: pibifrappe/templates/pfp_login.html:145
+#: pibifrappe/templates/pfp_login.html:228
 msgid "Frappe"
 msgstr "Frappe"
 
@@ -449,7 +458,7 @@ msgstr "Registro del archivo"
 msgid "HTML Help"
 msgstr "Ayuda HTML"
 
-#: pibifrappe/www/login.html:236
+#: pibifrappe/templates/pfp_login.html:236
 msgid "Home"
 msgstr "Inicio"
 
@@ -505,7 +514,7 @@ msgstr "Información a mostrar"
 msgid "Is"
 msgstr "Es"
 
-#: pibifrappe/www/login.html:157
+#: pibifrappe/templates/pfp_login.html:157
 msgid "Javascript is disabled on your browser"
 msgstr "JavaScript está deshabilitado en su navegador"
 
@@ -534,7 +543,7 @@ msgstr "Documento enlazado"
 msgid "List view button visible"
 msgstr "Botón de vista de lista visible"
 
-#: pibifrappe/www/login.html:42
+#: pibifrappe/templates/pfp_login.html:42
 msgid "Login"
 msgstr "Iniciar sesión"
 
@@ -548,7 +557,7 @@ msgstr "Colores del inicio de sesión"
 msgid "Login Disclaimer"
 msgstr "Aviso legal del inicio de sesión"
 
-#: pibifrappe/www/login.html:183
+#: pibifrappe/templates/pfp_login.html:183
 msgid "Login With {0}"
 msgstr "Iniciar sesión con {0}"
 
@@ -557,15 +566,16 @@ msgstr "Iniciar sesión con {0}"
 msgid "Login page"
 msgstr "Página de inicio de sesión"
 
-#: pibifrappe/www/login.html:145
+#: pibifrappe/templates/pfp_login.html:145
 msgid "Login to"
 msgstr "Acceso a"
 
-#: pibifrappe/www/login.html:192 pibifrappe/www/login.html:276
+#: pibifrappe/templates/pfp_login.html:192
+#: pibifrappe/templates/pfp_login.html:276
 msgid "Login with Email Link"
 msgstr "Iniciar sesión con enlace de correo electrónico"
 
-#: pibifrappe/www/login.html:46
+#: pibifrappe/templates/pfp_login.html:46
 msgid "Login with LDAP"
 msgstr "Iniciar sesión con LDAP"
 
@@ -675,6 +685,16 @@ msgstr "No está en"
 msgid "Not Like"
 msgstr "No se parece a"
 
+#. Description of the 'Custom login page' (Check) field in DocType 'pibiFrappe
+#. Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid ""
+"Off: the standard Frappe login page. On: the login page with the image, "
+"colours and disclaimer below."
+msgstr ""
+"Apagado: la página de inicio de sesión estándar de Frappe. Encendido: la "
+"página con la imagen, los colores y el aviso legal de abajo."
+
 #: pibifrappe/public/js/pibifrappe.js:656
 msgid "Open file"
 msgstr "Abrir archivo"
@@ -714,7 +734,7 @@ msgstr "PC Ver el enlace en el panel derecho"
 msgid "PC View records from the list view in the right panel"
 msgstr "PC Ver los registros de la lista en el panel derecho"
 
-#: pibifrappe/www/login.html:21
+#: pibifrappe/templates/pfp_login.html:21
 msgid "Password"
 msgstr "Contraseña"
 
@@ -763,7 +783,7 @@ msgstr "Borrar las versiones anteriores"
 msgid "Report view use the entire vertical space"
 msgstr "La vista del informe ocupa todo el espacio vertical"
 
-#: pibifrappe/www/login.html:265
+#: pibifrappe/templates/pfp_login.html:265
 msgid "Reset Password"
 msgstr "Restablecer contraseña"
 
@@ -791,11 +811,11 @@ msgstr "SVG BPMN"
 msgid "Save description"
 msgstr "Guardar Descripción"
 
-#: pibifrappe/www/login.html:296
+#: pibifrappe/templates/pfp_login.html:296
 msgid "Send login link"
 msgstr "Enviar enlace de inicio de sesión."
 
-#: pibifrappe/www/login.html:30
+#: pibifrappe/templates/pfp_login.html:30
 msgid "Show"
 msgstr "Mostrar"
 
@@ -809,15 +829,16 @@ msgstr "Mostrar el icono «Powered by»"
 msgid "Side image of the login"
 msgstr "Imagen lateral del inicio de sesión"
 
-#: pibifrappe/www/login.html:206 pibifrappe/www/login.html:222
+#: pibifrappe/templates/pfp_login.html:206
+#: pibifrappe/templates/pfp_login.html:222
 msgid "Sign up"
 msgstr "Registrarse"
 
-#: pibifrappe/www/login.html:234
+#: pibifrappe/templates/pfp_login.html:234
 msgid "Signup Disabled"
 msgstr "Registro deshabilitado"
 
-#: pibifrappe/www/login.html:235
+#: pibifrappe/templates/pfp_login.html:235
 msgid "Signups have been disabled for this website."
 msgstr "Los registros están deshabilitados para este sitio web."
 
@@ -972,7 +993,7 @@ msgstr "Campo de título"
 msgid "To"
 msgstr "Para"
 
-#: pibifrappe/www/login.html:159
+#: pibifrappe/templates/pfp_login.html:159
 msgid "To enable it follow the instructions in the following link: {0}"
 msgstr "Para habilitarlo, siga las instrucciones del siguiente enlace: {0}"
 
@@ -1035,7 +1056,7 @@ msgid ""
 "destination string"
 msgstr "Si no es igual, se busca como un valor contenido en la cadena de destino"
 
-#: pibifrappe/www/login.html:159
+#: pibifrappe/templates/pfp_login.html:159
 msgid "You need to enable JavaScript for your app to work."
 msgstr "Necesitas habilitar JavaScript para que tu aplicación funcione."
 
@@ -1050,11 +1071,11 @@ msgstr "Zoom"
 msgid "https://nube.pibi.net:5555/remote.php/dav/files/my_user/my_backup_folder"
 msgstr ""
 
-#: pibifrappe/www/login.html:10
+#: pibifrappe/templates/pfp_login.html:10
 msgid "jane@example.com"
 msgstr "juan@ejemplo.com"
 
-#: pibifrappe/www/login.html:173
+#: pibifrappe/templates/pfp_login.html:173
 msgid "or"
 msgstr "o"
 

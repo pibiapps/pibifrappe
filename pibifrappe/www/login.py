@@ -2,8 +2,9 @@
 # License: MIT. See LICENSE
 
 
-import frappe
 import datetime
+
+import frappe
 from frappe import render_template
 from frappe.www.login import get_context as frappe_login_context
 
@@ -65,6 +66,10 @@ def build_disclaimer_html(context):
 def get_context(context):
     # Get the standard Frappe context
     frappe_login_context(context)
+
+    context.pfp_custom_login = frappe.db.get_single_value('pibiFrappe Settings', 'login_custom_page')
+    if not context.pfp_custom_login:
+        return context
 
     # Modify or expand context
     context.imagelogin = frappe.db.get_single_value('pibiFrappe Settings', 'image_login')

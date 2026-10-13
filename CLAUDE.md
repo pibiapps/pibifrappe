@@ -16,7 +16,7 @@ pibiFrappe is a Frappe v15 extension app by pibiCo that enhances framework navig
 - **Email Import**: Import `.eml` and `.msg` email files as Communications on any configured DocType, with Message-ID deduplication and attachment hash deduplication
 - **Attachment Descriptions**: Custom `pfp_description` field on File DocType
 - **Jinja Filters**: `pfp_json_loads` (JSON string to object), `pfp_isodatetime` (datetime to ISO format)
-- **Spanish Localization**: CCAA/Province/Municipality/Town data, address adaptation, translation completion
+- **Spanish Localization**: CCAA/Province/Municipality/Town data and address adaptation. Translations: `locale/es.po` covers only the app's own strings (regenerate with `bench generate-pot-file --app pibifrappe` and `bench update-po-files --app pibifrappe --locale es`)
 
 ## Development Commands
 
@@ -66,15 +66,11 @@ The app has one module (`pibiFrappe`) at `pibifrappe/pibifrappe/`. All DocTypes 
 
 ### Key Entry Points
 
-- **`hooks.py`**: Registers app-include JS (`pibifrappe.js`, `pibifrappe_map_view.js`), Jinja filters, boot session hook, daily scheduler for backups and fixtures. Also imports `pibifrappe.overrides.customize_form` at module level
+- **`hooks.py`**: Registers app-include JS (`pibifrappe.js`, `pibifrappe_map_view.js`, `pfp_decimal_input.js`), Jinja filters, boot session hook, daily scheduler for backups and fixtures
 - **`pibifrappe/boot.py`**: Injects into `bootinfo.pfp_settings` only the interface switches, colours and footer listed in `BOOT_FIELDS` (never backup endpoints or logins), and the Multiconnect configuration into `bootinfo.pfp_multiconnect` when that feature is on. Client-side JS reads feature flags from `frappe.boot.pfp_settings`
 - **`public/js/pibifrappe.js`**: Main client-side script (~970 lines). Overrides `frappe.set_route` to intercept navigation for the slide panel, extends `frappe.ui.form.Attachments`, and applies Look & Feel theming. Uses `frappe.router.on("change")` for route-based features
 - **`public/js/pfp_apps/slide_panel.js`**: The slide panel implementation (`pfp_apps.slide_panel` namespace). Creates a curtain overlay with two stacked iframes (main + attachment viewer) using a CSS grid stack. Supports rich file previews via `_renderRichPreview()` using postMessage to communicate ArrayBuffers to sandboxed rendering iframes. Loaded on demand via `frappe.require`
 - **`public/js/pibifrappe_map_view.js`**: Overrides `frappe.views.MapView` via class extension (`CustomMapView extends OriginalMapView`) to support configurable markers, conditional coloring, and custom popups based on `pibiFrappe Map` DocType configuration
-
-### Customize Form Override
-
-`overrides/customize_form.py` is imported at the top of `hooks.py` (module-level side effect). When `site_config.json` has both `allow_customize_form_select_options: 1` and `developer_mode: 1`, it extends `ALLOWED_OPTIONS_CHANGE` to also permit "Select" field type changes via Customize Form.
 
 ### DocTypes
 
@@ -138,7 +134,7 @@ The slide panel uses two stacked iframes in a CSS grid (`grid-template-areas: "i
 
 ### Login Page Override
 
-`www/login.html` + `www/login.py` override the standard Frappe login page. The Python controller (`get_context`) reads branding settings from pibiFrappe Settings (image, blur, colors as RGB components, font family, disclaimer) and passes them to the Jinja template. The disclaimer supports both structured fields (tagline, copyright, terms/privacy URLs) and custom HTML mode.
+`www/login.html` only chooses the template: with **Custom login page** (`login_custom_page`) off it extends Frappe's own `frappe/www/login.html`; with it on it extends `templates/pfp_login.html`. `www/login.py` (`get_context`) always builds Frappe's context and, only when the switch is on, adds the branding from pibiFrappe Settings (image, blur, colors as RGB components, font family, disclaimer). The disclaimer supports both structured fields (tagline, copyright, terms/privacy URLs) and custom HTML mode.
 
 ### Scheduled Tasks
 
@@ -146,7 +142,7 @@ The slide panel uses two stacked iframes in a CSS grid (`grid-template-areas: "i
 
 ## Important Patterns
 
-- **Feature toggling**: Every enhancement is behind a checkbox in pibiFrappe Settings. Always check the relevant flag before adding behavior
+- **Feature toggling**: Every enhancement is behind a checkbox in pibiFrappe Settings, and every checkbox defaults to off: a new install changes nothing until a feature is switched on. Always check the relevant flag before adding behavior. The Address customizations (Spanish address fields, latitude and longitude) are schema and are active from install
 - **PC vs Mobile**: Slide panel and view features have separate toggles for desktop (`>991.98px`) and mobile. The breakpoint `991.98px` is used consistently
 - **iframe isolation**: The slide panel uses an iframe that hides navbar/sidebar via injected CSS and MutationObserver. Navigation within the iframe is kept internal via `frappe.set_route` interception
 - **`frappe._custom.original_set_route`**: The original `frappe.set_route` is preserved here for bypass when needed (both in parent and iframe contexts)

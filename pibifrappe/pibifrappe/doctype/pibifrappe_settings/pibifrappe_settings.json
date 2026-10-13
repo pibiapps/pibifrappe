@@ -31,6 +31,7 @@
   "ncf_sql_api",
   "login_page_tab",
   "look_and_feel_login_section",
+  "login_custom_page",
   "image_login",
   "column_break_zypn",
   "blur_image",
@@ -96,13 +97,13 @@
    "label": "Small screen devices"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "ssd_list_view",
    "fieldtype": "Check",
    "label": "Horizontal scroll in list view"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "ssd_list_view_button",
    "fieldtype": "Check",
    "label": "List view button visible"
@@ -113,7 +114,7 @@
    "label": "New common functionality"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "ncf_attach_desc",
    "fieldtype": "Check",
    "label": "Attachment description"
@@ -124,25 +125,25 @@
    "label": "Changes in standard views"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_report_view",
    "fieldtype": "Check",
    "label": "Report view use the entire vertical space"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "ncf_multiconnection",
    "fieldtype": "Check",
    "label": "Multiconnection for DocTypes with multiple links to another"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "ssd_sidebar_menu",
    "fieldtype": "Check",
    "label": "Overlay sidebar menu does not hide when displaying submenu"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "ncf_sql_api",
    "fieldtype": "Check",
    "label": "SQL API RESTful ( /api/method/pfp-sql-exe )"
@@ -163,6 +164,13 @@
    "fieldname": "look_and_feel_login_section",
    "fieldtype": "Section Break",
    "label": "Look and feel login"
+  },
+  {
+   "default": "0",
+   "description": "Off: the standard Frappe login page. On: the login page with the image, colours and disclaimer below.",
+   "fieldname": "login_custom_page",
+   "fieldtype": "Check",
+   "label": "Custom login page"
   },
   {
    "default": "1",
@@ -344,7 +352,7 @@
    "mandatory_depends_on": "eval: doc.look_and_feel"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "look_and_feel",
    "fieldtype": "Check",
    "label": "Custom Frappe Light theme"
@@ -378,7 +386,7 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "footer_powered_by_icon",
    "fieldtype": "Check",
    "label": "Show Powered by icon"
@@ -491,19 +499,19 @@
    "fieldtype": "Section Break"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_view_link",
    "fieldtype": "Check",
    "label": "PC View link in right panel"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_create_link",
    "fieldtype": "Check",
    "label": "PC Create new link in right panel"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_view_list_record",
    "fieldtype": "Check",
    "label": "PC View records from the list view in the right panel"
@@ -513,31 +521,31 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_view_link_mob",
    "fieldtype": "Check",
    "label": "MOBILE View link in right panel"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_create_link_mob",
    "fieldtype": "Check",
    "label": "MOBILE Create new link in right panel"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_view_list_record_mob",
    "fieldtype": "Check",
    "label": "MOBILE View records from the list view in the right panel"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_view_attach",
    "fieldtype": "Check",
    "label": "PC See attachment in the right panel"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_view_attach_mob",
    "fieldtype": "Check",
    "label": "MOBILE See attachment in the right panel"
@@ -547,13 +555,13 @@
    "fieldtype": "Section Break"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_main_menu_form",
    "fieldtype": "Check",
    "label": "Allow access to the main menu in forms"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "csv_main_menu_list",
    "fieldtype": "Check",
    "label": "Allow access to the main menu in lists"
@@ -565,7 +573,7 @@
    "label": "Background Color"
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "ssd_decimal_input",
    "fieldtype": "Check",
    "label": "Decimal separator adapted to the device keyboard (Float, Currency, Percent)"
@@ -574,7 +582,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-10-13 12:00:00.000000",
+ "modified": "2026-10-13 12:30:00.000000",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

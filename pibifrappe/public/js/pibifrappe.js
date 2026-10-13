@@ -851,6 +851,7 @@ function build_footer_html() {
     const showIcon = s.footer_powered_by_icon;
     const year = new Date().getFullYear();
     const corpColor = s.color_corporate_light || '#4682b4';
+    if (!entity && !showIcon) return '';
 
     let html = '<div class="row flex align-center justify-between" style="font-size: 9pt; padding-top: 10px;">';
     html += '<div class="col-sm-4"></div>';

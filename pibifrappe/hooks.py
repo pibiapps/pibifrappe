@@ -73,7 +73,7 @@ jinja = {
        "pibifrappe.pibifrappe.jinja.pfp_json_loads",
        "pibifrappe.pibifrappe.jinja.pfp_isodatetime"
    ]
-} 
+}
 
 # Installation
 # ------------
