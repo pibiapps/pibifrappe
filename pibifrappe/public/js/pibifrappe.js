@@ -938,10 +938,11 @@ function build_main_menu(context) {
         mmSwitch.addEventListener('change', toggle);
     }
 
+    let waitAttempts = 0;
     function waitAndInject() {
         if (!window.pfp_main_menu_ready) {
-            // Pre-build not ready yet, poll until it is
-            setTimeout(waitAndInject, 200);
+            // Pre-build not ready yet: poll for up to 10 s (the pre-build itself gives up after 40 tries)
+            if (++waitAttempts <= 50) setTimeout(waitAndInject, 200);
             return;
         }
 

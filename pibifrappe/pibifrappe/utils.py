@@ -437,7 +437,7 @@ def get_coordinates_from_address(address=None, city=None, province=None, country
   if postal_code:
     params["postalcode"] = postal_code
 
-  response = requests.get(base_url, headers=headers, params=params)
+  response = requests.get(base_url, headers=headers, params=params, timeout=NETWORK_TIMEOUT)
 
   if response.status_code == 200:
     data = response.json()
