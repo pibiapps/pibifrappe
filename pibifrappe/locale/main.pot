@@ -1,14 +1,14 @@
 # Translations template for pibiFrappe.
-# Copyright (C) 2025 pibiCo
+# Copyright (C) 2026 pibiCo
 # This file is distributed under the same license as the pibiFrappe project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: pibiFrappe VERSION\n"
 "Report-Msgid-Bugs-To: pibico.sl@gmail.com\n"
-"POT-Creation-Date: 2025-10-31 14:16-0145\n"
-"PO-Revision-Date: 2025-10-31 14:16-0145\n"
+"POT-Creation-Date: 2026-10-13 10:37+0000\n"
+"PO-Revision-Date: 2026-10-13 10:37+0000\n"
 "Last-Translator: pibico.sl@gmail.com\n"
 "Language-Team: pibico.sl@gmail.com\n"
 "MIME-Version: 1.0\n"
@@ -18,107 +18,127 @@ msgstr ""
 
 #. Description of the 'Degree of image darkening on the mobile phone' (Float)
 #. field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid " (between 0 and 1)"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "<"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "<="
 msgstr ""
 
-#. Description of the 'Loading standard settings' (Data) field in DocType
-#. 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "<h5>Must be done explicitly because it modifies previous configurations if you created them. <br>Go to the <b>actions menu</b> and execute the loads you need.</h5>"
+#. Content of the 'comment' (HTML) field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "<p>It will perform a daily backup that is stored on Nextcloud.<br>Backups from the last 7 days will be kept for the database, and only the backup from the last day will be kept for the files.</p><p></p>"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid ">"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid ">="
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Route Type'
-#: pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
 msgid "Abbreviation"
 msgstr ""
 
-#. Label of a Int field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Access Data Color - Red"
-msgstr ""
-
-#. Label of a Section Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Additional settings"
+#. Label of a Color field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Access Data Color"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Map Info'
-#: pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
 msgid "Additional style"
 msgstr ""
 
 #. Name of a role
-#: pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
-#: pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
-#: pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
-#: pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-#: pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "All"
 msgstr ""
 
-#: public/js/pibifrappe.js:465
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Allow access to the main menu in forms"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Allow access to the main menu in lists"
+msgstr ""
+
+#: pibifrappe/public/js/pibifrappe.js:713
 msgid "Are you sure you want to delete the attachment?"
 msgstr ""
 
-#: public/js/pibifrappe.js:301
-msgid "Attach .eml"
+#: pibifrappe/public/js/pibifrappe.js:504
+msgid "Attach email file (.eml or .msg)"
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Attachment description"
 msgstr ""
 
-#: public/js/pibifrappe.js:340
+#: pibifrappe/public/js/pibifrappe.js:584
 msgid "BCC"
 msgstr ""
 
-#: www/login.html:267 www/login.html:298
+#. Label of a Attach field in DocType 'pibiFrappe BPMN'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
+msgid "BPMN"
+msgstr ""
+
+#: pibifrappe/www/login.html:267 pibifrappe/www/login.html:298
 msgid "Back to Login"
 msgstr ""
 
-#. Label of a Int field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Background Color - Red"
+#. Label of a Color field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Background Color"
 msgstr ""
 
-#. Label of a Int field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Blue"
+#. Label of a Tab Break field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Backup"
+msgstr ""
+
+#. Label of a Section Break field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Backup copy to Nextcloud and/or to a server via FTP"
+msgstr ""
+
+#: pibifrappe/pibifrappe/utils.py:579
+msgid "Backup queued successfully."
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Blur the transition to the image"
 msgstr ""
 
-#: public/js/pibifrappe.js:342
+#: pibifrappe/public/js/pibifrappe.js:586
 msgid "Body"
 msgstr ""
 
-#: public/js/pibifrappe.js:339
+#: pibifrappe/public/js/pibifrappe.js:583
 msgid "CC"
 msgstr ""
 
@@ -126,727 +146,968 @@ msgstr ""
 #. Label of a Data field in DocType 'pibiFrappe Municipality'
 #. Label of a Link field in DocType 'pibiFrappe Province'
 #. Label of a Data field in DocType 'pibiFrappe Town'
-#: pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
-#: pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
-#: pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
-#: pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "CCAA"
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Change standard marker"
 msgstr ""
 
 #. Label of a Section Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Changes in standard views"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Class Icon Font Awesome"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe CCAA'
+#. Label of a Data field in DocType 'pibiFrappe Complex Notification'
 #. Label of a Data field in DocType 'pibiFrappe Municipality'
 #. Label of a Data field in DocType 'pibiFrappe Province'
 #. Label of a Data field in DocType 'pibiFrappe Query'
 #. Label of a Data field in DocType 'pibiFrappe Town'
-#: pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
-#: pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
-#: pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
-#: pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
-#: pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "Code"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Color"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color BG Scroll"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Base"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Base Light"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Corporate"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Corporate Light (icon)"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Icon fill"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Menu"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Scroll"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Text"
 msgstr ""
 
 #. Label of a Color field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Color Text Menu"
 msgstr ""
 
 #. Label of a Section Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Colors for theme Frappe Light"
 msgstr ""
 
 #. Label of a Select field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Condition"
 msgstr ""
 
-#: public/js/pibifrappe.js:343
+#: pibifrappe/public/js/pibifrappe.js:587
 msgid "Content"
 msgstr ""
 
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Copyright Entity"
+msgstr ""
+
 #. Label of a Check field in DocType 'pibiFrappe Multiconnect'
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "Counter"
 msgstr ""
 
-#: www/login.html:228
+#: pibifrappe/www/login.html:228
 msgid "Create a {0} Account"
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Custom Frappe Light theme"
 msgstr ""
 
-#: public/js/pibifrappe.js:341
+#. Label of a HTML Editor field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Custom HTML Disclaimer"
+msgstr ""
+
+#. Label of a HTML Editor field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Custom HTML Footer"
+msgstr ""
+
+#: pibifrappe/public/js/pibifrappe.js:585
 msgid "Date"
 msgstr ""
 
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Decimal separator adapted to the device keyboard (Float, Currency, Percent)"
+msgstr ""
+
+#. Label of a Small Text field in DocType 'pibiFrappe Complex Notification'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+msgid "Default Message"
+msgstr ""
+
 #. Label of a Float field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Degree of image darkening on the mobile phone"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Query'
-#: pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
-#: public/js/pibifrappe.js:382
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
+#: pibifrappe/public/js/pibifrappe.js:631
 msgid "Description"
 msgstr ""
 
-#: public/js/pibifrappe.js:399
+#: pibifrappe/public/js/pibifrappe.js:648
 msgid "Description updated successfully"
 msgstr ""
 
+#. Name of a role
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Desk User"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Step BPMN'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
+msgid "Disabled"
+msgstr ""
+
 #. Label of a Section Break field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "DocType map view"
 msgstr ""
 
 #. Label of a Link field in DocType 'pibiFrappe Document'
 #. Label of a Link field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_document/pibifrappe_document.json
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_document/pibifrappe_document.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Document"
 msgstr ""
 
-#: www/login.html:205 www/login.html:221
+#: pibifrappe/www/login.html:205 pibifrappe/www/login.html:221
 msgid "Don't have an account?"
 msgstr ""
 
-#: www/login.html:7
+#: pibifrappe/www/login.html:7
 msgid "Email"
 msgstr ""
 
-#: www/login.html:250 www/login.html:282
+#: pibifrappe/www/login.html:250 pibifrappe/www/login.html:282
 msgid "Email Address"
 msgstr ""
 
+#: pibifrappe/public/js/pibifrappe.js:606
+msgid "Email imported successfully"
+msgstr ""
+
 #. Label of a Check field in DocType 'pibiFrappe Query'
-#: pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
 msgid "Enabled"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Equals"
 msgstr ""
 
 #. Description of the 'Font Family' (Data) field in DocType 'pibiFrappe
 #. Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Ex.: \"Verdana\", \"Tahoma\", \"Segoe UI\", \"Helvetica\", \"Arial\", \"Figtree\""
 msgstr ""
 
-#. Label of a Select field in DocType 'pibiFrappe Map Info'
-#: pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
-msgid "Field"
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "FTP Host"
+msgstr ""
+
+#. Label of a Password field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "FTP Password"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "FTP Path"
+msgstr ""
+
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "FTP User"
+msgstr ""
+
+#. Label of a Select field in DocType 'pibiFrappe Map Info'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
+msgid "Field"
+msgstr ""
+
+#. Description of the 'Remove previous versions' (Check) field in DocType
+#. 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "First load and then delete the previous version. <br>You need to add the size of the largest file to your storage space."
+msgstr ""
+
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Font Family"
 msgstr ""
 
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Footer Copyright Entity"
+msgstr ""
+
 #. Label of a Section Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Footer view"
 msgstr ""
 
-#: www/login.html:35
+#: pibifrappe/www/login.html:35
 msgid "Forgot Password?"
 msgstr ""
 
-#: www/login.html:145 www/login.html:228
+#: pibifrappe/www/login.html:145 pibifrappe/www/login.html:228
 msgid "Frappe"
 msgstr ""
 
-#: public/js/pibifrappe.js:337
+#: pibifrappe/public/js/pibifrappe.js:581
 msgid "From"
 msgstr ""
 
-#: public/js/pibifrappe.js:414
+#: pibifrappe/public/js/pibifrappe.js:663
 msgid "Go to File Form"
 msgstr ""
 
-#. Label of a Int field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Green"
+#. Label of a HTML Editor field in DocType 'pibiFrappe Step BPMN'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
+msgid "HTML Help"
 msgstr ""
 
-#. Label of a HTML Editor field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "HTML Disclaimer"
-msgstr ""
-
-#. Label of a HTML Editor field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "HTML Footer view"
-msgstr ""
-
-#: www/login.html:236
+#: pibifrappe/www/login.html:236
 msgid "Home"
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Horizontal scroll in list view"
 msgstr ""
 
 #. Label of a Small Text field in DocType 'pibiFrappe Query'
-#: pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
 msgid "Illustration"
 msgstr ""
 
-#: public/js/pibifrappe.js:345
+#: pibifrappe/public/js/pibifrappe.js:592
 msgid "Import"
 msgstr ""
 
-#: public/js/pibifrappe.js:293 public/js/pibifrappe.js:295
-msgid "Import .eml"
+#: pibifrappe/public/js/pibifrappe.js:496
+msgid "Import Email"
+msgstr ""
+
+#: pibifrappe/public/js/pibifrappe.js:498
+msgid "Import Email (.eml / .msg)"
 msgstr ""
 
 #. Label of a Table MultiSelect field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Import emails by uploading an eml file"
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Import emails by uploading .eml or .msg files"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "In"
 msgstr ""
 
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Include files"
+msgstr ""
+
 #. Label of a Table field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Info"
 msgstr ""
 
 #. Label of a Section Break field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Information to display"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Is"
 msgstr ""
 
-#: www/login.html:157
+#: pibifrappe/www/login.html:157
 msgid "Javascript is disabled on your browser"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Map Info'
-#: pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
 msgid "Label"
 msgstr ""
 
 #. Label of a Float field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Latitude"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Like"
 msgstr ""
 
+#. Label of a Data field in DocType 'pibiFrappe Complex Notification'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+msgid "Link Document"
+msgstr ""
+
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "List view button visible"
 msgstr ""
 
-#. Label of a Data field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Loading standard settings"
-msgstr ""
-
-#: www/login.html:42
+#: pibifrappe/www/login.html:42
 msgid "Login"
 msgstr ""
 
-#: www/login.html:183
+#. Label of a Section Break field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Login Colors"
+msgstr ""
+
+#. Label of a Section Break field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Login Disclaimer"
+msgstr ""
+
+#: pibifrappe/www/login.html:183
 msgid "Login With {0}"
 msgstr ""
 
 #. Label of a Tab Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Login page"
 msgstr ""
 
-#: www/login.html:145
+#: pibifrappe/www/login.html:145
 msgid "Login to"
 msgstr ""
 
-#: www/login.html:192 www/login.html:276
+#: pibifrappe/www/login.html:192 pibifrappe/www/login.html:276
 msgid "Login with Email Link"
 msgstr ""
 
-#: www/login.html:46
+#: pibifrappe/www/login.html:46
 msgid "Login with LDAP"
 msgstr ""
 
 #. Label of a Float field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Longitude"
 msgstr ""
 
 #. Label of a Tab Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Look and Feel"
 msgstr ""
 
 #. Label of a Section Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Look and feel login"
 msgstr ""
 
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "MOBILE Create new link in right panel"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "MOBILE See attachment in the right panel"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "MOBILE View link in right panel"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "MOBILE View records from the list view in the right panel"
+msgstr ""
+
+#: pibifrappe/public/js/pibifrappe.js:33
+msgid "Main Menu"
+msgstr ""
+
+#. Label of a Button field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Make a backup now"
+msgstr ""
+
 #. Label of a Section Break field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Marker change"
 msgstr ""
 
 #. Label of a Select field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Marker field"
 msgstr ""
 
 #. Label of a Table field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Markers"
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Multiconnection for DocTypes with multiple links to another"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Municipality'
 #. Label of a Link field in DocType 'pibiFrappe Town'
-#: pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
-#: pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "Municipality"
 msgstr ""
 
+#. Label of a Password field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "NC Password"
+msgstr ""
+
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "NC User"
+msgstr ""
+
 #. Label of a Section Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "New common functionality"
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Multiconnect'
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "New record"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Not Equals"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Not In"
 msgstr ""
 
 #. Option for the 'Condition' (Select) field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Not Like"
 msgstr ""
 
-#: public/js/pibifrappe.js:407
+#: pibifrappe/public/js/pibifrappe.js:656
 msgid "Open file"
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Multiconnect'
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "Origin and destination value equal"
 msgstr ""
 
+#. Label of a Small Text field in DocType 'pibiFrappe Complex Notification'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+msgid "Other Recipients"
+msgstr ""
+
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Overlay sidebar menu does not hide when displaying submenu"
 msgstr ""
 
-#: www/login.html:21
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "PC Create new link in right panel"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "PC See attachment in the right panel"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "PC View link in right panel"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "PC View records from the list view in the right panel"
+msgstr ""
+
+#: pibifrappe/www/login.html:21
 msgid "Password"
+msgstr ""
+
+#: pibifrappe/public/js/pibifrappe.js:512
+msgid "Please upload an .eml or .msg file."
+msgstr ""
+
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Privacy Policy URL"
+msgstr ""
+
+#. Label of a Data field in DocType 'pibiFrappe BPMN'
+#. Label of a Link field in DocType 'pibiFrappe Step BPMN'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
+msgid "Process Code"
 msgstr ""
 
 #. Label of a Link field in DocType 'pibiFrappe Municipality'
 #. Label of a Data field in DocType 'pibiFrappe Province'
 #. Label of a Data field in DocType 'pibiFrappe Town'
-#: pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
-#: pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
-#: pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "Province"
 msgstr ""
 
 #. Label of a Text field in DocType 'pibiFrappe Query'
-#: pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
 msgid "Query"
 msgstr ""
 
+#. Label of a Data field in DocType 'pibiFrappe Complex Notification'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+msgid "Recipient Email"
+msgstr ""
+
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Remove previous versions"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Report view use the entire vertical space"
 msgstr ""
 
-#: www/login.html:265
+#: pibifrappe/www/login.html:265
 msgid "Reset Password"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Route Type'
-#: pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
 msgid "Route Type"
 msgstr ""
 
 #. Label of a Int field in DocType 'pibiFrappe Map Info'
-#: pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
 msgid "Rows"
 msgstr ""
 
 #. Label of a Check field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "SQL API RESTful ( /api/method/pfp-sql-exe )"
 msgstr ""
 
-#: public/js/pibifrappe.js:389
+#. Label of a Attach field in DocType 'pibiFrappe BPMN'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
+msgid "SVG BPMN"
+msgstr ""
+
+#: pibifrappe/public/js/pibifrappe.js:638
 msgid "Save description"
 msgstr ""
 
-#: www/login.html:296
+#: pibifrappe/www/login.html:296
 msgid "Send login link"
 msgstr ""
 
-#: www/login.html:30
+#: pibifrappe/www/login.html:30
 msgid "Show"
 msgstr ""
 
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Show Powered by icon"
+msgstr ""
+
 #. Label of a Data field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Side image of the login"
 msgstr ""
 
-#: www/login.html:206 www/login.html:222
+#: pibifrappe/www/login.html:206 pibifrappe/www/login.html:222
 msgid "Sign up"
 msgstr ""
 
-#: www/login.html:234
+#: pibifrappe/www/login.html:234
 msgid "Signup Disabled"
 msgstr ""
 
-#: www/login.html:235
+#: pibifrappe/www/login.html:235
 msgid "Signups have been disabled for this website."
 msgstr ""
 
 #. Label of a Section Break field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "Small screen devices"
 msgstr ""
 
 #. Label of a Link field in DocType 'pibiFrappe Multiconnect'
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "Source DocType"
 msgstr ""
 
+#. Label of a JSON field in DocType 'pibiFrappe Complex Notification'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+msgid "Source document"
+msgstr ""
+
 #. Description of the 'CCAA' (Data) field in DocType 'pibiFrappe CCAA'
-#: pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
 msgid "Spain"
 msgstr ""
 
 #. Label of a Section Break field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Start"
 msgstr ""
 
+#. Label of a Data field in DocType 'pibiFrappe Step BPMN'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
+msgid "Step Label"
+msgstr ""
+
+#. Label of a Small Text field in DocType 'pibiFrappe Step BPMN'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
+msgid "Step URL"
+msgstr ""
+
 #. Label of a Text field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Style Sheet"
 msgstr ""
 
-#: public/js/pibifrappe.js:336
+#. Label of a Data field in DocType 'pibiFrappe Complex Notification'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+#: pibifrappe/public/js/pibifrappe.js:580
 msgid "Subject"
 msgstr ""
 
+#. Label of a Data field in DocType 'pibiFrappe BPMN'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
+msgid "Subtitle"
+msgstr ""
+
 #. Name of a role
-#: pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
-#: pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
-#: pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
-#: pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
-#: pibifrappe/doctype/pibifrappe_query_type/pibifrappe_query_type.json
-#: pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-#: pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query_type/pibifrappe_query_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "System Manager"
 msgstr ""
 
+#. Label of a Small Text field in DocType 'pibiFrappe Map Info'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
+msgid "Table Filters"
+msgstr ""
+
 #. Label of a Select field in DocType 'pibiFrappe Map Info'
-#: pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
 msgid "Table field"
 msgstr ""
 
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Tagline"
+msgstr ""
+
 #. Label of a Link field in DocType 'pibiFrappe Multiconnect'
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "Target  DocType"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Multiconnect'
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "Target Field"
 msgstr ""
 
+#. Label of a Data field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Terms of Use URL"
+msgstr ""
+
+#. Description of a DocType
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+msgid ""
+"This DocType records that an event or incident has occurred, the detection of which requires a complex algorithm.\n"
+"\n"
+"1. A script with this algorithm must exist to record it.\n"
+"\n"
+"2. You must also create a record in Notification for this Document Type and set Send Alert On to \"New\" and Condition: \n"
+"doc.code == \"Include the code you are using in your script for that event\"\n"
+"You can directly assign {{ doc.subject }} and {{ doc.default_message }} as the values ​​for those fields in Notification.\n"
+"\n"
+msgstr ""
+
+#: pibifrappe/public/js/pibifrappe.js:536
+msgid "This email has already been imported to this record."
+msgstr ""
+
+#. Label of a Data field in DocType 'pibiFrappe BPMN'
 #. Label of a Data field in DocType 'pibiFrappe Multiconnect'
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "Title"
 msgstr ""
 
-#. Label of a Int field in DocType 'pibiFrappe Settings'
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
-msgid "Title Color - Red"
+#. Label of a Color field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Title Color"
 msgstr ""
 
 #. Label of a Select field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Title field"
 msgstr ""
 
-#: public/js/pibifrappe.js:338
+#: pibifrappe/public/js/pibifrappe.js:582
 msgid "To"
 msgstr ""
 
-#: www/login.html:159
+#: pibifrappe/www/login.html:159
 msgid "To enable it follow the instructions in the following link: {0}"
 msgstr ""
 
+#. Description of the 'Include files' (Check) field in DocType 'pibiFrappe
+#. Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "To stream large files, install requests_toolbelt"
+msgstr ""
+
 #. Label of a Data field in DocType 'pibiFrappe Town'
-#: pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "Town"
 msgstr ""
 
 #. Label of a Data field in DocType 'pibiFrappe Route Type'
-#: pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
 msgid "Two character abbreviation"
 msgstr ""
 
 #. Label of a Link field in DocType 'pibiFrappe Query'
 #. Label of a Data field in DocType 'pibiFrappe Query Type'
-#: pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
-#: pibifrappe/doctype/pibifrappe_query_type/pibifrappe_query_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query_type/pibifrappe_query_type.json
 msgid "Type"
 msgstr ""
 
+#: pibifrappe/pibifrappe/utils.py:325
+msgid "Unsupported format. Please upload .eml or .msg files."
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Use custom HTML disclaimer"
+msgstr ""
+
+#. Label of a Check field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "Use custom HTML footer"
+msgstr ""
+
 #. Label of a Data field in DocType 'pibiFrappe Map Marker'
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "Value"
 msgstr ""
 
-#: public/js/pibifrappe_map_view.js:301
+#: pibifrappe/public/js/pibifrappe_map_view.js:289
 msgid "View Record"
+msgstr ""
+
+#. Label of a Small Text field in DocType 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "WebDAV NextCloud"
 msgstr ""
 
 #. Description of the 'Origin and destination value equal' (Check) field in
 #. DocType 'pibiFrappe Multiconnect'
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "When it is not equal, it is searched for as a value contained in the destination string"
 msgstr ""
 
-#: www/login.html:159
+#: pibifrappe/www/login.html:159
 msgid "You need to enable JavaScript for your app to work."
 msgstr ""
 
 #. Label of a Int field in DocType 'pibiFrappe Map'
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "Zoom"
 msgstr ""
 
-#: www/login.html:10
+#. Description of the 'WebDAV NextCloud' (Small Text) field in DocType
+#. 'pibiFrappe Settings'
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+msgid "https://nube.pibi.net:5555/remote.php/dav/files/my_user/my_backup_folder"
+msgstr ""
+
+#: pibifrappe/www/login.html:10
 msgid "jane@example.com"
 msgstr ""
 
-#: www/login.html:173
+#: pibifrappe/www/login.html:173
 msgid "or"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_bpmn/pibifrappe_bpmn.json
+msgid "pibiFrappe BPMN"
+msgstr ""
+
+#. Name of a DocType
+#: pibifrappe/pibifrappe/doctype/pibifrappe_ccaa/pibifrappe_ccaa.json
 msgid "pibiFrappe CCAA"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_document/pibifrappe_document.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_complex_notification/pibifrappe_complex_notification.json
+msgid "pibiFrappe Complex Notification"
+msgstr ""
+
+#. Name of a DocType
+#: pibifrappe/pibifrappe/doctype/pibifrappe_document/pibifrappe_document.json
 msgid "pibiFrappe Document"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map/pibifrappe_map.json
 msgid "pibiFrappe Map"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_info/pibifrappe_map_info.json
 msgid "pibiFrappe Map Info"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_map_marker/pibifrappe_map_marker.json
 msgid "pibiFrappe Map Marker"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_multiconnect/pibifrappe_multiconnect.json
 msgid "pibiFrappe Multiconnect"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_municipality/pibifrappe_municipality.json
 msgid "pibiFrappe Municipality"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_province/pibifrappe_province.json
 msgid "pibiFrappe Province"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query/pibifrappe_query.json
 msgid "pibiFrappe Query"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_query_type/pibifrappe_query_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_query_type/pibifrappe_query_type.json
 msgid "pibiFrappe Query Type"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_route_type/pibifrappe_route_type.json
 msgid "pibiFrappe Route Type"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_settings/pibifrappe_settings.json
 msgid "pibiFrappe Settings"
 msgstr ""
 
 #. Name of a DocType
-#: pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
+#: pibifrappe/pibifrappe/doctype/pibifrappe_step_bpmn/pibifrappe_step_bpmn.json
+msgid "pibiFrappe Step BPMN"
+msgstr ""
+
+#. Name of a DocType
+#: pibifrappe/pibifrappe/doctype/pibifrappe_town/pibifrappe_town.json
 msgid "pibiFrappe Town"
 msgstr ""
 
-#. Label of a Data field in DocType 'LDAP Settings'
-#: integrations/doctype/ldap_settings/ldap_settings.json
-msgctxt "LDAP Settings"
-msgid "LDAP Last Name Field"
-msgstr "Campo de segundo apellido LDAP"
+#: pibifrappe/public/js/pibifrappe.js:545
+msgid "{0} attachment(s) saved"
+msgstr ""
 
-#. Label of a Data field in DocType 'LDAP Settings'
-#: integrations/doctype/ldap_settings/ldap_settings.json
-msgctxt "LDAP Settings"
-msgid "LDAP Middle Name Field"
-msgstr "Campo de primer apellido de LDAP"
+#: pibifrappe/public/js/pibifrappe.js:548
+msgid "{0} duplicate(s) skipped"
+msgstr ""
 
-#. Label of a Data field in DocType 'LDAP Settings'
-#: integrations/doctype/ldap_settings/ldap_settings.json
-msgctxt "LDAP Settings"
-msgid "LDAP First Name Field"
-msgstr "LDAP Campo Nombre"
-
-#. Label of a Data field in DocType 'Contact'
-#: contacts/doctype/contact/contact.json
-msgctxt "Contact"
-msgid "First Name"
-msgstr "Nombre"
-
-#. Label of a Data field in DocType 'User'
-#: core/doctype/user/user.json
-msgctxt "User"
-msgid "First Name"
-msgstr "Nombre"
-
-#. Label of a Data field in DocType 'Contact'
-#: contacts/doctype/contact/contact.json
-msgctxt "Contact"
-msgid "Middle Name"
-msgstr "Primer apellido"
-
-#. Label of a Data field in DocType 'User'
-#: core/doctype/user/user.json
-msgctxt "User"
-msgid "Middle Name"
-msgstr "Primer apellido"
-
-#. Label of a Data field in DocType 'Contact'
-#: contacts/doctype/contact/contact.json
-msgctxt "Contact"
-msgid "Last Name"
-msgstr "Segundo apellido"
-
-#. Label of a Data field in DocType 'User'
-#: core/doctype/user/user.json
-msgctxt "User"
-msgid "Last Name"
-msgstr "Segundo apellido"
