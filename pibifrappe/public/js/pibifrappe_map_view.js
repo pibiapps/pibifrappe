@@ -152,7 +152,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
             
             // Create custom marker with color based on log type
             const markerIcon = L.divIcon({
-                html: `<div style="background-color: ${markerColor}; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+                html: `<div style="background-color: ${frappe.utils.escape_html(String(markerColor ?? ""))}; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
                 className: 'custom-div-icon',
                 iconSize: [16, 16],
                 iconAnchor: [8, 8]
@@ -176,16 +176,19 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
         const checkinDate = props.time ? frappe.datetime.str_to_user(props.time).split(' ')[0] : '';
         const checkinTime = props.time ? moment(props.time).format('HH:mm:ss') : '';
         
-        // Determine log type styles
-        const logTypeColor = props.markerColor;
-        const logTypeIcon = props.markerClassIcon;
+        // Determine log type styles. Everything that reaches the popup HTML is escaped:
+        // record values (title, marker field, shown fields) are user data and the map
+        // configuration (colours, icons, labels, styles) is stored data too
+        const esc = (v) => frappe.utils.escape_html(String(v ?? ""));
+        const logTypeColor = esc(props.markerColor);
+        const logTypeIcon = esc(props.markerClassIcon);
         
         let content = `
             <div class="docm-popup-container">
                 <div class="popup-header">
-                    <div class="popup-title">${frappe.utils.escape_html(String(props.markerTitle ?? ""))}</div>
+                    <div class="popup-title">${esc(props.markerTitle)}</div>
                     <span class="log-type-badge" style="background-color: ${logTypeColor};">
-                        <i class="fa fa-sign-${logTypeIcon}"></i> ${__(props.markerField)}
+                        <i class="fa fa-sign-${logTypeIcon}"></i> ${esc(__(String(props.markerField ?? "")))}
                     </span>
                 </div>
                 
@@ -215,7 +218,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
             }
             let field = frappe.meta.get_docfield(docm.document, inf.field);
             let vlabel = inf.label || " ";
-            let vstyle = inf.additional_style? ('style="' + inf.additional_style + '"') : "";
+            let vstyle = inf.additional_style? ('style="' + esc(inf.additional_style) + '"') : "";
             
             if (field.fieldtype == "Table") {
                 
@@ -225,11 +228,11 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                     if (lrecords && lrecords.length > 0) {
                         content += `
                         <div class="popup-field" ${vstyle}>
-                            <div class="popup-label">${__(vlabel)}</div>
+                            <div class="popup-label">${esc(__(vlabel))}</div>
                             `;
                         for (let i = 0; i < Math.min(inf.rows || 0, lrecords.length); i++) {
                             content += `
-                                <div class="popup-value" ${vstyle}>${frappe.utils.escape_html(String(lrecords[i][inf.table_field] ?? ""))}</div>
+                                <div class="popup-value" ${vstyle}>${esc(lrecords[i][inf.table_field])}</div>
                                 `;
                         }
                         content += `
@@ -244,13 +247,13 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 if (dato) {
                     if  (field.fieldtype == "Attach Image") {
                         content += `
-                        <img class="sidebar-image" ${vstyle} src="${frappe.utils.escape_html(String(dato ?? ""))}"></img>
+                        <img class="sidebar-image" ${vstyle} src="${esc(dato)}"></img>
                         `;
                     } else {
                         content += `
                             <div class="popup-field" ${vstyle}>
-                                <div class="popup-label">${__(vlabel)}</div>
-                                <div class="popup-value" ${vstyle}>${frappe.utils.escape_html(String(dato ?? ""))}</div>
+                                <div class="popup-label">${esc(__(vlabel))}</div>
+                                <div class="popup-value" ${vstyle}>${esc(dato)}</div>
                             </div>
                         `;
                     }
@@ -265,7 +268,7 @@ frappe.views.MapView = class CustomMapView extends OriginalMapView {
                 </div>
                 
                 <div class="popup-links">
-                    <a href="/app/${frappe.router.slug(docm.document)}/${encodeURIComponent(props.name)}" target="_blank" class="primary-link">
+                    <a href="/app/${esc(frappe.router.slug(docm.document))}/${esc(encodeURIComponent(props.name))}" target="_blank" class="primary-link">
                         <i class="fa fa-external-link"></i> ${__('View Record')}
                     </a>
         `;
