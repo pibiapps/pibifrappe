@@ -104,8 +104,8 @@ Whitelisted methods in **`pibifrappe.pibifrappe.utils`**:
 - `haversine(lon1, lat1, lon2, lat2)` — Distance in meters between two coordinates (pure maths, any logged-in user)
 - `get_coordinates_from_address(...)` — Nominatim geocoding
 - `enqueue_backup_nc_ftp(forced_exec)` — Enqueues backup job to `long` queue (System Manager only; a queued backup is not queued twice)
-- `send_complex_notification(code, recipient_email, subject, message, doc, user_group, additional_data)` — Creates a pibiFrappe Complex Notification with optional User Group recipients. For Server Scripts: `doc` must be a Document (HTTP calls are refused)
-- `get_json_doc(doc, additional_data)` — JSON of a Document merged over a copy of `additional_data` (Server Scripts)
+- `send_complex_notification(code, recipient_email, subject, message, doc, user_group, additional_data)` — Creates a pibiFrappe Complex Notification with optional User Group recipients. `doc` is a Document or a dict (Server Scripts); from outside (HTTP, not a Server Script) a dict needs create permission on pibiFrappe Complex Notification
+- `get_json_doc(doc, additional_data)` — JSON of a Document or dict merged over a copy of `additional_data` (Server Scripts)
 - `clear_document_cache(doctype)` — Clears all caches for a DocType (System Manager only)
 
 Other whitelisted methods:

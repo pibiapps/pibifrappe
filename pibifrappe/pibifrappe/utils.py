@@ -596,20 +596,37 @@ def queue_backup(forced_exec=False):
         forced_exec=forced_exec,
     )
 
+def _doc_as_dict(doc):
+    """A Document or a dict (or its JSON) as a plain dict; anything else is refused."""
+    if isinstance(doc, Document):
+        return doc.as_dict()
+    if isinstance(doc, str):
+        doc = frappe.parse_json(doc)
+    if isinstance(doc, dict):
+        return dict(doc)
+    frappe.throw(_("doc must be a document or a dict"))
+
+
 def _doc_with_additional_data(doc, additional_data):
     """Merge doc's fields over a copy of additional_data (the caller's dict is left untouched)."""
-    if not isinstance(doc, Document):
-        # Meant for Server Scripts (frappe.call with the doc object); an HTTP call can only send text
-        frappe.throw(_("doc must be a document"))
     if isinstance(additional_data, str):
         additional_data = frappe.parse_json(additional_data)
     data = dict(additional_data or {})
-    data.update(doc.as_dict())
+    data.update(_doc_as_dict(doc))
     return data
+
+
+def _called_over_http():
+    # Server Scripts reach these helpers through frappe.call inside safe_exec
+    return bool(getattr(frappe.local, "request", None)) and not frappe.flags.in_safe_exec
 
 
 @frappe.whitelist()
 def send_complex_notification(code: str, recipient_email: str, subject: str, message: str, doc=None, user_group="", additional_data=None):
+    if not isinstance(doc, Document) and _called_over_http():
+        # From outside (not a Server Script, not Python code) it inserts with ignore_permissions:
+        # only for users who could create the notification themselves
+        frappe.has_permission("pibiFrappe Complex Notification", "create", throw=True)
     additional_data = _doc_with_additional_data(doc, additional_data)
     json_doc = frappe.render_template("{{ data | tojson }}", {"data": additional_data})
 
@@ -625,7 +642,9 @@ def send_complex_notification(code: str, recipient_email: str, subject: str, mes
             lista_usuarios_grupo = [u.user for u in usuarios_grupo]
             usuarios_str = ", ".join(lista_usuarios_grupo)
 
-    docref = doc.doctype.lower().replace(" ", "-")
+    doctype = additional_data.get("doctype") or ""
+    docname = additional_data.get("name") or ""
+    docref = doctype.lower().replace(" ", "-")
     notification = frappe.get_doc({
         "doctype": "pibiFrappe Complex Notification",
         "code": code,
@@ -633,7 +652,7 @@ def send_complex_notification(code: str, recipient_email: str, subject: str, mes
         "recipient_email": recipient_email,
         "other_recipients": usuarios_str,
         "default_message": message,
-        "link_document": f"/app/{docref}/{doc.name}",
+        "link_document": f"/app/{docref}/{docname}" if docref and docname else "",
         "source_document": json_doc
     })
 
