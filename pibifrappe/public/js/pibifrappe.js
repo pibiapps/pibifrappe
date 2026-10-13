@@ -243,6 +243,35 @@ if ( (window.innerWidth > 991.98 && (frappe.boot.pfp_settings.csv_view_link == 1
     
 }
 
+// Changes in standard views - Open attachments of the form sidebar in the slide panel (PC and/or MOBILE).
+// Registered once: it used to be added again on every route change to a form.
+function pfp_attachment_click(e) {
+    if (isInIframe) return;
+    const enabled = window.innerWidth > 991.98
+        ? frappe.boot.pfp_settings.csv_view_attach == 1
+        : frappe.boot.pfp_settings.csv_view_attach_mob == 1;
+    if (!enabled) return;
+
+    const target = e.target.closest('ul.sidebar-menu.form-attachments a span');
+    if (!target) return;
+
+    const onclickAttr = target.getAttribute('onclick');
+    if (!onclickAttr) return;
+    const match = onclickAttr.match(/window\.open\('([^']+)'/);
+    if (!match) return;
+
+    const pfp_apps = frappe.pfp_apps || window.pfp_apps;
+    if (!pfp_apps || !pfp_apps.slide_panel) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    pfp_apps.slide_panel.openWithUrl(match[1], target.textContent);
+}
+if (frappe.boot.pfp_settings.csv_view_attach == 1 || frappe.boot.pfp_settings.csv_view_attach_mob == 1) {
+    document.addEventListener('click', pfp_attachment_click, true);
+}
+
 frappe.router.on("change", () => {
     // stop previous observations so as not to consume unnecessary resources
     if (window.__dt_observer) {
@@ -313,31 +342,6 @@ frappe.router.on("change", () => {
                     build_main_menu('form');
                 }
 
-                // Changes in standard views - Open Attachment in PC and/or MOBILE
-                if ((window.innerWidth > 991.98 && frappe.boot.pfp_settings.csv_view_attach == 1) ||
-                (window.innerWidth <= 991.98 && frappe.boot.pfp_settings.csv_view_attach_mob == 1)) { 
-                    setTimeout(() => {
-                        document.addEventListener('click', function (e) {
-                            const target = e.target.closest('ul.sidebar-menu.form-attachments a span');
-                            if (target) {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                e.stopImmediatePropagation();
-
-                                const onclickAttr = target.getAttribute('onclick');
-                                if (!onclickAttr) return;
-
-                                const match = onclickAttr.match(/window\.open\('([^']+)'/);
-                                if (!match) return;
-
-                                const fileUrl = match[1];
-                                console.log("Interceptado (captura global):", fileUrl);
-                                const pfp_apps = frappe.pfp_apps || window.pfp_apps ;
-                                pfp_apps.slide_panel.openWithUrl(fileUrl, target.textContent);
-                            }
-                        }, true);
-                    }, 1000);
-                }
             } else {
                 setTimeout(() => {
                     let titleElement = window.top.document.querySelector('#appsCurtainTitle');
