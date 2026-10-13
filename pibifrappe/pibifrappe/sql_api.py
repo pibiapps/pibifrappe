@@ -21,7 +21,8 @@
 - pibiFrappe Query is readable by System Manager only, so in practice only
   System Managers can call it; an integration user needs a role with read on
   pibiFrappe Query given explicitly.
-- Every call is logged as an Info comment on the query (escaped).
+- Every call is logged as an Info comment on the query (escaped), also a run
+  that fails (time limit, SQL error), with the reason.
 """
 
 import json
@@ -106,10 +107,13 @@ def _is_single_select(query):
 	return len(statements) == 1 and statements[0].get_type() == "SELECT"
 
 
-def _log(code, params, error=False):
+def _log(code, params, error=False, message=None):
+	"""Info comment on the query, committed at once (also when the request then fails)."""
 	content = escape_html(f"{params or ''} {frappe.local.request_ip or ''}")
 	if error:
 		content += " <b>(ERROR)</b>"
+	if message:
+		content += " " + escape_html(message[:300])
 	frappe.get_doc(
 		{
 			"doctype": "Comment",
@@ -121,6 +125,13 @@ def _log(code, params, error=False):
 		}
 	).insert(ignore_permissions=True)
 	frappe.db.commit()
+
+
+def _failure_message(exc):
+	cause = exc.__cause__ or exc
+	if frappe.db.db_type == "mariadb" and frappe.db.is_statement_timeout(cause):
+		return f"timed out after {SQL_API_MAX_SECONDS} s"
+	return f"{type(exc).__name__}: {exc}"
 
 
 @frappe.whitelist()
@@ -154,8 +165,13 @@ def execute(code=None, params=None):
 
 	try:
 		data = frappe.db.sql(_with_time_limit(query), values=values, as_dict=True)
-	finally:
+	except Exception as e:
+		# A failed run (time limit, SQL error...) is audited too: the transaction is rolled back
+		# first and the log committed on its own, before the error reaches the caller
 		frappe.db.rollback()
+		_log(code, params, error=True, message=_failure_message(e))
+		raise
+	frappe.db.rollback()
 
 	_log(code, params, error=not data)
 	frappe.response["data"] = data or []
