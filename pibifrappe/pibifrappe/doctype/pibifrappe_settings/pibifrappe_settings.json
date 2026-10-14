@@ -89,6 +89,7 @@
   "ftp_password",
   "section_break_ssab",
   "include_files",
+  "files_weekly",
   "btn_backup"
  ],
  "fields": [
@@ -447,11 +448,20 @@
   },
   {
    "default": "1",
-   "description": "To stream large files, install requests_toolbelt",
+   "description": "The backup includes the public and private files (big files go up to Nextcloud in pieces).",
    "fieldname": "include_files",
    "fieldtype": "Check",
    "label": "Include files",
    "permlevel": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "include_files",
+   "fieldname": "files_weekly",
+   "fieldtype": "Check",
+   "label": "Files only in the weekly backup",
+   "permlevel": 1,
+   "description": "The daily backup uploads only the database; the weekly one (Sunday) uploads database and files."
   },
   {
    "default": "1",
@@ -607,7 +617,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-10-13 18:00:00.000000",
+ "modified": "2026-10-14 19:10:00.000000",
  "modified_by": "Administrator",
  "module": "pibiFrappe",
  "name": "pibiFrappe Settings",

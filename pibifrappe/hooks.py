@@ -41,6 +41,7 @@ boot_session = "pibifrappe.pibifrappe.boot.boot_session"
 # ---------------
 scheduler_events = {
 	"daily": ["pibifrappe.pibifrappe.utils.daily_backup"],
+	"weekly": ["pibifrappe.pibifrappe.utils.weekly_backup"],
 }
 
 # Whitelisted method aliases

@@ -522,10 +522,11 @@ def get_coordinates_from_address(address=None, city=None, province=None, country
     return None
 
 
-def backup_and_upload_to_nc_ftp(forced_exec=False):
-    """Backup job: a failure is logged and System Managers are notified, never silent."""
+def backup_and_upload_to_nc_ftp(forced_exec=False, with_files=None):
+    """Backup job: a failure is logged and System Managers are notified, never silent.
+    ``with_files`` None follows «Include files»; True/False is set by the scheduler."""
     try:
-        return _backup_and_upload_to_nc_ftp(forced_exec=forced_exec)
+        return _backup_and_upload_to_nc_ftp(forced_exec=forced_exec, with_files=with_files)
     except Exception:
         # The worker (execute_job) rolls the job's transaction back when it raises: start from a
         # clean transaction so report_backup_failure commits the Error Log before re-raising,
@@ -574,7 +575,7 @@ def report_backup_failure(message):
     return error_log
 
 
-def _backup_and_upload_to_nc_ftp(forced_exec=False):
+def _backup_and_upload_to_nc_ftp(forced_exec=False, with_files=None):
     """
     Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV
     (big files in pieces, see ``_webdav_put``).
@@ -585,7 +586,7 @@ def _backup_and_upload_to_nc_ftp(forced_exec=False):
         return "Backup not configured in Nextcloud"
 
     include_files = frappe.db.get_single_value("pibiFrappe Settings", "include_files")
-    ignore_files = (include_files == 0)
+    ignore_files = (include_files == 0) if with_files is None else not with_files
 
     backup = scheduled_backup(
         ignore_files=ignore_files,
@@ -694,8 +695,19 @@ def _backup_and_upload_to_nc_ftp(forced_exec=False):
             report_backup_failure(f"FTP upload to {ftp_host}:\n" + "\n".join(ftp_errors))
 
 def daily_backup():
-    """Scheduler entry: the daily off-site copy (a recent local backup is reused)."""
-    queue_backup(forced_exec=False)
+    """Scheduler entry: the daily off-site copy (a recent local backup is reused). With
+    «Files only in the weekly backup» it carries only the database."""
+    include_files = frappe.db.get_single_value("pibiFrappe Settings", "include_files")
+    files_weekly = frappe.db.get_single_value("pibiFrappe Settings", "files_weekly")
+    queue_backup(forced_exec=False, with_files=bool(include_files) and not files_weekly)
+
+
+def weekly_backup():
+    """Scheduler entry: with «Files only in the weekly backup», the weekly copy with the
+    files (a fresh local backup: the recent daily one has no files)."""
+    if frappe.db.get_single_value("pibiFrappe Settings", "include_files") and \
+            frappe.db.get_single_value("pibiFrappe Settings", "files_weekly"):
+        queue_backup(forced_exec=True, with_files=True)
 
 
 @frappe.whitelist()
@@ -706,15 +718,16 @@ def enqueue_backup_nc_ftp(forced_exec=False):
     return _("Backup queued successfully.")
 
 
-def queue_backup(forced_exec=False):
+def queue_backup(forced_exec=False, with_files=None):
     frappe.enqueue(
         "pibifrappe.pibifrappe.utils.backup_and_upload_to_nc_ftp",
         queue="long",
         timeout=2 * 3600,
         job_name="Backup NextCloud FTP",
-        job_id=f"pibifrappe-backup-{frappe.local.site}",
+        job_id=f"pibifrappe-backup-{frappe.local.site}" + ("-files" if with_files else ""),
         deduplicate=True,
         forced_exec=forced_exec,
+        with_files=with_files,
     )
 
 def _doc_as_dict(doc):
