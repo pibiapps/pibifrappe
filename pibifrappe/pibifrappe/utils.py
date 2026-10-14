@@ -25,6 +25,55 @@ from requests.auth import HTTPBasicAuth
 
 NETWORK_TIMEOUT = 60  # seconds to connect or wait for an answer
 UPLOAD_TIMEOUT = 3600  # seconds between bytes while streaming a backup file
+# Files above this size go up in pieces (Nextcloud chunked upload v2): a single PUT of a
+# multi-GB backup is refused by the server's request size limit (12 GB private files,
+# 14/10/2026). Each piece is one small request; Nextcloud joins them on the final MOVE.
+CHUNK_SIZE = 100 * 1024 * 1024
+CHUNK_RETRIES = 3
+
+
+def _webdav_put(remote_url, file_path, auth, chunk_size=CHUNK_SIZE):
+    """Upload ``file_path`` to the WebDAV ``remote_url``: one PUT for small files, Nextcloud
+    chunked upload (v2) for big ones. Returns the final HTTP response."""
+    size = os.path.getsize(file_path)
+    marker = "/remote.php/dav/files/"
+    if size <= chunk_size or marker not in remote_url:
+        with open(file_path, "rb") as f:
+            return requests.put(remote_url, data=f, auth=auth, timeout=(NETWORK_TIMEOUT, UPLOAD_TIMEOUT))
+
+    base, rest = remote_url.split(marker, 1)
+    user = rest.split("/", 1)[0]
+    upload_dir = "{0}/remote.php/dav/uploads/{1}/pibifrappe-{2}".format(base, user, frappe.generate_hash(length=16))
+    headers = {"Destination": remote_url, "OC-Total-Length": str(size)}
+    r = requests.request("MKCOL", upload_dir, headers=headers, auth=auth, timeout=NETWORK_TIMEOUT)
+    if r.status_code not in (200, 201):
+        return r
+    try:
+        with open(file_path, "rb") as f:
+            n = 0
+            while True:
+                piece = f.read(chunk_size)
+                if not piece:
+                    break
+                n += 1
+                chunk_url = "{0}/{1:05d}".format(upload_dir, n)
+                for attempt in range(1, CHUNK_RETRIES + 1):
+                    try:
+                        r = requests.put(chunk_url, data=piece, headers=headers, auth=auth,
+                                         timeout=(NETWORK_TIMEOUT, UPLOAD_TIMEOUT))
+                        if r.status_code in (200, 201, 204):
+                            break
+                    except requests.RequestException:
+                        if attempt == CHUNK_RETRIES:
+                            raise
+                    time.sleep(5 * attempt)
+                if r.status_code not in (200, 201, 204):
+                    return r
+        return requests.request("MOVE", upload_dir + "/.file", headers=dict(headers, Overwrite="T"),
+                                auth=auth, timeout=(NETWORK_TIMEOUT, UPLOAD_TIMEOUT))
+    except Exception:
+        requests.delete(upload_dir, auth=auth, timeout=NETWORK_TIMEOUT)
+        raise
 
 
 @frappe.whitelist()
@@ -527,9 +576,8 @@ def report_backup_failure(message):
 
 def _backup_and_upload_to_nc_ftp(forced_exec=False):
     """
-    Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV.
-    For streaming large files, install:
-        bench pip install requests_toolbelt
+    Perform a backup of a Frappe site and upload it to a NextCloud server via WebDAV
+    (big files in pieces, see ``_webdav_put``).
     """
     nextcloud_url = frappe.db.get_single_value("pibiFrappe Settings", "webdav")
     ftp_host = frappe.db.get_single_value("pibiFrappe Settings", "ftp_host")
@@ -586,13 +634,7 @@ def _backup_and_upload_to_nc_ftp(forced_exec=False):
                     timeout=NETWORK_TIMEOUT,
                 )
 
-            with open(file_path, "rb") as f:
-                r = requests.put(
-                    remote_url,
-                    data=f,
-                    auth=auth,
-                    timeout=(NETWORK_TIMEOUT, UPLOAD_TIMEOUT),
-                )
+            r = _webdav_put(remote_url, file_path, auth)
 
             if r.status_code not in (200, 201, 204):
                 raise Exception(f"Error uploading {file_name}: {r.status_code} {r.text}")
