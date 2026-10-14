@@ -1,0 +1,30 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "creation": "2023-07-18 18:06:14.154616",
+ "date_changed": "date",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "ToDo",
+ "enabled": 0,
+ "event": "Days Before",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<p>Recordatorio del día {{ doc.date }}</p>\n\n<p>{{ doc.description }}</p>\n\n<p>Notificación automática de sistema</p>\n",
+ "modified": "2026-10-14 11:10:50.292480",
+ "modified_by": "francisco.alaez@pibico.es",
+ "module": "pibiFrappe",
+ "name": "[pbc] Recordatorios",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "owner"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 1,
+ "sender": "",
+ "sender_email": "",
+ "subject": "Recordatorio {{ doc.name }} para {{ doc.owner }}"
+}

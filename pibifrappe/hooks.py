@@ -6,6 +6,15 @@ app_email = "pibico.sl@gmail.com"
 app_license = "mit"
 required_apps = ["frappe"]
 
+# Brand
+# -----
+# Portal/website navbar brand (frappe.get_hooks("brand_html")[0]: first installed app that defines it,
+# only while Website Settings > Brand HTML is empty). The desk (/app) navbar shows app_logo_url instead.
+brand_html = (
+	'<div><img style="max-height: 45px;" src="/assets/pibifrappe/images/pibico_icon.svg"> '
+	'pibi<strong style="color: #4682b4;">Co</strong></div>'
+)
+
 # Desk assets
 # -----------
 # Single esbuild bundle -> content-hashed dist URL (cache-busting on every build).
