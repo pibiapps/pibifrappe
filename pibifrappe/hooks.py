@@ -35,6 +35,7 @@ jinja = {
 # Installation and session
 # ------------------------
 after_install = "pibifrappe.install.after_install"
+after_migrate = "pibifrappe.pibifrappe.workspace_layout.apply"
 boot_session = "pibifrappe.pibifrappe.boot.boot_session"
 
 # Scheduled tasks
@@ -58,4 +59,5 @@ fixtures = [
 	{"dt": "Client Script", "filters": [["module", "in", ["pibiFrappe"]]]},
 	{"dt": "Notification", "filters": [["name", "like", "pibiFrappe%"]]},
 	{"dt": "Email Template", "filters": [["name", "like", "pibiFrappe%"]]},
+	{"dt": "Property Setter", "filters": [["module", "=", "pibiFrappe"]]},
 ]
