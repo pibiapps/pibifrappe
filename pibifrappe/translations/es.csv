@@ -1,0 +1,226 @@
+ Is Child Table,Es una tabla secundaria,
+ Unlink Payment on Cancellation of Employee Advance,Desvinculación de Pago en la cancelación del anticipo del empleado,
+"<pre><h5>Message Example</h5>
+
+&lt;p&gt; Thank You for being a part of {{ doc.company }}! We hope you are enjoying the service.&lt;/p&gt;
+
+&lt;p&gt; Please find enclosed the E Bill statement. The outstanding amount is {{ doc.grand_total }}.&lt;/p&gt;
+
+&lt;p&gt; We don't want you to be spending time running around in order to pay for your Bill.<br>After all, life is beautiful and the time you have in hand should be spent to enjoy it!<br>So here are our little ways to help you get more time for life! &lt;/p&gt;
+
+&lt;a href=""{{ payment_url }}""&gt; click here to pay &lt;/a&gt;
+
+</pre>
+","<pre><h5>Ejemplo de mensaje</h5>
+
+&lt;p&gt; ¡Gracias por formar parte de {{ doc.company }}! Esperamos que esté disfrutando del servicio.&lt;/p&gt;
+
+&lt;p&gt; Le adjuntamos el extracto de la factura E. El importe pendiente es de {{ doc.grand_total }}.&lt;/p&gt;
+
+&lt;p&gt; No queremos que pierda tiempo dando vueltas para pagar su Factura.<br>¡Después de todo, la vida es bella y el tiempo de que dispone debe emplearlo en disfrutarla!<br>¡Así que aquí tiene nuestras pequeñas maneras de ayudarle a tener más tiempo para la vida! &lt;/p&gt;
+
+&lt;a href=""{{ payment_url }}""&gt; pulse aquí para pagar &lt;/a&gt;
+
+</pre>",
+"<pre><h5>Message Example</h5>
+
+&lt;p&gt;Dear {{ doc.contact_person }},&lt;/p&gt;
+
+&lt;p&gt;Requesting payment for {{ doc.doctype }}, {{ doc.name }} for {{ doc.grand_total }}.&lt;/p&gt;
+
+&lt;a href=""{{ payment_url }}""&gt; click here to pay &lt;/a&gt;
+
+</pre>
+","<pre><h5>Ejemplo de mensaje</h5>
+
+&lt;p&gt;Estimado {{ doc.contact_person }},&lt;/p&gt;
+
+&lt;p&gt;Solicitando pago por {{ doc.doctype }}, {{ doc.name }} por {{ doc.grand_total }}.&lt;/p&gt;
+
+&lt;a href=""{{ payment_url }}""&gt; Haga clic aquí para pagar &lt;/a&gt;
+
+</pre>",
+"<table class=""table table-bordered table-condensed"">
+<thead>
+  <tr>
+         <th class=""table-sr"" style=""width: 50%;"">Child Document</th>
+         <th class=""table-sr"" style=""width: 50%;"">Non Child Document</th>
+   </tr>
+</thead>
+<tbody>
+<tr>
+         <td>
+                  <p> To access parent document field use parent.fieldname and to access child table document field use doc.fieldname </p>
+
+         </td>
+         <td>
+                    <p>To access document field use doc.fieldname </p>
+         </td>
+</tr>
+<tr>
+        <td>
+                   <p><b>Example: </b> parent.doctype == ""Stock Entry"" and doc.item_code == ""Test"" </p>
+
+        </td>
+         <td>
+                   <p><b>Example: </b> doc.doctype == ""Stock Entry"" and doc.purpose == ""Manufacture""</p>    
+          </td>
+</tr>
+
+</tbody>
+</table>
+
+
+
+
+
+
+","<table class=""table table-bordered table-condensed"">
+<thead>
+  <tr>
+         <th class=""table-sr"" style=""width: 50%;"">Documento secundario</th>
+         <th class=""table-sr"" style=""width: 50%;"">Documento no secundario</th>
+   </tr>
+</thead>
+<tbody>
+<tr>
+         <td>
+                  <p> Para acceder al campo del documento principal, utilice parent.fieldname y para acceder al campo del documento de la tabla secundaria, utilice doc.fieldname </p>
+
+         </td>
+         <td>
+                    <p>Para acceder al campo del documento, utilice doc.fieldname </p>
+         </td>
+</tr>
+<tr>
+        <td>
+                   <p><b>Ejemplo: </b> parent.doctype == ""Entrada de stock"" y doc.item_code == ""Prueba"" </p>
+
+        </td>
+         <td>
+                   <p><b>Ejemplo: </b> doc.doctype == ""Entrada de stock"" y doc.purpose == ""Fabricación""</p>    
+          </td>
+</tr>
+
+</tbody>
+</table>",
+Abbreviation,Abreviatura,
+About,Acerca de,
+Accepted,Ha aceptado,
+Accounts Payable,Cuentas por Pagar,
+Action If Same Rate is Not Maintained,Acción si no se mantiene la misma Tasa,
+Activity Name,Nombre de Actividad,
+Activity Type,Tipo de Actividad,
+Additional Salary ,Salario Adicional ,
+Applicable For,Aplicable para,
+Apply Tax Withholding Amount ,Aplicar Monto de Retención de Impuestos,
+Appraisal Goal,Meta de Evaluación,
+Appraisal Template,Plantilla de evaluación,
+Assets,Bienes/Activos,
+BOM,LdM,
+Bill for Rejected Quantity in Purchase Invoice,Factura por cantidad rechazada en la Factura de Compra,
+Birthdays,Cumpleaños,
+Blanket Order,Pedido Marco,
+Company,Empresa,
+Company Name,Nombre de la Empresa,
+Completed By,Finalizado el,
+Configure the action to stop the transaction or just warn if the same rate is not maintained.,Configurar la transacción de paro o sólo advertir de que no se mantiene la misma tasa,
+Costing Details,Detalles de Costos,
+Custom,Personalizado,
+Customer ,Cliente,
+Default In-Transit Warehouse,Almacén en Tránsito por Defecto,
+Delivery Note,Albarán,
+Dispatch Address Name,Dirección de Entrega,
+Distribute Additional Costs Based On ,Distribuir los costes adicionales en función de,
+Draft,Borrador,
+Email,Correo Electrónico,
+Employee Analytics,Análisis de los empleados,
+Employee Grievance,Queja de Empleado,
+Employee Name,Nombre de Empleado,
+Employment Type,Tipo de empleo,
+End Time,Hora de Fin,
+Entry Type,Tipo de Entrada,
+Expected End Date,Fecha de fin Esperado,
+Expected Start Date,Fecha de Inicio Esperado,
+Expense Approver,Supervisor de gastos,
+Failed,Algo Falló,
+Financial reports will be generated using GL Entry doctypes (should be enabled if Period Closing Voucher is not posted for all years sequentially or missing) ,Los informes financieros se generarán utilizando los doctypes de entrada GL (debe activarse si el Comprobante de Cierre de Período no se contabiliza para todos los años secuencialmente o faltantes),
+Finished Good Quantity ,Cantidad de producto acabado,
+Fixed Asset Defaults,Configuración de Activos,
+Fleet Manager,Gerente de Flota,
+Frappe Support,Soporte de Frappe,
+Full and Final Statement,Declaración completa y definitiva,
+General Settings,Ajustes Generales,
+Grade,Calificación,
+Grievance Type,Tipo de Queja,
+"If <b>Enabled</b> - Reconciliation happens on the <b>Advance Payment posting date</b><br>
+If <b>Disabled</b> - Reconciliation happens on oldest of 2 Dates: <b>Invoice Date</b> or the <b>Advance Payment posting date</b><br>
+","Si <b>está habilitado</b> : la conciliación se realiza en la <b>fecha de contabilización del pago por adelantado</b><br>
+Si <b>está deshabilitado</b> : la conciliación se realiza en la fecha más antigua de las 2 fechas: <b>fecha de factura</b> o la <b>fecha de contabilización del pago por adelantado</b><br>",
+"If checked, Rejected Quantity will be included while making Purchase Invoice from Purchase Receipt.","Si se marca, la cantidad rechazada será incluida al hacerse la factura de Compra desde el Albarán de Compra.",
+"If enabled, do not update serial / batch values in the stock transactions on creation of auto Serial 
+ / Batch Bundle. ","Si está habilitado, no actualice los valores de serie/lote en las transacciones de stock al crear automáticamente el paquete de serie 
+ /lote.",
+Is Fixed Asset,Es Activo Fijo,
+Is Rectificative,Es Rectificativa,
+Item,Artículo/Entregable,
+Item Name,Nombre del Artículo,
+Items,Artículos,
+Job Applicant,Solicitante de empleo,
+Keyboard Shortcuts,Atajos de teclado,
+Latitude,Latidud,
+Leave Approver,Supervisor de ausencias,
+Leave Block List,Dejar lista de bloqueo,
+Leaves,Licencias,
+Location,Lugar,
+Log out,Cerrar sesión,
+NC Folder Link,Enlace Carpeta NC,
+Only Deduct Tax On Excess Amount ,Deducir impuestos solo sobre el importe excedente,
+Orange,Naranja,
+Overview,Información General,
+PDF File,Archivo PDF,
+"Partial stock can be reserved. For example, If you have a Sales Order of 100 units and the Available Stock is 90 units then a Stock Reservation Entry will be created for 90 units. ","Se puede reservar un stock parcial. Por ejemplo, si tiene un pedido de venta de 100 unidades y el stock disponible es de 90 unidades, se creará una entrada de reserva de stock para 90 unidades.",
+Percentage (%),Porcentaje (%),
+Planned,Planificada,
+Print Language,Idioma de Impresión,
+Profit and Loss,Pérdidas y Ganancias,
+Project Name,Nombre del Proyecto,
+Purchase Receipt,Albarán de Compra,
+Quotation,Oferta,
+Raw Materials Consumption ,Consumo de materias primas,
+Recipient,Destinatario,
+Reference Document Name,Nombre del Documento de Referencia,
+Reload,Recargar,
+Reminders,Recordatorios,
+Report,Informe,
+Reposting Info,Información de Traspaso,
+Request for Quotation,Petición de Oferta,
+Returned Qty ,Cant devuelta,
+Role Allowed to Over Bill ,Rol Permitido para Facturar en Exceso,
+Role Allowed to Override Stop Action,Rol permitido para sobreescribir Acción de Paro,
+Salary Currency,Divisa de salario,
+Salary Slip,Nómina salarial,
+Sales Invoice,Factura de Venta,
+Sales Order,Pedido de Venta,
+Sales Partner ,Socio de ventas,
+Schedule,Cronograma,
+Score,Puntuación,
+Send Email,Enviar Correo,
+Send Leave Notification,Enviar Notificación de Ausente,
+Session Defaults,Valores predeterminados de sesión,
+Set the frequency for holiday reminders,Establecer la frecuencia de los recordatorios de Vacaciones,
+Shift,Cambio,
+Shipping Address Name,Dirección de Despacho,
+Standard Working Hours,Horas de Trabajo Normales,
+Start and End Dates,Control Actividad,
+State/Province,Provincia del estado,
+Stock,Almacen/Biblioteca,
+Subject,Temática,
+Toggle Full Width,Alterna Vista Completa,
+Toggle Theme,Ajustar Aspecto,
+UOM,UdM,
+User Settings,Configuración del Usuario,
+Vehicle Expenses,Gasto de Vehículo,
+View Website,Ver Sitio Web,
+Work Anniversaries ,Aniversarios de Trabajo,
+Yes,Si,
