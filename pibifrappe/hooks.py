@@ -35,7 +35,7 @@ jinja = {
 # Installation and session
 # ------------------------
 after_install = "pibifrappe.install.after_install"
-after_migrate = "pibifrappe.pibifrappe.workspace_layout.apply"
+after_migrate = "pibifrappe.pibifrappe.after_migrate.after_migrate"
 boot_session = "pibifrappe.pibifrappe.boot.boot_session"
 
 # Scheduled tasks
