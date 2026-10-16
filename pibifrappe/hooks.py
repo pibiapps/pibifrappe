@@ -57,7 +57,10 @@ override_whitelisted_methods = {
 # Server Scripts are not exported: development helpers must not reach other sites (H19, H14)
 fixtures = [
 	{"dt": "Client Script", "filters": [["module", "in", ["pibiFrappe"]]]},
-	{"dt": "Notification", "filters": [["name", "like", "pibiFrappe%"]]},
 	{"dt": "Email Template", "filters": [["name", "like", "pibiFrappe%"]]},
-	{"dt": "Property Setter", "filters": [["module", "=", "pibiFrappe"]]},
+	# Project/Task only: the Address setters of the module ship in custom/address.json
+	{
+		"dt": "Property Setter",
+		"filters": [["module", "=", "pibiFrappe"], ["doc_type", "in", ["Project", "Task"]]],
+	},
 ]

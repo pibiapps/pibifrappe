@@ -16,3 +16,4 @@ pibifrappe.patches.v15_0.set_ftp_tls_default
 pibifrappe.patches.v15_0.drop_legacy_field_order_and_image_v2
 pibifrappe.patches.v15_0.rename_welcome_email_template
 pibifrappe.patches.v15_0.take_over_address_map_fields
+pibifrappe.patches.v15_0.remove_example_notification
