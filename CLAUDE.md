@@ -25,16 +25,16 @@ pibiFrappe is a Frappe v15 extension app by pibiCo that enhances framework navig
 bench build --app pibifrappe
 
 # Clear cache (after DocType/settings changes)
-bench --site vault.pibico.es clear-cache
+bench --site <site> clear-cache
 
 # Run migrations (after JSON schema changes)
-bench --site vault.pibico.es migrate
+bench --site <site> migrate
 
 # Export fixtures (before committing UI changes)
-bench --site vault.pibico.es export-fixtures
+bench --site <site> export-fixtures
 
 # Run tests
-bench --site vault.pibico.es run-tests --app pibifrappe
+bench --site <site> run-tests --app pibifrappe
 
 # Restart (after Python changes)
 bench restart
